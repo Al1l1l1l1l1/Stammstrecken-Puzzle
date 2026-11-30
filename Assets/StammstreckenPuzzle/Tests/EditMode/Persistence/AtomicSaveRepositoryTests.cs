@@ -309,6 +309,25 @@ namespace STP.Tests.Persistence.EditMode
             { if (p == "promote.replace.operation") throw new PlatformNotSupportedException(); if (p == "promote.fallback.partial") { partial = true; throw new IOException("SAVE_INJECTED_LOW_DISK"); } }));
             var result = Commit(3, 2, true, repo); Assert.That(partial, Is.True); Assert.That(Status(result), Is.EqualTo("RecoveryRequired")); AssertFreshTruth(2);
         }
+        [TestCase(1, "Committed"), TestCase(2, "RecoveryRequired")]
+        public void WrittenBytesRequireAValidDecodeBeforeAcknowledgement(int rejections, string expectedStatus)
+        {
+            bool written = false;
+            int rejected = 0;
+            codec = LocalSaveContractFixtures.ReadbackCodec(() => {
+                if (!written || rejected == rejections) return false;
+                rejected++;
+                return true;
+            });
+            var repo = Repo(FileSystem(point => { if (point == "pending.closed") written = true; }));
+            var result = Await(Call(repo, "CreateProfileAsync", LocalSaveContractFixtures.EmptyState(), None));
+            Assert.That(Status(result), Is.EqualTo(expectedStatus));
+            Assert.That(rejected, Is.EqualTo(rejections));
+            Assert.That(File.Exists(PathFor("Main")), Is.EqualTo(rejections == 1));
+            if (rejections == 1) Assert.That(Status(Load(repo)), Is.EqualTo("Loaded"));
+            else Assert.That(P(result, "ErrorCode"), Is.EqualTo("SAVE_REREAD_VALIDATION_FAILED"));
+        }
+
         [Test]
         public void FinalMainRereadMutationCannotBeAcknowledgedCommitted()
         {

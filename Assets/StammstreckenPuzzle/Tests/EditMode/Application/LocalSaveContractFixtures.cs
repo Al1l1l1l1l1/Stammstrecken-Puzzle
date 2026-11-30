@@ -164,6 +164,15 @@ namespace STP.Tests.Application.EditMode
         }
         /// <summary>Returns real immutable T ports for persistence tests without adding an asmdef reference edge.</summary>
         public static object[] CreateContractPorts(){var s=new Setup();return new object[]{Json,s.Profile,s.Catalogs,s.Puzzles,s.Campaign,s.Completion};}
+        /// <summary>Rejects selected test reads while using the real canonicalizer for all other inputs.</summary>
+        public static object CreateReadbackJson(Func<bool> reject) => new ReadbackJson(reject);
+        private sealed class ReadbackJson : ICanonicalJson
+        {
+            private readonly Func<bool> reject;
+            internal ReadbackJson(Func<bool> reject) { this.reject = reject; }
+            public CanonicalJsonResult Canonicalize(byte[] utf8, JsonResourceLimits limits) =>
+                reject() ? CanonicalJsonResult.Failure("TEST_READBACK_REJECTED") : Json.Canonicalize(utf8, limits);
+        }
         /// <summary>Creates a genuine empty or preference-only alternative profile for real repository tests.</summary>
         public static object CreateEmptyContractState(bool alternative=false)
         {var s=new Setup();var p=s.Empty;return alternative?LocalProfileState.Create(p.Profile,p.Levels,p.Endless,p.LedgerCheckpoint,p.EconomyJournal,p.Inventory,p.CosmeticClaimReservations,p.SeasonProgressCache,p.Drafts,p.RewardClaims,p.DailyStatus,p.Entitlements,p.PendingOperations,LocalSettings.Create("de-DE",Array.Empty<LocalAudioPreference>(),null,null),p.DataLifecycle,p.HintEntitlement):p;}

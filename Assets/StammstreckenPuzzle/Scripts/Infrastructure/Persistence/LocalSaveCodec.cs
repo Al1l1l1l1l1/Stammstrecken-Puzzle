@@ -98,9 +98,28 @@ namespace STP.Infrastructure.Persistence
             catch(OverflowException){return new LocalSaveDecodeResult(LocalSaveDecodeStatus.Corrupt,"SAVE_INTEGER_INVALID",null,schema,generation,payloadHash,sourceHash,created,app,build);}
         }
         private static string Stable(string value){var first=value.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()??"SAVE_RECORD_INVALID";return first.All(c=>c>='A'&&c<='Z'||c>='0'&&c<='9'||c=='_'||c=='-')?first:"SAVE_RECORD_INVALID";}
-        /// <summary>Validates an immutable offered snapshot and emits a canonical v2 envelope. No file operation or hidden compaction occurs.</summary>
-        public byte[] Encode(SaveSnapshot<LocalProfileState> snapshot,string createdAtUtc,string appVersion,string buildId)
-        {if(snapshot==null)throw new ArgumentNullException(nameof(snapshot));Require(snapshot.Profile.Equals(profile)&&snapshot.Catalog.Equals(catalogs.AggregateCatalog),"SAVE_PROFILE_BINDING_MISMATCH");var state=WriteSchemaVersion==3?NormalizeV3(snapshot.Payload):snapshot.Payload;Validate(state,snapshot.Generation);var payload=ValidatedPayloadBytes(state);return LocalSaveHash.Canonical(json,Object(("saveSchemaVersion",Write(WriteSchemaVersion)),("payloadHashProfile",Q("STP-SAVE-JCS-1")),("generation",Write(snapshot.Generation)),("createdAtUtc",Q(Utc(createdAtUtc))),("appVersion",Q(Text(appVersion))),("buildId",Q(Text(buildId))),("contentCatalogHash",Q(catalogs.AggregateCatalog.HashSha256)),("payload",Encoding.UTF8.GetString(payload)),("payloadSha256",Q(LocalSaveHash.Bytes(payload)))));}
+        /// <summary>Validates and encodes one immutable snapshot with its canonical payload hash.</summary>
+        public byte[] Encode(SaveSnapshot<LocalProfileState> snapshot, string createdAtUtc, string appVersion, string buildId)
+        {
+            var payload = PayloadForCommit(snapshot);
+            return EncodeEnvelope(snapshot.Generation, createdAtUtc, appVersion, buildId, payload, LocalSaveHash.Bytes(payload));
+        }
+
+        internal byte[] PayloadForCommit(SaveSnapshot<LocalProfileState> snapshot)
+        {
+            if (snapshot == null) throw new ArgumentNullException(nameof(snapshot));
+            Require(snapshot.Profile.Equals(profile) && snapshot.Catalog.Equals(catalogs.AggregateCatalog), "SAVE_PROFILE_BINDING_MISMATCH");
+            var state = WriteSchemaVersion == 3 ? NormalizeV3(snapshot.Payload) : snapshot.Payload;
+            Validate(state, snapshot.Generation);
+            return ValidatedPayloadBytes(state);
+        }
+
+        internal byte[] EncodeEnvelope(long generation, string createdAtUtc, string appVersion, string buildId, byte[] payload, string payloadHash) =>
+            LocalSaveHash.Canonical(json, Object(("saveSchemaVersion", Write(WriteSchemaVersion)), ("payloadHashProfile", Q("STP-SAVE-JCS-1")),
+                ("generation", Write(generation)), ("createdAtUtc", Q(Utc(createdAtUtc))), ("appVersion", Q(Text(appVersion))),
+                ("buildId", Q(Text(buildId))), ("contentCatalogHash", Q(catalogs.AggregateCatalog.HashSha256)),
+                ("payload", Encoding.UTF8.GetString(payload)), ("payloadSha256", Q(payloadHash))));
+
         /// <summary>Canonical payload-only bytes; the envelope, BOM and line ending never enter its hash.</summary>
         public byte[] PayloadBytes(LocalProfileState state){if(WriteSchemaVersion==3)state=NormalizeV3(state);Validate(state,null);return ValidatedPayloadBytes(state);}
         // Callers must normalize and fully validate this exact immutable state in the same invocation.
