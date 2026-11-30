@@ -17,6 +17,7 @@ namespace STP.Presentation.UI
         private readonly Dictionary<string,string[]> arguments = new Dictionary<string,string[]>(StringComparer.Ordinal);
         private readonly CultureInfo culture=CultureInfo.GetCultureInfo("de-DE");
         private bool disposed;
+        private readonly Dictionary<string,string> literals = new Dictionary<string,string>(StringComparer.Ordinal);
         /// <summary>Constructs a dedicated product table from the injected immutable text source.</summary>
         public ProductionGameLocalization(TextAsset source)
         {
@@ -46,6 +47,8 @@ namespace STP.Presentation.UI
         public string Resolve(string suffix,params object[] values)
         {
             if(disposed)throw new ObjectDisposedException(nameof(ProductionGameLocalization));
+            if (values != null && values.Length == 0 && suffix != null && literals.TryGetValue(suffix, out var literal))
+                return literal;
             var key="product."+suffix;
             if(!arguments.TryGetValue(key,out var contract))throw new InvalidOperationException("PRODUCT_LOCALE_KEY_MISSING:"+key);
             if(values==null||values.Length!=contract.Length)throw new ArgumentException("PRODUCT_LOCALE_ARGUMENT_COUNT:"+key);
@@ -54,7 +57,9 @@ namespace STP.Presentation.UI
                 var integer=values[i] is int||values[i] is long||values[i] is uint||values[i] is byte||values[i] is short;
                 if(contract[i]=="string"?!(values[i] is string):!integer)throw new ArgumentException("PRODUCT_LOCALE_ARGUMENT_TYPE:"+key);
             }
-            return table.GetEntry(key)!.GetLocalizedString(culture,values,null);
+            string text = table.GetEntry(key)!.GetLocalizedString(culture,values,null);
+            if (values.Length == 0) literals[suffix!] = text;
+            return text;
         }
         /// <summary>Releases only this table's objects, safely on repeated calls.</summary>
         public void Dispose(){if(disposed)return;disposed=true;Destroy(table);Destroy(shared);Destroy(locale);}

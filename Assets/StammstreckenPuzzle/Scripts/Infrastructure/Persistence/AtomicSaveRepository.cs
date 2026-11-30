@@ -212,12 +212,12 @@ namespace STP.Infrastructure.Persistence
                             if (expectedGeneration != observed.HighestGeneration) return Failure(SaveCommitStatus.Conflict, "SAVE_GENERATION_CONFLICT");
                         }
                     }
-                    byte[] targetPayload = codec.PayloadBytes(snapshot.Payload);
+                    byte[] targetPayload = codec.PayloadForCommit(snapshot);
                     string targetHash = LocalSaveHash.Bytes(targetPayload);
                     if (promotion && targetHash != lease!.TargetPayloadHash)
                         return Failure(SaveCommitStatus.Conflict, "SAVE_RECOVERY_PAYLOAD_MISMATCH");
                     Point("step.1.validated", ct);
-                    byte[] target = codec.Encode(snapshot, clock.UtcNow, appVersion, buildId);
+                    byte[] target = codec.EncodeEnvelope(snapshot.Generation, clock.UtcNow, appVersion, buildId, targetPayload, targetHash);
                     Point("step.2.encoded", ct);
                     // Last cancellation point that can truthfully guarantee no possible storage effect.
                     ct.ThrowIfCancellationRequested();
@@ -291,13 +291,26 @@ namespace STP.Infrastructure.Persistence
         private void Point(string point, CancellationToken ct) { ct.ThrowIfCancellationRequested(); files.Checkpoint(point); ct.ThrowIfCancellationRequested(); }
         private void VerifyExact(SaveCandidateKind kind, byte[] expected, long generation, string payloadHash, CancellationToken ct)
         {
-            ct.ThrowIfCancellationRequested();
-            byte[]? actual = files.ReadCandidate(kind, LocalSaveHash.Limits.MaxBytes);
-            if (actual == null || !actual.SequenceEqual(expected)) throw new IOException("SAVE_REREAD_BYTES_MISMATCH");
-            var decoded = codec.Decode(actual);
-            if (decoded.Status != LocalSaveDecodeStatus.Valid || decoded.Snapshot?.Generation != generation || decoded.SourcePayloadSha256 != payloadHash)
-                throw new IOException("SAVE_REREAD_VALIDATION_FAILED");
-            ct.ThrowIfCancellationRequested();
+            // On Android a subsequent read of the same complete save can succeed after a decode failure.
+            // A changed file still fails immediately. Both attempts require the exact generation and payload hash.
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                ct.ThrowIfCancellationRequested();
+                byte[]? actual = files.ReadCandidate(kind, LocalSaveHash.Limits.MaxBytes);
+                if (actual == null || !actual.SequenceEqual(expected)) throw new IOException("SAVE_REREAD_BYTES_MISMATCH");
+                var decoded = codec.Decode(actual);
+                if (decoded.Status == LocalSaveDecodeStatus.Valid && decoded.Snapshot?.Generation == generation &&
+                    decoded.SourcePayloadSha256 == payloadHash)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    return;
+                }
+#if DEVELOPMENT_BUILD && UNITY_ANDROID
+                Console.WriteLine($"STP save readback {kind}, attempt {attempt+1}: {decoded.Status} {decoded.ErrorCode}; " +
+                    $"generationMatches={decoded.Snapshot?.Generation==generation}, hashMatches={decoded.SourcePayloadSha256==payloadHash}");
+#endif
+            }
+            throw new IOException("SAVE_REREAD_VALIDATION_FAILED");
         }
         private static SaveCommitResult<LocalProfileState> Failure(SaveCommitStatus status, string code) => SaveCommitResult<LocalProfileState>.Failure(status, code);
         private static bool KnownFailure(Exception e) => e is IOException || e is UnauthorizedAccessException || e is ArgumentException ||

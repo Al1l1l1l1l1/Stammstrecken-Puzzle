@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1740304944 &174030494400000
+VulkanDeviceFilterLists:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AndroidRendererCompatibility
+  m_VulkanAllowFilterList: []
+  m_VulkanDenyFilterList:
+  - vendorName: ^ATI$
+    deviceName: ^AMD Radeon( RX 9070 XT|\(TM\) Graphics)$
+    brandName: ^google$
+    productName: ^sdk_gphone64_x86_64$
+    androidOsVersionString: ^(15|16)$
+    vulkanApiVersionString:
+    driverVersionString:
+  m_GfxJobFilterList: []

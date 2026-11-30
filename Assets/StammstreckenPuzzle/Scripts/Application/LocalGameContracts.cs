@@ -49,6 +49,7 @@ namespace STP.Application
     {
         /// <summary>The existing public semantic hash profile, without an alternate projection.</summary>
         public const string SemanticHashProfile = "STP-PUZZLE-SEMANTIC-JCS-1";
+        private readonly int identityHashCode;
 
         /// <summary>Creates a stable ID, supported hash profile and lowercase SHA-256 identity.</summary>
         public PublicPuzzleIdentity(string puzzleId, string hashProfile, string hashSha256)
@@ -57,6 +58,7 @@ namespace STP.Application
             if (hashProfile != SemanticHashProfile) throw new ArgumentException("PUZZLE_HASH_PROFILE_UNSUPPORTED", nameof(hashProfile));
             HashProfile = hashProfile;
             HashSha256 = ContractGuard.Hash(hashSha256, nameof(hashSha256));
+            identityHashCode = ContractGuard.CombineHash(PuzzleId, HashProfile, HashSha256);
         }
 
         /// <summary>Stable puzzle ID; it carries no solution information.</summary>
@@ -70,7 +72,7 @@ namespace STP.Application
         /// <summary>Compares the complete ordinal identity triplet.</summary>
         public override bool Equals(object? obj) => obj is PublicPuzzleIdentity other && Equals(other);
         /// <summary>Returns a process-local value hash; this is never a content hash.</summary>
-        public override int GetHashCode() => ContractGuard.CombineHash(PuzzleId, HashProfile, HashSha256);
+        public override int GetHashCode() => identityHashCode;
     }
 
     /// <summary>Immutable exterior endpoint projected from a validated domain definition.</summary>

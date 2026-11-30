@@ -102,14 +102,18 @@ namespace STP.Bootstrap
         {userAction=userAction.IsCompleted?task:Task.WhenAll(userAction,task);return task;}
         private LocalProfileState? indexedFirstClearState;
         private HashSet<PublicPuzzleIdentity>? indexedFirstClearIdentities;
+        private int firstUnclearedIndex;
         private LocalProfileState? State=>saved.ConfirmedSnapshot?.Payload;
         private HashSet<PublicPuzzleIdentity>? ReadFirstClearIdentities()
         {
             var state=State;
-            if(state==null){indexedFirstClearState=null;indexedFirstClearIdentities=null;return null;}
+            if(state==null){indexedFirstClearState=null;indexedFirstClearIdentities=null;firstUnclearedIndex=0;return null;}
             if(!ReferenceEquals(state,indexedFirstClearState))
             {
                 var cleared=new HashSet<PublicPuzzleIdentity>(state.Levels.Where(l=>l.FirstClear!=null).Select(l=>l.Identity));
+                firstUnclearedIndex = 0;
+                while (firstUnclearedIndex < saved.Puzzles.Count && cleared.Contains(saved.Puzzles[firstUnclearedIndex].Identity))
+                    firstUnclearedIndex++;
                 indexedFirstClearIdentities=cleared;indexedFirstClearState=state;
             }
             return indexedFirstClearIdentities;
@@ -129,7 +133,9 @@ namespace STP.Bootstrap
         private int RecommendedIndex()
         {
             var cleared=ReadFirstClearIdentities();
-            for(int i=0;i<saved.Puzzles.Count;i++)if((cleared==null||!cleared.Contains(saved.Puzzles[i].Identity))&&saved.CanEnterPuzzle(i))return i;
+            // Unlocks and recovery state are live. Only skip the already completed prefix of this snapshot.
+            for(int i=firstUnclearedIndex;i<saved.Puzzles.Count;i++)
+                if((cleared==null||!cleared.Contains(saved.Puzzles[i].Identity))&&saved.CanEnterPuzzle(i))return i;
             return Math.Max(0,saved.State.SelectedIndex);
         }
         private bool Owns(string id)=>State?.Inventory.Ownership.Any(o=>o.ItemId==id)==true;

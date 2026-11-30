@@ -18,7 +18,12 @@ namespace STP.Presentation.UI
             owner.RegisterCallback<GeometryChangedEvent>(OnGeometry);sheet.contentContainer.RegisterCallback<GeometryChangedEvent>(OnGeometry);sheet.RegisterCallback<GeometryChangedEvent>(OnGeometry);
         }
         /// <summary>Measures after layout has applied current labels and optional controls.</summary>
-        public void Refresh(){if(disposed||pending!=null)return;pending=sheet.schedule.Execute(()=>{pending=null;Measure();});}
+        public void Refresh()
+        {
+            if (disposed || pending != null || sheet.style.display.value == DisplayStyle.None ||
+                owner.style.display.value == DisplayStyle.None) return;
+            pending=sheet.schedule.Execute(()=>{pending=null;Measure();});
+        }
         /// <summary>Releases only owned callbacks and scheduled measurement.</summary>
         public void Dispose(){if(disposed)return;disposed=true;pending?.Pause();pending=null;owner.UnregisterCallback<GeometryChangedEvent>(OnGeometry);sheet.contentContainer.UnregisterCallback<GeometryChangedEvent>(OnGeometry);sheet.UnregisterCallback<GeometryChangedEvent>(OnGeometry);}
         private void OnGeometry(GeometryChangedEvent change)=>Refresh();

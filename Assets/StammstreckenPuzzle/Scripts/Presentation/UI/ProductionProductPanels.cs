@@ -13,6 +13,7 @@ namespace STP.Presentation.UI
     {
         private static readonly string[] AudioGroups={"Master","Music","SFX","Ambience","UI"};
         private readonly VisualElement root;
+        private readonly ProductionUiElements namedElements;
         private readonly ProductionGameLocalization locale;
         private readonly Dictionary<Button,Action> actions=new Dictionary<Button,Action>();
         private readonly Dictionary<string,Button[]> audioButtons=new Dictionary<string,Button[]>(StringComparer.Ordinal);
@@ -47,6 +48,7 @@ namespace STP.Presentation.UI
         public ProductionProductPanels(VisualElement root,ProductionGameLocalization locale)
         {
             this.root=root??throw new ArgumentNullException(nameof(root));this.locale=locale??throw new ArgumentNullException(nameof(locale));
+            namedElements = new ProductionUiElements(root, "PRODUCT_PANEL_ELEMENT_MISSING:");
             Add("home-daily","daily.open",()=>{if(!CanUseOrdinaryPanelActions())return;dailyOpen=true;Refresh();});dailyFree=Add("daily-free","daily.free",()=>ClaimDaily(false));
             dailyVideo=Add("daily-video","daily.video",()=>ClaimDaily(true));dailyClose=Add("daily-close","notice.close",()=>{if(CanUseOrdinaryPanelActions()&&dailyTask==null){dailyOpen=false;Refresh();}});
             Add("profile-settings","settings.open",()=>{if(!CanUseOrdinaryPanelActions())return;settingsOpen=true;Refresh();});settingsClose=Add("settings-close","notice.close",()=>{if(CanUseOrdinaryPanelActions()&&settingsTask==null&&serviceTask==null){settingsOpen=false;Refresh();}});
@@ -141,13 +143,26 @@ namespace STP.Presentation.UI
         public void BindServices(Func<ProductionServiceState> read,Func<ProductionServiceAction,Task> action)
         {readServices=read??throw new ArgumentNullException(nameof(read));serviceAction=action??throw new ArgumentNullException(nameof(action));Refresh();}
         /// <summary>Projects read models after observing operation outcomes; tasks are not taken as grant truth.</summary>
-        public void Refresh()
+        public void Refresh() => Refresh(false);
+
+        internal void RefreshVisible() => Refresh(true);
+
+        private void Refresh(bool visibleOnly)
         {
             if(disposed)return;Poll(ref dailyTask,ref dailyFailed);Poll(ref settingsTask,ref settingsFailed);Poll(ref serviceTask,ref serviceFailed);
             if(!localDataInvoking)Poll(ref localDataTask,ref localDataFailed);if(localDataTask==null&&!localDataInvoking)localDataPendingAction=null;
             var previousLocalState=localDataState;ReadLocalData();if(IsLocalDataBlocking&&noticesOpen){noticesOpen=false;noticesContent.Clear();}var ordinary=!externalSuspended&&!IsLocalDataBlocking&&!noticesOpen&&!recoveryAttention;
             Visible("daily-overlay",dailyOpen&&!IsLocalDataBlocking);Visible("settings-overlay",settingsOpen&&!noticesOpen&&!IsLocalDataBlocking);
             Visible("notices-overlay",noticesOpen&&!IsLocalDataBlocking);
+            // Opening a panel refreshes all of its controls immediately. During play,
+            // keep checking local data and recovery, without polling the hidden daily and shop pages.
+            if (visibleOnly && ordinary && !dailyOpen && !settingsOpen && dailyTask == null &&
+                settingsTask == null && serviceTask == null && !localDataWasBusy &&
+                previousLocalState == localDataState && !localDataReadFailed)
+            {
+                RenderLocalData();
+                return;
+            }
             var noticesReady=!externalSuspended&&!localDataReadFailed&&!IsLocalDataBlocking;
             noticesOpenButton.SetEnabled(ordinary&&!localDataReadFailed&&noticesBound&&dailyTask==null&&settingsTask==null&&serviceTask==null);
             noticesClose.SetEnabled(noticesReady&&noticesOpen);noticesFont.SetEnabled(noticesReady&&noticesOpen);noticesScroll.SetEnabled(noticesReady);
@@ -361,7 +376,7 @@ namespace STP.Presentation.UI
         {if(task==null||!task.IsCompleted)return;var completed=task;task=null;try{completed.GetAwaiter().GetResult();}catch{failed=true;}}
         private static void Observe(Task? task){if(task!=null)_=task.ContinueWith(t=>{_ = t.Exception;},CancellationToken.None,TaskContinuationOptions.OnlyOnFaulted,TaskScheduler.Default);}
         private string L(string key,params object[] args)=>locale.Resolve(key,args);
-        private T Require<T>(string id)where T:VisualElement=>root.Q<T>(id)??throw new InvalidOperationException("PRODUCT_PANEL_ELEMENT_MISSING:"+id);
+        private T Require<T>(string id) where T : VisualElement => namedElements.Require<T>(id);
         private void Visible(string id,bool show)=>Require<VisualElement>(id).style.display=show?DisplayStyle.Flex:DisplayStyle.None;
         private Button Add(string id,string key,Action action){var b=Require<Button>(id);b.text=L(key);b.clicked+=action;actions.Add(b,action);return b;}
     }

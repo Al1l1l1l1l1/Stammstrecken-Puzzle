@@ -11,6 +11,7 @@ namespace STP.Infrastructure.Content
         /// <summary>Reserved candidate public catalog identity.</summary>
         public const string CatalogId = "qa-mobile-candidate-public";
         private readonly IReadOnlyList<PublicPuzzleInput> puzzles;
+        private readonly Dictionary<PublicPuzzleIdentity, PublicPuzzleInput> byIdentity;
         /// <summary>Verifies the existing public projection/hash and the injected full payload lock before publishing all 240 inputs.</summary>
         public MobileCandidateData(byte[] source, string expectedPublicCatalogHashSha256)
         {
@@ -38,13 +39,17 @@ namespace STP.Infrastructure.Content
                 result.Add(new PublicPuzzleInput(identity, rules, width, height, aSide, aIndex, bSide, bIndex, rows, columns));
             }
             Identity = new CatalogIdentity(CatalogId, 1, hash, CatalogUse.InternalPreview, CatalogApprovalStatus.Draft); puzzles = result.AsReadOnly();
+            byIdentity = result.ToDictionary(puzzle => puzzle.Identity);
         }
         /// <summary>Explicit nonproduction catalog provenance.</summary>
         public CatalogIdentity Identity { get; }
         /// <summary>Complete copied season inputs.</summary>
         public IReadOnlyList<PublicPuzzleInput> Puzzles => puzzles;
         /// <summary>Exact immutable identity lookup, with no same-ID/hash fallback.</summary>
-        public bool TryGet(PublicPuzzleIdentity identity, out PublicPuzzleInput? puzzle) { puzzle = puzzles.SingleOrDefault(p => p.Identity.Equals(identity)); return puzzle != null; }
+        public bool TryGet(PublicPuzzleIdentity identity, out PublicPuzzleInput? puzzle) {
+            puzzle = null;
+            return identity != null && byIdentity.TryGetValue(identity, out puzzle);
+        }
         private static void Require(bool value, string code) { if (!value) throw new ArgumentException(code); }
         private static JsonValue Need(JsonValue value, string name) => value.Get(name) ?? throw new ArgumentException("CANDIDATE_PUBLIC_FIELDS");
         private static JsonValue Shape(JsonValue value, params string[] names) { Require(value.Kind == JsonKind.Object && value.Members.Count == names.Length && value.Members.All(m => names.Contains(m.Name, StringComparer.Ordinal)), "CANDIDATE_PUBLIC_FIELDS"); return value; }

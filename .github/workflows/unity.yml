@@ -53,6 +53,16 @@ on:
   push:
     branches: ["**"]
   workflow_dispatch:
+    inputs:
+      device_build:
+        description: 'WP-049: aktuelle Spieltests, Android-Build und Gerätelauf als ergänzende Leistungsmessung'
+        required: false
+        type: boolean
+        default: false
+      device_run:
+        description: 'Nur WP-049: vorhandene APK und Saisonspielstand erneut auf Android prüfen (Laufnummer)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -67,6 +77,9 @@ env:
 
 jobs:
   changes-preflight:
+    permissions:
+      actions: read
+      contents: read
     name: changes-preflight
     runs-on: ubuntu-24.04
     outputs:
@@ -89,11 +102,30 @@ jobs:
       - name: Änderungsklassifikation und ihre deterministischen Negativproben prüfen
         id: classify
         env:
+          DEVICE_BUILD: ${{ inputs.device_build }}
+          DEVICE_RUN: ${{ inputs.device_run }}
+          GH_TOKEN: ${{ github.token }}
           EVENT_BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
           EVENT_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
           EVENT_MERGE: ${{ github.sha }}
         run: |
           set -euo pipefail
+          if [[ "$DEVICE_BUILD" == true || -n "$DEVICE_RUN" ]]; then
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == rework/wp-049-abschluss ]]
+            if [[ "$DEVICE_BUILD" == true ]]; then
+              [[ -z "$DEVICE_RUN" ]]
+              echo 'requires_unity=true' >> "$GITHUB_OUTPUT"
+              echo 'unity_status=ANDROID_PLAYTEST' >> "$GITHUB_OUTPUT"
+            else
+              [[ "$DEVICE_RUN" =~ ^[0-9]+$ ]]
+              source_sha="$(gh run view "$DEVICE_RUN" --json headSha --jq .headSha)"
+              git merge-base --is-ancestor "$source_sha" HEAD
+              git diff --exit-code "$source_sha" HEAD -- Assets Packages ProjectSettings Content
+              echo 'requires_unity=false' >> "$GITHUB_OUTPUT"
+              echo 'unity_status=DEVICE_RECHECK' >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           PYTHONDONTWRITEBYTECODE=1 python3 tools/ci/test_change_scope.py
           PYTHONDONTWRITEBYTECODE=1 python3 tools/ci/test_prepare_coverage.py
           PYTHONDONTWRITEBYTECODE=1 python3 tools/ci/test_verify_coverage.py
@@ -110,6 +142,12 @@ jobs:
         run: |
           set -euo pipefail
           case "${UNITY_STATUS}" in
+            ANDROID_PLAYTEST)
+              echo "Ergänzende Android-Leistungsmessung mit aktuellen Spieltests und neu gebauter APK."
+              ;;
+            DEVICE_RECHECK)
+              echo "Nur das installierte Android-Paket wird erneut geprüft."
+              ;;
             REQUIRED)
               echo "Unity source checks REQUIRED: ${UNITY_REASON}"
               ;;
@@ -459,33 +497,27 @@ jobs:
   unity-environment-ios:
     name: unity-environment-ios
     needs: [changes-preflight]
-    if: needs.changes-preflight.outputs.requires_unity == 'true'
+    if: ${{ false }} # iOS bis zum iOS-Start deaktiviert, siehe WP-049
     runs-on: macos-15
     timeout-minutes: 90
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
+      - name: Repository auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
       - name: Unity-Editor-Installation aus Cache wiederherstellen
         id: cache-unity
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /Applications/Unity/Hub/Editor/6000.3.23f1
-          key: unity-editor-macos15-6000.3.23f1-ios-v1
+          key: unity-editor-macos15-6000.3.23f1-ios-pkg-v2
           save-always: true
 
-      - name: Unity Hub installieren
+      - name: Signierten Unity-Editor mit iOS-Unterstützung installieren
         if: steps.cache-unity.outputs.cache-hit != 'true'
-        run: brew install --cask unity-hub
-
-      - name: Unity 6000.3.23f1 mit iOS-Modul installieren (Changeset-gepinnt)
-        if: steps.cache-unity.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          "/Applications/Unity Hub.app/Contents/MacOS/Unity Hub" -- --headless install \
-            --version "${STP_UNITY_VERSION}" --changeset "${STP_UNITY_CHANGESET}" \
-            --module ios --architecture arm64
-          test -d "/Applications/Unity/Hub/Editor/${STP_UNITY_VERSION}/Unity.app"
+        run: bash tools/ci/install-unity-ios.sh
 
       - name: Editor-Version prüfen (direkter Bundle-Pfad)
         run: |
@@ -535,7 +567,7 @@ jobs:
   unity-compile-editmode:
     name: unity-compile-editmode
     needs: [changes-preflight, project-preflight, unity-config]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true' && needs.changes-preflight.outputs.unity_status != 'ANDROID_PLAYTEST'
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -638,7 +670,11 @@ jobs:
   unity-playmode-bootstrap-smoke:
     name: unity-playmode-bootstrap-smoke
     needs: [changes-preflight, project-preflight, unity-config, unity-compile-editmode]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: >-
+      !cancelled() && needs.project-preflight.result == 'success' && needs.unity-config.outputs.ready == 'true' &&
+      needs.changes-preflight.outputs.requires_unity == 'true' &&
+      (needs.unity-compile-editmode.result == 'success' ||
+       (needs.changes-preflight.outputs.unity_status == 'ANDROID_PLAYTEST' && needs.unity-compile-editmode.result == 'skipped'))
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -728,7 +764,7 @@ jobs:
       - name: Bahnwelt auf dem virtuellen Handybildschirm durchspielen
         if: >-
           !cancelled() && hashFiles('TestResults/playmode.xml') != '' &&
-          (github.ref_name == 'rework/wp-047-welt' || github.head_ref == 'rework/wp-047-welt')
+          (github.ref_name == 'main' || startsWith(github.ref_name, 'rework/wp-') || startsWith(github.head_ref, 'rework/wp-'))
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
           STP_STATION_FRAMES: "1"
@@ -766,7 +802,10 @@ jobs:
   unity-android-development-il2cpp:
     name: unity-android-development-il2cpp
     needs: [changes-preflight, project-preflight, unity-config, unity-playmode-bootstrap-smoke]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: >-
+      !cancelled() && needs.project-preflight.result == 'success' && needs.unity-config.outputs.ready == 'true' &&
+      needs.changes-preflight.outputs.requires_unity == 'true' &&
+      needs.unity-playmode-bootstrap-smoke.result == 'success'
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -795,6 +834,7 @@ jobs:
 
       - name: Vollständigen Android-Candidate bauen und tatsächliches APK prüfen
         env:
+          STP_MEASURE_PC: ${{ inputs.device_build || github.ref_name == 'rework/wp-049-abschluss' }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
@@ -803,6 +843,7 @@ jobs:
             -w "${GITHUB_WORKSPACE}" \
             -e UNITY_EMAIL -e UNITY_PASSWORD \
             -e STP_PROJECT_PATH="${GITHUB_WORKSPACE}" \
+            -e STP_MEASURE_PC \
             -e STP_BUILD_LABEL="ci-android-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             -e STP_NATIVE_CALLER_CHECKOUT="${GITHUB_SHA}" \
             -e STP_SOURCE_BINDING="CI checkout ${GITHUB_SHA}; run ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT}; declared MobilePreviewBuild settings, no independent clean-source attestation" \
@@ -825,6 +866,11 @@ jobs:
                 --build-log Builds/CI/Android/unity-build.log \
                 --editor-data /opt/unity/Editor/Data \
                 --build-label "${STP_BUILD_LABEL}" --source-binding "${STP_SOURCE_BINDING}"
+              if [[ "${STP_MEASURE_PC}" == true ]]; then
+                unity-editor -batchmode -nographics -projectPath "${STP_PROJECT_PATH}" -buildTarget Android \
+                  -executeMethod STP.Editor.Build.MobilePreviewBuild.BuildAndroidEmulatorMeasurement \
+                  -quit -logFile Builds/CI/Android/unity-emulator.log
+              fi
             '
 
       - name: Android-Buildartefakt archivieren
@@ -839,7 +885,7 @@ jobs:
   unity-ios-export:
     name: unity-ios-export
     needs: [changes-preflight, project-preflight, unity-config, unity-android-development-il2cpp]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: ${{ false }} # iOS bis zum iOS-Start deaktiviert, siehe WP-049
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -857,21 +903,12 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /Applications/Unity/Hub/Editor/6000.3.23f1
-          key: unity-editor-macos15-6000.3.23f1-ios-v1
+          key: unity-editor-macos15-6000.3.23f1-ios-pkg-v2
           save-always: true
 
-      - name: Unity Hub installieren
+      - name: Signierten Unity-Editor mit iOS-Unterstützung installieren
         if: steps.cache-unity.outputs.cache-hit != 'true'
-        run: brew install --cask unity-hub
-
-      - name: Unity 6000.3.23f1 mit iOS-Modul installieren (Changeset-gepinnt)
-        if: steps.cache-unity.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          "/Applications/Unity Hub.app/Contents/MacOS/Unity Hub" -- --headless install \
-            --version "${STP_UNITY_VERSION}" --changeset "${STP_UNITY_CHANGESET}" \
-            --module ios --architecture arm64
-          test -d "/Applications/Unity/Hub/Editor/${STP_UNITY_VERSION}/Unity.app"
+        run: bash tools/ci/install-unity-ios.sh
 
       - name: Editor-Version prüfen (direkter Bundle-Pfad)
         run: |
@@ -974,3 +1011,47 @@ jobs:
         run: |
           LIC_CLIENT="/Applications/Unity/Hub/Editor/${STP_UNITY_VERSION}/Unity.app/Contents/Helpers/UnityLicensingClient.app/Contents/MacOS/Unity.Licensing.Client"
           "${LIC_CLIENT}" --username "${UNITY_EMAIL}" --password "${UNITY_PASSWORD}" --deactivate-all || true
+
+  android-device:
+    name: android-device
+    needs: [changes-preflight, unity-playmode-bootstrap-smoke, unity-android-development-il2cpp]
+    if: >-
+      !cancelled() && needs.changes-preflight.result == 'success' &&
+      ((needs.changes-preflight.outputs.unity_status == 'DEVICE_RECHECK' && github.ref_name == 'rework/wp-049-abschluss') ||
+       (needs.unity-playmode-bootstrap-smoke.result == 'success' && needs.unity-android-development-il2cpp.result == 'success' &&
+        (github.ref_name == 'main' || github.ref_name == 'rework/wp-049-abschluss' || github.head_ref == 'rework/wp-049-abschluss')))
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Spiel und Android-Test laden
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gebaute APK und vorbereiteten Spielstand laden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.device_run || github.run_id }}
+        run: |
+          source_sha="$(gh run view "$SOURCE_RUN" --json headSha --jq .headSha)"
+          git diff --exit-code "$source_sha" HEAD -- Assets Packages ProjectSettings Content
+          gh run download "$SOURCE_RUN" -n android-development-il2cpp -D apk
+          gh run download "$SOURCE_RUN" -n playmode-results -D seed
+      - name: Android-Spiel vom Einstieg bis zur Betriebsrevision bedienen
+        timeout-minutes: 45
+        run: bash tools/ci/run-android-device.sh
+      - name: Handyansichten und Messwerte aufbewahren
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: android-device-results
+          path: DeviceResults/
+      - name: Geprüfte Android-App als direkte APK bereitstellen
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          path: apk/MobilePreview/Android/stp-mobile-preview.apk
+          archive: false
+          if-no-files-found: error

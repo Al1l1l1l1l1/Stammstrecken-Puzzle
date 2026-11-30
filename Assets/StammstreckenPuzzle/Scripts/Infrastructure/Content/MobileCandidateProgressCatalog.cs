@@ -10,17 +10,33 @@ namespace STP.Infrastructure.Content
     {
         private sealed class CampaignView : ILockedCampaignCatalog
         {
-            internal CampaignView(CatalogIdentity identity,LockedCampaignEntry[] entries){Identity=identity;Entries=System.Array.AsReadOnly(entries);}
+            private readonly Dictionary<PublicPuzzleIdentity, LockedCampaignEntry> byPuzzle;
+            internal CampaignView(CatalogIdentity identity, LockedCampaignEntry[] entries)
+            {
+                Identity = identity;
+                Entries = System.Array.AsReadOnly(entries);
+                byPuzzle = entries.ToDictionary(entry => entry.Puzzle);
+            }
             public CatalogIdentity Identity {get;}
             public IReadOnlyList<LockedCampaignEntry> Entries {get;}
-            public bool TryGet(PublicPuzzleIdentity identity,out LockedCampaignEntry? entry){entry=Entries.SingleOrDefault(e=>e.Puzzle.Equals(identity));return entry!=null;}
+            public bool TryGet(PublicPuzzleIdentity identity,out LockedCampaignEntry? entry){
+                entry = null;
+                return identity != null && byPuzzle.TryGetValue(identity, out entry);
+            }
         }
         private sealed class CompletionView : ILockedCompletionCatalog
         {
-            private readonly IReadOnlyList<CompletionValues> values;
-            internal CompletionView(CatalogIdentity identity,CompletionValues[] entries){Identity=identity;values=System.Array.AsReadOnly(entries);}
+            private readonly Dictionary<PublicPuzzleIdentity, CompletionValues> byPuzzle;
+            internal CompletionView(CatalogIdentity identity, CompletionValues[] entries)
+            {
+                Identity = identity;
+                byPuzzle = entries.ToDictionary(entry => entry.Puzzle);
+            }
             public CatalogIdentity Identity {get;}
-            public bool TryGet(PublicPuzzleIdentity identity,out CompletionValues? value){value=values.SingleOrDefault(e=>e.Puzzle.Equals(identity));return value!=null;}
+            public bool TryGet(PublicPuzzleIdentity identity,out CompletionValues? value){
+                value = null;
+                return identity != null && byPuzzle.TryGetValue(identity, out value);
+            }
         }
         /// <summary>Strictly validates both complete sources and exact injected 240-puzzle identities; completion hash covers the entire wrapper.</summary>
         public MobileCandidateProgressCatalog(IPublicPuzzleCatalog puzzles,byte[] campaignUtf8,byte[] completionUtf8,ICanonicalJson canonicalJson,string expectedCampaignHashSha256,string expectedCompletionHashSha256)
@@ -29,7 +45,7 @@ namespace STP.Infrastructure.Content
             var cb=Canonical(canonicalJson,campaignUtf8);var vb=Canonical(canonicalJson,completionUtf8);Require(LocalSaveHash.Bytes(cb)==expectedCampaignHashSha256&&LocalSaveHash.Bytes(vb)==expectedCompletionHashSha256,"CANDIDATE_CATALOG_LOCK_MISMATCH");var c=Parse(cb);var wrapper=Parse(vb);
             Fields(c,"schemaVersion","catalogId","catalogRevision","approvalStatus","seasons");Integer(c,"schemaVersion",2);Text(c,"catalogId","campaign-qa-mobile-candidate");Text(c,"approvalStatus","DRAFT");Integer(c,"catalogRevision",1);
             Fields(wrapper,"reviewCompletionContractVersion","completionCatalog","starTimes");Integer(wrapper,"reviewCompletionContractVersion",1);var v=Need(wrapper,"completionCatalog");Fields(v,"schemaVersion","catalogId","catalogRevision","approvalStatus","rewardDefinitions","completionMoments");Integer(v,"schemaVersion",1);Text(v,"catalogId","completion-qa-mobile-candidate");Integer(v,"catalogRevision",1);Text(v,"approvalStatus","DRAFT");
-            var campaignId=new CatalogIdentity("campaign-qa-mobile-candidate",1,LocalSaveHash.Bytes(cb),CatalogUse.InternalPreview,CatalogApprovalStatus.Draft);var completionId=new CatalogIdentity("completion-qa-mobile-candidate",1,LocalSaveHash.Bytes(vb),CatalogUse.InternalPreview,CatalogApprovalStatus.Draft);
+            var campaignId=new CatalogIdentity("campaign-qa-mobile-candidate",1,expectedCampaignHashSha256,CatalogUse.InternalPreview,CatalogApprovalStatus.Draft);var completionId=new CatalogIdentity("completion-qa-mobile-candidate",1,expectedCompletionHashSha256,CatalogUse.InternalPreview,CatalogApprovalStatus.Draft);
             var publicItems=puzzles.Puzzles.ToArray();Require(publicItems.Length==240&&publicItems.Select(p=>p.Identity.PuzzleId).Distinct(StringComparer.Ordinal).Count()==240,"CANDIDATE_PUBLIC_MEMBERSHIP_INVALID");var entries=new List<LockedCampaignEntry>();var seasons=Array(Need(c,"seasons"));Require(seasons.Count==1,"CANDIDATE_MEMBERSHIP_INVALID");var season=seasons[0];Fields(season,"id","order","titleKey","unlock","sections");Text(season,"id","S1");Integer(season,"order",1);Key(season,"titleKey");Always(Need(season,"unlock"));var sections=Array(Need(season,"sections"));Require(sections.Count==5,"CANDIDATE_MEMBERSHIP_INVALID");
             for(int si=0;si<5;si++){var section=sections[si];string sid="S1-"+(si+1).ToString("D2");Fields(section,"id","order","titleKey","unlock","routes");Text(section,"id",sid);Integer(section,"order",si+1);Key(section,"titleKey");Always(Need(section,"unlock"));var routes=Array(Need(section,"routes"));Require(routes.Count==4,"CANDIDATE_MEMBERSHIP_INVALID");for(int ri=0;ri<4;ri++){var route=routes[ri];string rid=sid+"-"+(ri+1).ToString("D2");Fields(route,"id","order","titleKey","unlock","levels");Text(route,"id",rid);Integer(route,"order",ri+1);Key(route,"titleKey");Always(Need(route,"unlock"));var levels=Array(Need(route,"levels"));Require(levels.Count==12,"CANDIDATE_MEMBERSHIP_INVALID");for(int li=0;li<12;li++){var level=levels[li];string id=rid+"-"+(li+1).ToString("D2");Fields(level,"puzzleId","order","unlock");Text(level,"puzzleId",id);Integer(level,"order",li+1);Linear(Need(level,"unlock"),entries.Count==0?null:entries[entries.Count-1].Puzzle.PuzzleId);var item=publicItems.SingleOrDefault(p=>p.Identity.PuzzleId==id);Require(item!=null&&puzzles.TryGet(item.Identity,out var exact)&&exact!=null&&exact.Identity.Equals(item.Identity),"CANDIDATE_PUBLIC_MEMBERSHIP_INVALID");entries.Add(new LockedCampaignEntry(campaignId,item!.Identity,"S1",sid,rid,li+1,entries.Count==0?System.Array.Empty<string>():new[]{entries[entries.Count-1].Puzzle.PuzzleId}));}}}
             var rewards=Array(Need(v,"rewardDefinitions"));Require(rewards.Count==5||rewards.Count==6,"CANDIDATE_COMPLETION_INVALID");string[] reasons={"LEVEL_FIRST_CLEAR","LEVEL_SECOND_STAR","LEVEL_THIRD_STAR","ROUTE_CLEAR","SECTION_CLEAR"};string[] kinds={"LEVEL","LEVEL","LEVEL","ROUTE","SECTION"};int[] amounts={15,5,10,60,150};var actualAmounts=new int[5];for(int i=0;i<5;i++){var reward=rewards.SingleOrDefault(r=>Need(r,"reasonCode").Kind==JsonKind.String&&Need(r,"reasonCode").StringValue==reasons[i]);Require(reward!=null,"CANDIDATE_COMPLETION_INVALID");Fields(reward!,"reasonCode","subjectKind","amountPatience","claimCardinality");Text(reward!,"subjectKind",kinds[i]);Text(reward!,"claimCardinality","ONCE_PER_SUBJECT");Integer(reward!,"amountPatience",amounts[i]);actualAmounts[i]=(int)Need(reward!,"amountPatience").IntegerValue;}

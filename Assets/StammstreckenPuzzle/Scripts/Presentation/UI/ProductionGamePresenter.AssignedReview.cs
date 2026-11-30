@@ -69,6 +69,7 @@ namespace STP.Presentation.UI
         private void BindPuzzleView(IReviewPuzzleSession? next)
         {
             if(ReferenceEquals(view,next))return;
+            currentCampaignIndex = CampaignIndexFor(next);
             exposureGate?.Dispose();exposureGate=null;exposureArmed=Guid.Empty;
             Grid?.Dispose();Grid?.RemoveFromHierarchy();view=next;renderedRevision=-1;renderedSecond=-1;renderedState=-1;zoom=false;
             if(view!=null){Grid=new ProductionPuzzleGrid(view,locale.Resolve,ActivateCell);Grid.NativeStage=memory!=null;viewport.Add(Grid);Grid.SetTrainAppearance(selectedCosmetics);LayoutGridViewport();viewport.scrollOffset=UnityEngine.Vector2.zero;}

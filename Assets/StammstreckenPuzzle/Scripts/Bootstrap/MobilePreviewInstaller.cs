@@ -221,7 +221,9 @@ namespace STP.Bootstrap
         }
 
         /// <summary>Read-only reference and public-catalog preflight.</summary>
-        public void ValidateReferences()
+        public void ValidateReferences() => ValidateReferences(validateCandidateCatalog: true);
+
+        private void ValidateReferences(bool validateCandidateCatalog)
         {
             if (tree == null || styles == null || locale == null || panel == null ||
                 publicData == null || campaignData == null || completionData == null || railwayAssets == null)
@@ -240,7 +242,8 @@ namespace STP.Bootstrap
             else if(candidateBindings!=null)
             {
                 if(cosmeticsData==null)throw new InvalidOperationException("CANDIDATE_COSMETICS_MISSING");
-                MobileCandidateComposition.ValidateCatalogBytes(publicData.bytes,campaignData.bytes,completionData.bytes,cosmeticsData.bytes,candidateBindings.bytes);
+                if (validateCandidateCatalog)
+                    MobileCandidateComposition.ValidateCatalogBytes(publicData.bytes,campaignData.bytes,completionData.bytes,cosmeticsData.bytes,candidateBindings.bytes);
             }
             else SavedPublic240ReviewInstaller.ValidateCatalogData(publicData, campaignData, completionData);
         }
@@ -291,12 +294,36 @@ namespace STP.Bootstrap
         private void Awake()
         {
             started = true;
-            ValidateReferences();
+            // CreateAsync validates the same candidate bytes before opening the save or enabling play.
+            ValidateReferences(validateCandidateCatalog: false);
             clock = new LocalSaveClock();
             dispatcher = new MainThreadSaveDispatcher();
+            string root = StorageRoot;
+#if UNITY_EDITOR && UNITY_INCLUDE_TESTS
+            if (testRoot != null) root = testRoot;
+#endif
+            // The worker reads private copies of the scene data while the main thread constructs the view.
+            Task<MobileCandidateComposition>? preparing = null;
+            if (candidateBindings != null)
+            {
+                preparing = PrepareCandidateAsync(root);
+                InitializeTask = preparing;
+            }
             Document = gameObject.AddComponent<UIDocument>();
             Document.panelSettings = panel;
             tree!.CloneTree(Document.rootVisualElement);
+#if DEVELOPMENT_BUILD
+            AddBuildTimeExport(Document.rootVisualElement);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            EnableDeviceCheck();
+#endif
+#endif
+            if (UnityEngine.Application.isMobilePlatform)
+            {
+                Document.rootVisualElement.RegisterCallback<PointerDownEvent>(OnFrameInput, TrickleDown.TrickleDown);
+                Document.rootVisualElement.RegisterCallback<PointerMoveEvent>(OnFrameDrag, TrickleDown.TrickleDown);
+                WakeFrameRate();
+            }
             Document.rootVisualElement.styleSheets.Add(styles!);
             presenter = new ProductionGamePresenter(Document.rootVisualElement, locale!, () => clock.MonotonicMilliseconds, RunRequestAsync);
             if(offlineNotices!=null)presenter.BindOfflineNotices(offlineNotices.text);
@@ -323,34 +350,39 @@ namespace STP.Bootstrap
                 if(cue==ProductionFeedbackCue.ToolFocus||cue==ProductionFeedbackCue.TrackSeat||cue==ProductionFeedbackCue.EmptyMark||
                     cue==ProductionFeedbackCue.OccupancyNote||cue==ProductionFeedbackCue.Clear||cue==ProductionFeedbackCue.Undo)haptics?.PulseInteraction();
             });
-            string root = StorageRoot;
-#if UNITY_EDITOR && UNITY_INCLUDE_TESTS
-            if (testRoot != null) root = testRoot;
-#endif
             var bulletins=Document.rootVisualElement.Q("station-assets").dataSource as StationBulletins
                 ?? throw new InvalidOperationException("STATION_ASSETS_MISSING");
             presenter.BindStation(root,bulletins,StpWorldCamera.Attach(output,bulletins.railwayShader),()=>ride?.Tick(1000),name=>gameAudio?.Play(name));
-            InitializeTask = StartAsync(root, ++startupEpoch);
+            InitializeTask = StartAsync(root, ++startupEpoch, preparing);
             operation = InitializeTask;
         }
 
-        private async Task StartAsync(string root, int epoch)
+        private async Task<MobileCandidateComposition> PrepareCandidateAsync(string root)
+        {
+            ValidateQaApplication();
+            string build = UnityEngine.Application.isEditor ? "editor-mobile-preview" : UnityEngine.Application.buildGUID;
+            return await MobileCandidateComposition.CreateAsync(publicData!.bytes, campaignData!.bytes, completionData!.bytes,
+                cosmeticsData!.bytes, candidateBindings!.bytes, root, clock!, dispatcher!, UnityEngine.Application.version,
+                build, lifetime.Token, endlessProfilesData?.bytes, endlessCompletionData?.bytes, endlessBindingsData?.bytes);
+        }
+
+        private static void ValidateQaApplication()
+        {
+            var configuration = new BootstrapConfiguration();
+            SavedPublic240ReviewInstaller.ValidateQaProfile(configuration.Profile,
+                UnityEngine.Application.isEditor ? configuration.ApplicationIdentifier : UnityEngine.Application.identifier);
+        }
+
+        private async Task StartAsync(string root, int epoch, Task<MobileCandidateComposition>? preparing = null)
         {
             fault = false; saveBlocked = false;
             presenter!.ShowStartupLoading();
             try
             {
-                if(runtimeBindingsData==null)
-                {
-                    var configuration = new BootstrapConfiguration();
-                    SavedPublic240ReviewInstaller.ValidateQaProfile(configuration.Profile,
-                        UnityEngine.Application.isEditor ? configuration.ApplicationIdentifier : UnityEngine.Application.identifier);
-                }
-                else if(!UnityEngine.Application.isEditor)MobileApplicationProfile.Validate(UnityEngine.Application.identifier,true);
-                byte[] p = publicData!.bytes, c = campaignData!.bytes, v = completionData!.bytes;
                 string build = UnityEngine.Application.isEditor ? "editor-mobile-preview" : UnityEngine.Application.buildGUID;
                 if(runtimeBindingsData!=null)
                 {
+                    if (!UnityEngine.Application.isEditor) MobileApplicationProfile.Validate(UnityEngine.Application.identifier, true);
                     var sources=ReadRuntimeInputs();
                     runtime=await ProductionGameComposition.CreateAsync(sources,root,clock!,dispatcher!,UnityEngine.Application.version,build,lifetime.Token);
                     if(disposed||epoch!=startupEpoch)return;
@@ -359,16 +391,15 @@ namespace STP.Bootstrap
                 }
                 else if(candidateBindings!=null)
                 {
-                    candidate=await MobileCandidateComposition.CreateAsync(p,c,v,cosmeticsData!.bytes,candidateBindings.bytes,root,
-                        clock!,dispatcher!,UnityEngine.Application.version,build,lifetime.Token,
-                        endlessProfilesData?.bytes,endlessCompletionData?.bytes,endlessBindingsData?.bytes);
+                    candidate = await (preparing ?? PrepareCandidateAsync(root));
                     if(disposed||epoch!=startupEpoch)return;
                     fullGame=new FullGameRuntimeContext(candidate);
                     model=SavedPublic240ReviewSession.ForMobileCandidate(candidate.Persisted,candidate.Autosave,candidate.Catalog,clock!,dispatcher!,candidate.Profile);
                 }
                 else
                 {
-                    var composition = await SavedPublic240Composition.CreateAsync(p, c, v, root, clock!, dispatcher!,
+                    ValidateQaApplication();
+                    var composition = await SavedPublic240Composition.CreateAsync(publicData!.bytes, campaignData!.bytes, completionData!.bytes, root, clock!, dispatcher!,
                         UnityEngine.Application.version, build, lifetime.Token);
                     if (disposed || epoch != startupEpoch) return;
                     model = new SavedPublic240ReviewSession(composition.Persisted, composition.Autosave, composition.Catalog, clock!, dispatcher!);
@@ -512,13 +543,48 @@ namespace STP.Bootstrap
         private void ClearHintDisplayProjection()
         {hintDisplayModel=null;hintDisplayPolicy=null;hintDisplayPayload=null;hintDisplayIdentity=null;hintDisplayCredits=0;}
         private static int RequiredIndex(SavedReviewUiRequest request) => request.PuzzleIndex ?? throw new ArgumentException("PREVIEW_PUZZLE_MISSING");
+        private float lastFrameActivity;
+        private long frameRevision = -1;
+        private Guid frameAttempt;
+
+        private void WakeFrameRate()
+        {
+            lastFrameActivity = Time.unscaledTime;
+            if (UnityEngine.Application.targetFrameRate != 60) UnityEngine.Application.targetFrameRate = 60;
+        }
+        private void OnFrameInput(PointerDownEvent evt) => WakeFrameRate();
+        private void OnFrameDrag(PointerMoveEvent evt) { if (evt.pressedButtons != 0) WakeFrameRate(); }
+
+        private void UpdateFrameRate()
+        {
+            if (!UnityEngine.Application.isMobilePlatform) return;
+            var view = model?.PuzzleView;
+            if (view == null || presenter?.IsPuzzleScreenActive != true || presenter.IsProductModalOpen ||
+                presenter.IsHelpOpen || view.Phase != DevelopmentPreviewPhase.Editing || ride != null ||
+                view.AttemptId != frameAttempt || view.Revision != frameRevision)
+                WakeFrameRate();
+            else if (Time.unscaledTime - lastFrameActivity >= 2f && UnityEngine.Application.targetFrameRate != 30)
+                UnityEngine.Application.targetFrameRate = 30;
+            frameRevision = view?.Revision ?? -1;
+            frameAttempt = view?.AttemptId ?? Guid.Empty;
+        }
+
         private void Update()
         {
             if (disposed) return;
-            dispatcher?.Drain(); ApplySafeArea(); presenter?.Refresh();
-            // Frame-local comparison only: never suppress either gameplay refresh while a puzzle exists.
+#if DEVELOPMENT_BUILD && UNITY_ANDROID && !UNITY_EDITOR
+            PollDeviceCheck();
+#endif
+            UpdateFrameRate();
+            dispatcher?.Drain(); ApplySafeArea(); presenter?.RefreshFrame();
+            // The first projection always polls the UI. Project again in this frame only
+            // when the root subsequently changes what the player sees or can do.
             var frameModel=model;var framePresenter=presenter;var frameState=model?.State;
-            bool frameHadPuzzle=model?.PuzzleView!=null;
+            var frameView = model?.PuzzleView;
+            var viewRevision = frameView?.Revision;
+            var viewPhase = frameView?.Phase;
+            var viewPaused = frameView?.IsPaused;
+            var frameRide = ride;
             bool frameSuspended=suspended,frameSaveBlocked=saveBlocked,frameFault=fault;
             bool? frameHelp=presenter?.IsHelpOpen,frameModal=presenter?.IsProductModalOpen,framePuzzleScreen=presenter?.IsPuzzleScreenActive;
             bool frameExternal=paused||!focused||experience?.IsNativeUiBusy==true;
@@ -533,12 +599,13 @@ namespace STP.Bootstrap
                     operation = ObserveAsync(() => model.TickAutosaveAsync(lifetime.Token));
             }
             UpdateRide();RefreshAudio();
-            // The unchanged first refresh polls every frame. A background completion is observed there next frame;
-            // Root-owned state/view/modal/lifecycle changes still receive their same-frame second projection.
-            if(frameHadPuzzle||model.PuzzleView!=null||!ReferenceEquals(frameModel,model)||!ReferenceEquals(framePresenter,presenter)||
+            var currentView = model.PuzzleView;
+            bool puzzleChanged = !ReferenceEquals(frameView,currentView) || viewRevision != currentView?.Revision ||
+                viewPhase != currentView?.Phase || viewPaused != currentView?.IsPaused;
+            if(puzzleChanged||ride!=null||frameRide!=ride||!ReferenceEquals(frameModel,model)||!ReferenceEquals(framePresenter,presenter)||
                 !ReferenceEquals(frameState,model.State)||frameSuspended!=suspended||frameSaveBlocked!=saveBlocked||frameFault!=fault||
                 frameHelp!=presenter.IsHelpOpen||frameModal!=presenter.IsProductModalOpen||framePuzzleScreen!=presenter.IsPuzzleScreenActive||
-                frameExternal!=(paused||!focused||experience?.IsNativeUiBusy==true))presenter.Refresh();
+                frameExternal!=(paused||!focused||experience?.IsNativeUiBusy==true))presenter.RefreshFrame();
         }
         private async Task ObserveAsync(Func<Task> action)
         {
@@ -565,6 +632,9 @@ namespace STP.Bootstrap
                 {
                     try
                     {
+#if DEVELOPMENT_BUILD
+                        RecordBuildTime(view.Width, view.Height);
+#endif
                         ride = new ProductionTrainRide(view.BuiltPath, view.EndpointA, view.EndpointB, view.Width, view.Height, 3.2f/Mathf.Max(1,view.BuiltPath.Count));
                         rideAttempt = attempt; rideView = view;
                         gameAudio?.Play("RouteReveal");gameAudio?.Play("Gong");gameAudio?.Play("TrainStart");
@@ -641,7 +711,12 @@ namespace STP.Bootstrap
             experience?.Dispose();DisposeRide(); presenter?.Dispose(); model?.Dispose();
             serviceWork=Task.WhenAll(serviceWork,experience?.Pending??Task.CompletedTask);
             if (output != null) UnityEngine.Object.Destroy(output.gameObject);
-            if (Document != null) Document.rootVisualElement?.Clear();
+            if (Document != null && Document.rootVisualElement != null)
+            {
+                Document.rootVisualElement.UnregisterCallback<PointerDownEvent>(OnFrameInput, TrickleDown.TrickleDown);
+                Document.rootVisualElement.UnregisterCallback<PointerMoveEvent>(OnFrameDrag, TrickleDown.TrickleDown);
+                Document.rootVisualElement.Clear();
+            }
             ShutdownTask = FinishShutdownAsync(Task.WhenAll(operation,lifecycle,hintWork,InitializeTask,DrainClosedExperienceAsync(serviceWork),
                 localDataOperation,deletionDrain??Task.CompletedTask,CloseLocalDiagnosticsAsync()));
         }
