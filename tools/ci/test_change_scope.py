@@ -311,7 +311,8 @@ class ChangeScopeTests(unittest.TestCase):
         self.assertEqual(workflow.count("--activate-all --include-personal"), 6)
         self.assertEqual(workflow.count("--deactivate-all || true"), 4)
         self.assertIn("name: android-device-results", workflow)
-        self.assertEqual(workflow.count("actions/upload-artifact@"), 5)
+        self.assertIn("path: apk/MobilePreview/Android/stp-mobile-preview.apk\n          archive: false", workflow)
+        self.assertEqual(workflow.count("actions/upload-artifact@"), 6)
 
     def test_actual_unity_workflow_has_cheap_preflight_and_gates_all_unity_work(self) -> None:
         root = pathlib.Path(__file__).resolve().parents[2]
