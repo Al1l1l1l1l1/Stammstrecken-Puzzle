@@ -2,7 +2,7 @@
 
 `WP-049`
 
-**Bearbeitungsstatus:** In Arbeit · Spielablauf bis Saisonende am 30. November 2026 auf Android bestanden. Die Leistung der überarbeiteten Bahnwelt wird geprüft.
+**Bearbeitungsstatus:** Abgeschlossen · 30.11.2026 · Merge auf `main` [`5114863a20edfa34aa65197ace10de17148f0c7b`](https://github.com/Al1l1l1l1l1/Stammstrecken-Puzzle/commit/5114863a20edfa34aa65197ace10de17148f0c7b) · [Bestandene Android-Spielprüfung](https://github.com/Al1l1l1l1l1/Stammstrecken-Puzzle/actions/runs/46500158143)
 
 **Scope-Manifest des gesamten Reworks:** [WP-047.production.scope.json](../tools/architecture-validation/scopes/WP-047.production.scope.json) (gilt auch für dieses Paket; nie verändern)
 
