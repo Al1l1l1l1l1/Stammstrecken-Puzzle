@@ -2,7 +2,7 @@
 
 `WP-049`
 
-**Bearbeitungsstatus:** In Arbeit · Spielablauf am 28. November 2026 auf Android bestanden. Das Leistungsziel und die Übernahme nach `main` sind offen.
+**Bearbeitungsstatus:** In Arbeit · Spielablauf bis Saisonende am 30. November 2026 auf Android bestanden. Die Leistung der überarbeiteten Bahnwelt wird geprüft.
 
 **Scope-Manifest des gesamten Reworks:** [WP-047.production.scope.json](../tools/architecture-validation/scopes/WP-047.production.scope.json) (gilt auch für dieses Paket; nie verändern)
 

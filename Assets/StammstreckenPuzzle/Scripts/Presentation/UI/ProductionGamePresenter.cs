@@ -53,6 +53,7 @@ namespace STP.Presentation.UI
         private bool requestFault;
         private bool requestCancelled;
         private bool disposed;
+        private bool initialSaveObserved;
         private bool openAfterCreate;
         private bool openAfterRequest;
         private bool zoom;
@@ -327,14 +328,17 @@ namespace STP.Presentation.UI
             CheckThread();if(disposed)return;PollRequest();PollHint();PollHintVideo();if(assignedReview!=null){RefreshAssignedReview();return;}productPanels.SetRecoveryAttention(HasSavedRecoveryAttention);productPanels.Refresh();postgamePanels.Refresh();
             var currentResult=screen==Screen.Puzzle&&model?.PuzzleView?.Phase==DevelopmentPreviewPhase.Results;
             if(resultContinuation.PollWhenReady(currentResult,CanContinueResult,model?.PuzzleView?.AttemptId??Guid.Empty))OpenNext();
-            var startup=Require<VisualElement>("startup-overlay");startup.style.display=model==null?DisplayStyle.Flex:DisplayStyle.None;
-            if(model==null)
+            // Loading is a provisional state. A platform visit may deliver mail and must wait for the real save.
+            bool loadingSave = model != null && !initialSaveObserved && model.State.Status == SavedReviewStatus.Loading && !requestFault;
+            var startup=Require<VisualElement>("startup-overlay");startup.style.display=model==null||loadingSave?DisplayStyle.Flex:DisplayStyle.None;
+            if(model==null||loadingSave)
             {
                 UpdateLoading();buttons["home-play"].SetEnabled(false);SetVisible(buttons["error-retry"],false);
                 var retry=Require<Button>("startup-retry");retry.text=L("retry");retry.SetEnabled(pending==null);retry.style.display=StartupPhase==SavedStartupPhase.Failed?DisplayStyle.Flex:DisplayStyle.None;
                 if(!actions.ContainsKey("startup-retry")){actions.Add("startup-retry",()=>Send(SavedReviewUiRequest.StartupRetry()));buttons.Add("startup-retry",retry);retry.clicked+=actions["startup-retry"];}
                 return;
             }
+            initialSaveObserved |= model.State.Status != SavedReviewStatus.Loading;
             var state=model.State;
             BindPuzzleView(model.PuzzleView);
             var clear=pending==null&&!requestFault&&!postgamePanels.IsBusy&&!resultContinuation.IsPending&&!productPanels.IsLocalDataBlocking;

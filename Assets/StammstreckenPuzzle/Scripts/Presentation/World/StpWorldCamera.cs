@@ -99,8 +99,17 @@ namespace STP.Presentation.World
             {
                 var builder=new StpBuilder { Solid=true };
                 build(builder);
-                var pos=new List<Vector3>();var normals=new List<Vector3>();var colors=new List<Color32>();var indices=new List<int>();
-                foreach(var part in builder.Take())
+                var parts=builder.Take();
+                int vertices=0, triangleIndices=0;
+                foreach(var part in parts)
+                {
+                    if(part.Unlit && part.Color.a<.5f)continue;
+                    vertices+=part.P.Length;
+                    triangleIndices+=part.T.Length;
+                }
+                var pos=new List<Vector3>(vertices);var normals=new List<Vector3>(vertices);
+                var colors=new List<Color32>(vertices);var indices=new List<int>(triangleIndices);
+                foreach(var part in parts)
                 {
                     if(part.Unlit && part.Color.a<.5f)continue;
                     int first=pos.Count;

@@ -131,6 +131,8 @@ namespace STP.Tests.Bootstrap.PlayMode
         {
             var existing=Directory.Exists(ownRoot)?Directory.GetFiles(ownRoot,"*",SearchOption.AllDirectories):Array.Empty<string>();
             Assert.That(existing.Where(file=>file!=Path.Combine(ownRoot,"presentation-v1.json")),Is.Empty,"A displayed welcome letter must not create a game profile.");
+            Assert.That(new StpPresentationMemory(ownRoot).State.menuVisits, Is.EqualTo(1),
+                "The welcome office must be the first visit when the player has never reached the platform.");
             yield return Capture("home");
             Submit("home-play"); yield return Idle(); yield return null;
             Assert.That(installer.Model!.PuzzleView, Is.Not.Null);

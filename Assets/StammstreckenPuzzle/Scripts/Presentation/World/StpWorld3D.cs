@@ -59,7 +59,11 @@ namespace STP.Presentation.World
         /// <summary>True when a face with this local normal points towards the oblique camera.</summary>
         internal bool Solid;
         internal bool Faces(Vector3 localDirection)
-        { var w = Frame.Dir(localDirection); return Solid || w.x * StpView.Sx + w.y * StpView.Sy + w.z > 0.12f; }
+        {
+            if (Solid) return true;
+            var w = Frame.Dir(localDirection);
+            return w.x * StpView.Sx + w.y * StpView.Sy + w.z > 0.12f;
+        }
 
         private float OutlineLocal => Frame.Scale > 1e-5f ? Outline / Frame.Scale : Outline;
 
@@ -68,33 +72,29 @@ namespace STP.Presentation.World
 
         private void Commit(Vector3[] p, Vector3[] n, Vector3[]? hull, List<int> tris, Color color, bool unlit)
         {
-            var part = new StpPart { Color = color, Unlit = unlit };
-            var wp = new Vector3[p.Length];
-            var wn = new Vector3[p.Length];
+            // Each primitive hands over its private vertex buffers.
+            var part = new StpPart { P = p, N = n, Hull = hull, Color = color, Unlit = unlit };
             var center = Vector3.zero;
             for (var i = 0; i < p.Length; i++)
             {
-                wp[i] = Frame.Point(p[i]);
-                wn[i] = Frame.Dir(n[i]).normalized;
-                center += wp[i];
+                p[i] = Frame.Point(p[i]);
+                n[i] = Frame.Dir(n[i]).normalized;
+                center += p[i];
             }
             part.Center = p.Length > 0 ? center / p.Length : center;
             if (hull != null)
-            {
-                var wh = new Vector3[hull.Length];
-                for (var i = 0; i < hull.Length; i++) wh[i] = Frame.Point(hull[i]);
-                part.Hull = wh;
-            }
-            var list = new List<int>(tris.Count);
+                for (var i = 0; i < hull.Length; i++) hull[i] = Frame.Point(hull[i]);
+            var kept = 0;
             for (var i = 0; i + 2 < tris.Count; i += 3)
             {
                 int a = tris[i], b = tris[i + 1], c = tris[i + 2];
-                var g = Vector3.Cross(wp[b] - wp[a], wp[c] - wp[a]);
+                var g = Vector3.Cross(p[b] - p[a], p[c] - p[a]);
                 if (g.sqrMagnitude < 1e-12f) continue;
-                if (Vector3.Dot(g, wn[a] + wn[b] + wn[c]) < 0) { var t = b; b = c; c = t; }
-                list.Add(a); list.Add(b); list.Add(c);
+                if (Vector3.Dot(g, n[a] + n[b] + n[c]) < 0) { var t = b; b = c; c = t; }
+                tris[kept++] = a; tris[kept++] = b; tris[kept++] = c;
             }
-            part.P = wp; part.N = wn; part.T = list.ToArray();
+            if (kept < tris.Count) tris.RemoveRange(kept, tris.Count - kept);
+            part.T = tris.ToArray();
             parts.Add(part);
         }
 
@@ -103,9 +103,10 @@ namespace STP.Presentation.World
         /// <summary>Axis-aligned (before yaw) box with sharp edges and flat normals.</summary>
         internal void Box(Vector3 center, Vector3 half, Color color, float yaw = 0, bool outline = true, bool unlit = false)
         {
+            outline &= !Solid;
             var cy = Mathf.Cos(yaw); var sy = Mathf.Sin(yaw);
-            var p = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
-            List<Vector3>? hull = outline ? new List<Vector3>() : null;
+            var p = new List<Vector3>(24); var n = new List<Vector3>(24); var t = new List<int>(36);
+            List<Vector3>? hull = outline ? new List<Vector3>(24) : null;
             var grow = outline ? OutlineLocal : 0;
             for (var axis = 0; axis < 3; axis++)
                 for (var sign = -1; sign <= 1; sign += 2)
@@ -132,28 +133,38 @@ namespace STP.Presentation.World
         /// <summary>Bubbly super-ellipsoid; exponent 1 is an ellipsoid, lower values approach a rounded box.</summary>
         internal void Ellipsoid(Vector3 center, Vector3 half, float exponent, Color color, float yaw = 0, bool outline = true, int nu = 14, int nv = 7, bool unlit = false)
         {
+            outline &= !Solid;
             var cy = Mathf.Cos(yaw); var sy = Mathf.Sin(yaw);
             var count = (nu + 1) * (nv + 1);
             var p = new Vector3[count]; var n = new Vector3[count];
             var hull = outline ? new Vector3[count] : null;
             var grow = outline ? OutlineLocal : 0;
             var e2 = 2f - exponent;
+            var longitude = new Vector4[nu + 1];
+            for (var i = 0; i <= nu; i++)
+            {
+                var u = 2 * Mathf.PI * i / nu;
+                var cu = Mathf.Cos(u); var su = Mathf.Sin(u);
+                longitude[i] = new Vector4(Sp(cu, exponent), Sp(su, exponent), Sp(cu, e2), Sp(su, e2));
+            }
             for (var j = 0; j <= nv; j++)
             {
                 var v = -Mathf.PI * .5f + Mathf.PI * j / nv; var cv = Mathf.Cos(v); var sv = Mathf.Sin(v);
+                var radius = Sp(cv, exponent); var fz = Sp(sv, exponent);
+                var normalRadius = Sp(cv, e2); var normalZ = Sp(sv, e2) / Mathf.Max(half.z, 1e-4f);
                 for (var i = 0; i <= nu; i++)
                 {
-                    var u = 2 * Mathf.PI * i / nu; var cu = Mathf.Cos(u); var su = Mathf.Sin(u);
+                    var meridian = longitude[i];
                     var k = j * (nu + 1) + i;
-                    var fx = Sp(cv, exponent) * Sp(cu, exponent); var fy = Sp(cv, exponent) * Sp(su, exponent); var fz = Sp(sv, exponent);
+                    var fx = radius * meridian.x; var fy = radius * meridian.y;
                     p[k] = center + Rot(new Vector3(half.x * fx, half.y * fy, half.z * fz), cy, sy);
                     if (hull != null) hull[k] = center + Rot(new Vector3((half.x + grow) * fx, (half.y + grow) * fy, (half.z + grow) * fz), cy, sy);
-                    var nn = new Vector3(Sp(cv, e2) * Sp(cu, e2) / Mathf.Max(half.x, 1e-4f), Sp(cv, e2) * Sp(su, e2) / Mathf.Max(half.y, 1e-4f), Sp(sv, e2) / Mathf.Max(half.z, 1e-4f));
+                    var nn = new Vector3(normalRadius * meridian.z / Mathf.Max(half.x, 1e-4f), normalRadius * meridian.w / Mathf.Max(half.y, 1e-4f), normalZ);
                     if (nn.sqrMagnitude < 1e-12f) nn = Vector3.up;
                     n[k] = Rot(nn.normalized, cy, sy);
                 }
             }
-            var t = new List<int>();
+            var t = new List<int>(6 * nu * nv);
             for (var j = 0; j < nv; j++)
                 for (var i = 0; i < nu; i++)
                 {
@@ -166,11 +177,13 @@ namespace STP.Presentation.World
         /// <summary>Cylinder or cone frustum along a local axis (0=x, 1=y, 2=z); radiusEnd applies at the positive end.</summary>
         internal void Cylinder(Vector3 center, float radius, float halfLength, int axis, Color color, float radiusEnd = -1, bool outline = true, int segments = 12)
         {
+            outline &= !Solid;
             if (radiusEnd < 0) radiusEnd = radius;
             var pa = (axis + 1) % 3; var qa = (axis + 2) % 3;
             var grow = outline ? OutlineLocal : 0;
-            var p = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
-            List<Vector3>? hull = outline ? new List<Vector3>() : null;
+            var vertexCount = 4 * segments + 6;
+            var p = new List<Vector3>(vertexCount); var n = new List<Vector3>(vertexCount); var t = new List<int>(12 * segments);
+            List<Vector3>? hull = outline ? new List<Vector3>(vertexCount) : null;
             Vector3 Make(float along, float r, float ang)
             { var v = Vector3.zero; v[axis] = along; v[pa] = Mathf.Cos(ang) * r; v[qa] = Mathf.Sin(ang) * r; return center + v; }
             for (var ring = 0; ring < 2; ring++)
@@ -204,10 +217,11 @@ namespace STP.Presentation.World
         /// <summary>Triangular prism along local x (gabled roof): base half-width hy at z=0, ridge at z=height.</summary>
         internal void Prism(Vector3 center, float halfLength, float halfWidth, float height, Color color, float yaw = 0, bool outline = true)
         {
+            outline &= !Solid;
             var cy = Mathf.Cos(yaw); var sy = Mathf.Sin(yaw);
             var grow = outline ? OutlineLocal : 0;
-            var p = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
-            List<Vector3>? hull = outline ? new List<Vector3>() : null;
+            var p = new List<Vector3>(18); var n = new List<Vector3>(18); var t = new List<int>(24);
+            List<Vector3>? hull = outline ? new List<Vector3>(18) : null;
             var slope = new Vector3(0, height, halfWidth).normalized;
             void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 nrm, Vector3 ha, Vector3 hb, Vector3 hc, Vector3 hd)
             {
@@ -240,6 +254,7 @@ namespace STP.Presentation.World
         /// <summary>Flat translucent contact shadow disc, drawn unlit without outline.</summary>
         internal void Shadow(Vector3 center, float rx, float ry, float alpha, float yaw = 0)
         {
+            if (Solid && alpha < .5f) return;
             var cy = Mathf.Cos(yaw); var sy = Mathf.Sin(yaw);
             var p = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
             p.Add(center); n.Add(Vector3.forward);
