@@ -92,6 +92,8 @@ namespace STP.Tests.Content.EditMode
                 Assert.That(result.Error!.Code, Is.EqualTo(LevelDiagnosticCodes.JcsSurrogate));
             }
             Assert.That(JcsSerializer.Serialize(inValue).Error!.Path, Is.EqualTo("/k"));
+            var nested = JsonValue.CreateArray(new[] { JsonValue.Null, JsonValue.CreateObject(new[] { new JsonMember("group", lowInValue) }) });
+            Assert.That(JcsSerializer.Serialize(nested).Error!.Path, Is.EqualTo("/1/group/0"));
             Assert.That(JcsSerializer.Serialize(JsonValue.CreateString("\uD83D\uDE80")).Succeeded, Is.True);
         }
 

@@ -34,6 +34,7 @@ namespace STP.Application
     /// <summary>Base campaign progression using only immutable locked public, membership and completion catalogs.</summary>
     public sealed class LocalProgressPolicy
     {
+        private readonly Dictionary<string, LockedCampaignEntry> entriesByPuzzleId;
         private readonly IPublicPuzzleCatalog puzzles;private readonly ILockedCampaignCatalog campaign;private readonly ILockedCompletionCatalog completion;private readonly ICanonicalJson json;private readonly ILocalLedger ledger;
         /// <summary>Validates a complete immutable campaign graph and the three catalog uses.</summary>
         public LocalProgressPolicy(IPublicPuzzleCatalog puzzles,ILockedCampaignCatalog campaign,ILockedCompletionCatalog completion,ICanonicalJson json,ILocalLedger ledger)
@@ -41,14 +42,15 @@ namespace STP.Application
             this.puzzles=puzzles??throw new ArgumentNullException(nameof(puzzles));this.campaign=campaign??throw new ArgumentNullException(nameof(campaign));this.completion=completion??throw new ArgumentNullException(nameof(completion));this.json=json??throw new ArgumentNullException(nameof(json));this.ledger=ledger??throw new ArgumentNullException(nameof(ledger));
             LocalModel.Require(puzzles.Identity.Use==campaign.Identity.Use&&puzzles.Identity.Use==completion.Identity.Use,"SAVE_CATALOG_USE_MISMATCH");
             LocalModel.Unique(campaign.Entries.Select(x=>x.Puzzle.PuzzleId));LocalModel.Unique(campaign.Entries.Select(x=>x.RouteId+":"+x.Ordinal.ToString(CultureInfo.InvariantCulture)));
-            foreach(var e in campaign.Entries){LocalModel.Require(e.Catalog.Equals(campaign.Identity)&&puzzles.TryGet(e.Puzzle,out _)&&completion.TryGet(e.Puzzle,out var v)&&v!=null&&v.Catalog.Equals(completion.Identity),"SAVE_CAMPAIGN_BINDING_INVALID");foreach(string id in e.RequiredFirstClears)LocalModel.Require(campaign.Entries.Any(x=>x.Puzzle.PuzzleId==id),"SAVE_CAMPAIGN_REQUIREMENT_MISSING");Visit(e.Puzzle.PuzzleId,new HashSet<string>(StringComparer.Ordinal),new HashSet<string>(StringComparer.Ordinal));}
+            entriesByPuzzleId = campaign.Entries.ToDictionary(entry => entry.Puzzle.PuzzleId, StringComparer.Ordinal);
+            foreach(var e in campaign.Entries){LocalModel.Require(e.Catalog.Equals(campaign.Identity)&&puzzles.TryGet(e.Puzzle,out _)&&completion.TryGet(e.Puzzle,out var v)&&v!=null&&v.Catalog.Equals(completion.Identity),"SAVE_CAMPAIGN_BINDING_INVALID");foreach(string id in e.RequiredFirstClears)LocalModel.Require(entriesByPuzzleId.ContainsKey(id),"SAVE_CAMPAIGN_REQUIREMENT_MISSING");Visit(e.Puzzle.PuzzleId,new HashSet<string>(StringComparer.Ordinal),new HashSet<string>(StringComparer.Ordinal));}
             LocalModel.Require(campaign.Entries.Count>0,"SAVE_CAMPAIGN_EMPTY");
         }
-        private void Visit(string id,HashSet<string> path,HashSet<string> done){if(done.Contains(id))return;LocalModel.Require(path.Add(id),"SAVE_CAMPAIGN_CYCLE");foreach(string required in campaign.Entries.Single(e=>e.Puzzle.PuzzleId==id).RequiredFirstClears)Visit(required,path,done);path.Remove(id);done.Add(id);}
+        private void Visit(string id,HashSet<string> path,HashSet<string> done){if(done.Contains(id))return;LocalModel.Require(path.Add(id),"SAVE_CAMPAIGN_CYCLE");foreach(string required in entriesByPuzzleId[id].RequiredFirstClears)Visit(required,path,done);path.Remove(id);done.Add(id);}
         private void Binding(LocalProfileState state){LocalModel.Require(state.Profile.CatalogSet.PublicCatalog.Equals(puzzles.Identity)&&state.Profile.CatalogSet.CampaignCatalog.Equals(campaign.Identity)&&state.Profile.CatalogSet.CompletionCatalog.Equals(completion.Identity),"SAVE_CATALOG_BINDING_MISMATCH");}
         private static bool Cleared(LocalProfileState state,PublicPuzzleIdentity id)=>state.Levels.Any(l=>l.Identity.Equals(id)&&l.FirstClear!=null);
         /// <summary>Determines access exclusively from required first clears; stars never gate access.</summary>
-        public bool CanEnter(LocalProfileState state,PublicPuzzleIdentity identity){Binding(state);return campaign.TryGet(identity,out var e)&&e!=null&&e.RequiredFirstClears.All(id=>campaign.Entries.Any(m=>m.Puzzle.PuzzleId==id&&Cleared(state,m.Puzzle)));}
+        public bool CanEnter(LocalProfileState state,PublicPuzzleIdentity identity){Binding(state);return campaign.TryGet(identity,out var e)&&e!=null&&e.RequiredFirstClears.All(id=>Cleared(state,entriesByPuzzleId[id].Puzzle));}
         /// <summary>Selects first run, practice before full-season completion, or revision after full-season completion.</summary>
         public SessionMode ModeFor(LocalProfileState state,PublicPuzzleIdentity identity){Binding(state);LocalModel.Require(CanEnter(state,identity),"SAVE_LEVEL_LOCKED");if(!Cleared(state,identity))return SessionMode.FIRST_RUN;var e=campaign.Entries.Single(m=>m.Puzzle.Equals(identity));return campaign.Entries.Where(m=>m.SeasonId==e.SeasonId).All(m=>Cleared(state,m.Puzzle))?SessionMode.REVISION:SessionMode.PRACTICE;}
         /// <summary>Creates an explicit empty profile payload. Calling it alone never writes or authorizes repository initialization.</summary>
@@ -60,8 +62,8 @@ namespace STP.Application
         /// <summary>Computes a fresh cache from exact current membership and validated identity-bound first clears.</summary>
         public LocalSeasonProgressCache Cache(IReadOnlyList<LocalLevelProgress> levels)
         {
-            var entriesById=campaign.Entries.ToLookup(e=>e.Puzzle.PuzzleId,StringComparer.Ordinal);
-            foreach(var l in levels){var same=entriesById[l.Identity.PuzzleId].FirstOrDefault();LocalModel.Require(same==null||same.Puzzle.Equals(l.Identity),"LVL-PUBLISHED-PUZZLE-MUTATED");}
+            foreach (var level in levels)
+                LocalModel.Require(!entriesByPuzzleId.TryGetValue(level.Identity.PuzzleId, out var entry) || entry.Puzzle.Equals(level.Identity), "LVL-PUBLISHED-PUZZLE-MUTATED");
             var catalogIdentities=new HashSet<PublicPuzzleIdentity>(campaign.Entries.Select(e=>e.Puzzle));
             var first=levels.Where(l=>l.FirstClear!=null&&catalogIdentities.Contains(l.Identity)).Select(l=>l.Identity).OrderBy(i=>i.PuzzleId,StringComparer.Ordinal).ToArray();var firstMembership=new HashSet<PublicPuzzleIdentity>(first);var subjects=new List<LocalSubjectProgress>();
             foreach(string kind in new[]{"SEASON","SECTION","ROUTE"})foreach(var group in campaign.Entries.GroupBy(e=>kind=="SEASON"?e.SeasonId:kind=="SECTION"?e.SectionId:e.RouteId).OrderBy(g=>g.Key,StringComparer.Ordinal)){var ids=group.Where(e=>firstMembership.Contains(e.Puzzle)).Select(e=>e.Puzzle.PuzzleId).OrderBy(id=>id,StringComparer.Ordinal).ToArray();subjects.Add(LocalSubjectProgress.Create(group.Key,kind,ids,ids.Length,group.Count(),ids.Length==group.Count()));}

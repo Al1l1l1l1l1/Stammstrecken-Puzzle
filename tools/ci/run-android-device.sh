@@ -67,7 +67,8 @@ adb shell input keyevent 82
 timeout 60s adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME || true
 sleep 25
 adb shell am force-stop com.google.android.apps.nexuslauncher
-apk="$(find apk -name '*.apk' -type f -print -quit)"
+apk="apk/MobilePreview/Android/stp-mobile-preview.apk"
+test -s "$apk"
 if command -v aapt >/dev/null; then aapt="$(command -v aapt)"; else
   aapt="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -1)"
 fi

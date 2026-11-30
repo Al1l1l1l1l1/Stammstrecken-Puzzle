@@ -298,6 +298,17 @@ namespace STP.Bootstrap
             ValidateReferences(validateCandidateCatalog: false);
             clock = new LocalSaveClock();
             dispatcher = new MainThreadSaveDispatcher();
+            string root = StorageRoot;
+#if UNITY_EDITOR && UNITY_INCLUDE_TESTS
+            if (testRoot != null) root = testRoot;
+#endif
+            // The worker reads private copies of the scene data while the main thread constructs the view.
+            Task<MobileCandidateComposition>? preparing = null;
+            if (candidateBindings != null)
+            {
+                preparing = PrepareCandidateAsync(root);
+                InitializeTask = preparing;
+            }
             Document = gameObject.AddComponent<UIDocument>();
             Document.panelSettings = panel;
             tree!.CloneTree(Document.rootVisualElement);
@@ -339,34 +350,39 @@ namespace STP.Bootstrap
                 if(cue==ProductionFeedbackCue.ToolFocus||cue==ProductionFeedbackCue.TrackSeat||cue==ProductionFeedbackCue.EmptyMark||
                     cue==ProductionFeedbackCue.OccupancyNote||cue==ProductionFeedbackCue.Clear||cue==ProductionFeedbackCue.Undo)haptics?.PulseInteraction();
             });
-            string root = StorageRoot;
-#if UNITY_EDITOR && UNITY_INCLUDE_TESTS
-            if (testRoot != null) root = testRoot;
-#endif
             var bulletins=Document.rootVisualElement.Q("station-assets").dataSource as StationBulletins
                 ?? throw new InvalidOperationException("STATION_ASSETS_MISSING");
             presenter.BindStation(root,bulletins,StpWorldCamera.Attach(output,bulletins.railwayShader),()=>ride?.Tick(1000),name=>gameAudio?.Play(name));
-            InitializeTask = StartAsync(root, ++startupEpoch);
+            InitializeTask = StartAsync(root, ++startupEpoch, preparing);
             operation = InitializeTask;
         }
 
-        private async Task StartAsync(string root, int epoch)
+        private async Task<MobileCandidateComposition> PrepareCandidateAsync(string root)
+        {
+            ValidateQaApplication();
+            string build = UnityEngine.Application.isEditor ? "editor-mobile-preview" : UnityEngine.Application.buildGUID;
+            return await MobileCandidateComposition.CreateAsync(publicData!.bytes, campaignData!.bytes, completionData!.bytes,
+                cosmeticsData!.bytes, candidateBindings!.bytes, root, clock!, dispatcher!, UnityEngine.Application.version,
+                build, lifetime.Token, endlessProfilesData?.bytes, endlessCompletionData?.bytes, endlessBindingsData?.bytes);
+        }
+
+        private static void ValidateQaApplication()
+        {
+            var configuration = new BootstrapConfiguration();
+            SavedPublic240ReviewInstaller.ValidateQaProfile(configuration.Profile,
+                UnityEngine.Application.isEditor ? configuration.ApplicationIdentifier : UnityEngine.Application.identifier);
+        }
+
+        private async Task StartAsync(string root, int epoch, Task<MobileCandidateComposition>? preparing = null)
         {
             fault = false; saveBlocked = false;
             presenter!.ShowStartupLoading();
             try
             {
-                if(runtimeBindingsData==null)
-                {
-                    var configuration = new BootstrapConfiguration();
-                    SavedPublic240ReviewInstaller.ValidateQaProfile(configuration.Profile,
-                        UnityEngine.Application.isEditor ? configuration.ApplicationIdentifier : UnityEngine.Application.identifier);
-                }
-                else if(!UnityEngine.Application.isEditor)MobileApplicationProfile.Validate(UnityEngine.Application.identifier,true);
-                byte[] p = publicData!.bytes, c = campaignData!.bytes, v = completionData!.bytes;
                 string build = UnityEngine.Application.isEditor ? "editor-mobile-preview" : UnityEngine.Application.buildGUID;
                 if(runtimeBindingsData!=null)
                 {
+                    if (!UnityEngine.Application.isEditor) MobileApplicationProfile.Validate(UnityEngine.Application.identifier, true);
                     var sources=ReadRuntimeInputs();
                     runtime=await ProductionGameComposition.CreateAsync(sources,root,clock!,dispatcher!,UnityEngine.Application.version,build,lifetime.Token);
                     if(disposed||epoch!=startupEpoch)return;
@@ -375,16 +391,15 @@ namespace STP.Bootstrap
                 }
                 else if(candidateBindings!=null)
                 {
-                    candidate=await MobileCandidateComposition.CreateAsync(p,c,v,cosmeticsData!.bytes,candidateBindings.bytes,root,
-                        clock!,dispatcher!,UnityEngine.Application.version,build,lifetime.Token,
-                        endlessProfilesData?.bytes,endlessCompletionData?.bytes,endlessBindingsData?.bytes);
+                    candidate = await (preparing ?? PrepareCandidateAsync(root));
                     if(disposed||epoch!=startupEpoch)return;
                     fullGame=new FullGameRuntimeContext(candidate);
                     model=SavedPublic240ReviewSession.ForMobileCandidate(candidate.Persisted,candidate.Autosave,candidate.Catalog,clock!,dispatcher!,candidate.Profile);
                 }
                 else
                 {
-                    var composition = await SavedPublic240Composition.CreateAsync(p, c, v, root, clock!, dispatcher!,
+                    ValidateQaApplication();
+                    var composition = await SavedPublic240Composition.CreateAsync(publicData!.bytes, campaignData!.bytes, completionData!.bytes, root, clock!, dispatcher!,
                         UnityEngine.Application.version, build, lifetime.Token);
                     if (disposed || epoch != startupEpoch) return;
                     model = new SavedPublic240ReviewSession(composition.Persisted, composition.Autosave, composition.Catalog, clock!, dispatcher!);

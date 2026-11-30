@@ -47,6 +47,7 @@ namespace STP.Presentation.UI
         private readonly ProductionGameAccessibility accessibility;
         private SavedPublic240ReviewSession? model;
         private IReviewPuzzleSession? view;
+        private int currentCampaignIndex = -1;
         private Task? pending;
         private Screen screen;
         private bool requestFault;
@@ -68,6 +69,8 @@ namespace STP.Presentation.UI
         private DevelopmentTool activeTool=DevelopmentTool.TrackEW;
         private RailwayAssetCatalog? assetCatalog;
         private ILockedCosmeticsCatalog? cosmeticsCatalog;
+        private SaveSnapshot<LocalProfileState>? renderedCosmeticsSnapshot;
+        private bool cosmeticsRendered;
         private Func<string,bool>? ownsCosmetic;
         private Func<string,bool>? equippedCosmetic;
         private Func<string,bool>? canActCosmetic;
@@ -233,6 +236,7 @@ namespace STP.Presentation.UI
             Func<string,bool> canAct,Func<string,Task> requestAction)
         {
             CheckThread();CheckProductBinding();cosmeticsCatalog=catalog??throw new ArgumentNullException(nameof(catalog));ownsCosmetic=owns??throw new ArgumentNullException(nameof(owns));
+            cosmeticsRendered=false;
             equippedCosmetic=equipped??throw new ArgumentNullException(nameof(equipped));canActCosmetic=canAct??throw new ArgumentNullException(nameof(canAct));cosmeticAction=requestAction??throw new ArgumentNullException(nameof(requestAction));Refresh();
         }
         /// <summary>Binds root-managed safe hint preparation, durable display acknowledgement and confirmed credits.</summary>
@@ -389,7 +393,14 @@ namespace STP.Presentation.UI
                     resultArt.SetComposition(assetCatalog.ResolveComposition(trainMoment.compositionId),trainMoment.stage);
                 }
                 else if(view!=null){var generated=assetCatalog.ResolveReusableMoment("draft-endless-train-default");resultArt.SetComposition(assetCatalog.ResolveComposition(generated.compositionId),0);}
-                RenderCosmetics(clear);
+                // Outside the depot only a committed change to the equipped items affects the visible train.
+                var snapshot = model.ConfirmedSnapshot;
+                if (screen == Screen.Depot || !cosmeticsRendered || !ReferenceEquals(snapshot, renderedCosmeticsSnapshot))
+                {
+                    RenderCosmetics(clear);
+                    renderedCosmeticsSnapshot = snapshot;
+                    cosmeticsRendered = true;
+                }
             }
             buttons["home-play"].text=L(view!=null&&view.Phase==DevelopmentPreviewPhase.Editing?"resume":"play");
             buttons["home-play"].SetEnabled(clear&&(state.CanCreateProfile||state.CanNavigate||view!=null));
@@ -434,9 +445,13 @@ namespace STP.Presentation.UI
             DevelopmentTool.TrackNS=>"tool.ns",DevelopmentTool.TrackEW=>"tool.ew",DevelopmentTool.TrackNE=>"tool.ne",DevelopmentTool.TrackES=>"tool.es",DevelopmentTool.TrackSW=>"tool.sw",DevelopmentTool.TrackWN=>"tool.wn",
             _=>throw new ArgumentOutOfRangeException(nameof(value))
         };
-        private int CurrentCampaignIndex
+        private int CurrentCampaignIndex => currentCampaignIndex;
+        private int CampaignIndexFor(IReviewPuzzleSession? puzzle)
         {
-            get{if(model==null||view==null)return -1;for(var i=0;i<model.Puzzles.Count;i++)if(model.Puzzles[i].Identity.Equals(view.Puzzle.Identity))return i;return -1;}
+            if (model == null || puzzle == null) return -1;
+            for (int i = 0; i < model.Puzzles.Count; i++)
+                if (model.Puzzles[i].Identity.Equals(puzzle.Puzzle.Identity)) return i;
+            return -1;
         }
         private void RenderCampaignRecords(long generation)
         {

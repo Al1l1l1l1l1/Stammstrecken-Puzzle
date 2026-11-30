@@ -130,17 +130,28 @@ namespace STP.Editor.Build
             Build("Builds/MobilePreview/Windows/Stammstrecken-Puzzle.exe", BuildTarget.StandaloneWindows64);
         }
         /// <summary>Installable Android ARM64 IL2CPP preview, development signing only.</summary>
-        public static void BuildAndroid()
+        public static void BuildAndroid() => BuildAndroidPreview(AndroidArchitecture.ARM64, "Builds/MobilePreview/Android/stp-mobile-preview.apk");
+
+        /// <summary>Same scene and development settings, compiled for a native x86-64 Android emulator measurement.</summary>
+        public static void BuildAndroidEmulatorMeasurement() =>
+            BuildAndroidPreview(AndroidArchitecture.X86_64, "Builds/CI/Android/pc-emulator/measurement-x86_64.apk");
+
+        private static void BuildAndroidPreview(AndroidArchitecture architecture, string destination)
         {
             MobilePrivacyBuildGuard.RequireBuildTarget(BuildTarget.Android);
             MobileIconAssets.VerifyForActiveTarget();
             VerifyArtifacts(); StpBuildEntrypoints.VerifyScaffoldBuildIdentity();
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            var previousArchitecture = PlayerSettings.Android.targetArchitectures;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel36;
             EditorUserBuildSettings.buildAppBundle = false;
-            Build("Builds/MobilePreview/Android/stp-mobile-preview.apk", BuildTarget.Android);
+            try
+            {
+                PlayerSettings.Android.targetArchitectures = architecture;
+                Build(destination, BuildTarget.Android);
+            }
+            finally { PlayerSettings.Android.targetArchitectures = previousArchitecture; }
         }
         /// <summary>Reproducible iOS source export; archive/sign/store checks still require macOS and real roles.</summary>
         public static void ExportIos()

@@ -54,6 +54,11 @@ on:
     branches: ["**"]
   workflow_dispatch:
     inputs:
+      device_build:
+        description: 'WP-049: aktuelle Spieltests, Android-Build und Gerätelauf als ergänzende Leistungsmessung'
+        required: false
+        type: boolean
+        default: false
       device_run:
         description: 'Nur WP-049: vorhandene APK und Saisonspielstand erneut auf Android prüfen (Laufnummer)'
         required: false
@@ -97,6 +102,7 @@ jobs:
       - name: Änderungsklassifikation und ihre deterministischen Negativproben prüfen
         id: classify
         env:
+          DEVICE_BUILD: ${{ inputs.device_build }}
           DEVICE_RUN: ${{ inputs.device_run }}
           GH_TOKEN: ${{ github.token }}
           EVENT_BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
@@ -104,13 +110,20 @@ jobs:
           EVENT_MERGE: ${{ github.sha }}
         run: |
           set -euo pipefail
-          if [[ -n "$DEVICE_RUN" ]]; then
-            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == rework/wp-049-abschluss && "$DEVICE_RUN" =~ ^[0-9]+$ ]]
-            source_sha="$(gh run view "$DEVICE_RUN" --json headSha --jq .headSha)"
-            git merge-base --is-ancestor "$source_sha" HEAD
-            git diff --exit-code "$source_sha" HEAD -- Assets Packages ProjectSettings Content
-            echo 'requires_unity=false' >> "$GITHUB_OUTPUT"
-            echo 'unity_status=DEVICE_RECHECK' >> "$GITHUB_OUTPUT"
+          if [[ "$DEVICE_BUILD" == true || -n "$DEVICE_RUN" ]]; then
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == rework/wp-049-abschluss ]]
+            if [[ "$DEVICE_BUILD" == true ]]; then
+              [[ -z "$DEVICE_RUN" ]]
+              echo 'requires_unity=true' >> "$GITHUB_OUTPUT"
+              echo 'unity_status=ANDROID_PLAYTEST' >> "$GITHUB_OUTPUT"
+            else
+              [[ "$DEVICE_RUN" =~ ^[0-9]+$ ]]
+              source_sha="$(gh run view "$DEVICE_RUN" --json headSha --jq .headSha)"
+              git merge-base --is-ancestor "$source_sha" HEAD
+              git diff --exit-code "$source_sha" HEAD -- Assets Packages ProjectSettings Content
+              echo 'requires_unity=false' >> "$GITHUB_OUTPUT"
+              echo 'unity_status=DEVICE_RECHECK' >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
           PYTHONDONTWRITEBYTECODE=1 python3 tools/ci/test_change_scope.py
@@ -129,6 +142,9 @@ jobs:
         run: |
           set -euo pipefail
           case "${UNITY_STATUS}" in
+            ANDROID_PLAYTEST)
+              echo "Ergänzende Android-Leistungsmessung mit aktuellen Spieltests und neu gebauter APK."
+              ;;
             DEVICE_RECHECK)
               echo "Nur das installierte Android-Paket wird erneut geprüft."
               ;;
@@ -551,7 +567,7 @@ jobs:
   unity-compile-editmode:
     name: unity-compile-editmode
     needs: [changes-preflight, project-preflight, unity-config]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true' && needs.changes-preflight.outputs.unity_status != 'ANDROID_PLAYTEST'
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -654,7 +670,11 @@ jobs:
   unity-playmode-bootstrap-smoke:
     name: unity-playmode-bootstrap-smoke
     needs: [changes-preflight, project-preflight, unity-config, unity-compile-editmode]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: >-
+      !cancelled() && needs.project-preflight.result == 'success' && needs.unity-config.outputs.ready == 'true' &&
+      needs.changes-preflight.outputs.requires_unity == 'true' &&
+      (needs.unity-compile-editmode.result == 'success' ||
+       (needs.changes-preflight.outputs.unity_status == 'ANDROID_PLAYTEST' && needs.unity-compile-editmode.result == 'skipped'))
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -782,7 +802,10 @@ jobs:
   unity-android-development-il2cpp:
     name: unity-android-development-il2cpp
     needs: [changes-preflight, project-preflight, unity-config, unity-playmode-bootstrap-smoke]
-    if: needs.changes-preflight.outputs.requires_unity == 'true' && needs.unity-config.outputs.ready == 'true'
+    if: >-
+      !cancelled() && needs.project-preflight.result == 'success' && needs.unity-config.outputs.ready == 'true' &&
+      needs.changes-preflight.outputs.requires_unity == 'true' &&
+      needs.unity-playmode-bootstrap-smoke.result == 'success'
     concurrency:
       group: unity-personal-seat
       cancel-in-progress: false
@@ -819,6 +842,7 @@ jobs:
             -w "${GITHUB_WORKSPACE}" \
             -e UNITY_EMAIL -e UNITY_PASSWORD \
             -e STP_PROJECT_PATH="${GITHUB_WORKSPACE}" \
+            -e STP_MEASURE_PC='${{ inputs.device_build }}' \
             -e STP_BUILD_LABEL="ci-android-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             -e STP_NATIVE_CALLER_CHECKOUT="${GITHUB_SHA}" \
             -e STP_SOURCE_BINDING="CI checkout ${GITHUB_SHA}; run ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT}; declared MobilePreviewBuild settings, no independent clean-source attestation" \
@@ -841,6 +865,11 @@ jobs:
                 --build-log Builds/CI/Android/unity-build.log \
                 --editor-data /opt/unity/Editor/Data \
                 --build-label "${STP_BUILD_LABEL}" --source-binding "${STP_SOURCE_BINDING}"
+              if [[ "${STP_MEASURE_PC}" == true ]]; then
+                unity-editor -batchmode -nographics -projectPath "${STP_PROJECT_PATH}" -buildTarget Android \
+                  -executeMethod STP.Editor.Build.MobilePreviewBuild.BuildAndroidEmulatorMeasurement \
+                  -quit -logFile Builds/CI/Android/unity-emulator.log
+              fi
             '
 
       - name: Android-Buildartefakt archivieren
