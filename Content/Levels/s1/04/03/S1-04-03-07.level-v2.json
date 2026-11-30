@@ -1,0 +1,176 @@
+{
+  "documentSchemaVersion": 2,
+  "rulesetVersion": "train-track-v1",
+  "puzzleId": "S1-04-03-07",
+  "contentRevision": 3,
+  "grid": {
+    "width": 8,
+    "height": 8
+  },
+  "endpoints": {
+    "a": {
+      "side": "E",
+      "index": 7
+    },
+    "b": {
+      "side": "W",
+      "index": 1
+    }
+  },
+  "rowCounts": [
+    3,
+    3,
+    1,
+    5,
+    5,
+    1,
+    1,
+    1
+  ],
+  "columnCounts": [
+    2,
+    5,
+    4,
+    1,
+    1,
+    2,
+    1,
+    4
+  ],
+  "content": {
+    "season": 1,
+    "networkSection": 4,
+    "route": 3,
+    "position": 7,
+    "titleKey": "level.s1.04.03.07.title",
+    "statusKey": "level.s1.04.03.07.status"
+  },
+  "production": {
+    "entryDeductionKey": "level.s1.04.03.07.entry",
+    "focus": [
+      "COMBINATION",
+      "CHAIN"
+    ],
+    "chainDepth": 19,
+    "qualityNote": "DRAFT-Strukturrework: groessengleicher Ersatz im unveraenderten Kampagnenplatz. Keine Null-/Voll-Linie, keine direkt durch solche Linien entschiedene Zelle; 10 interne Richtungswechsel, 6 zusaetzliche Pfadkanten gegenueber A-B-Manhattan. Maximal drei parallele alternierende Arme mit gleichgerichteten Verbindern nach path-geometry-v1. Oeffentlich frisch UNIQUE/Guess0 verifiziert: 149 Deduktionsschritte, Tiefe 19. Counts Zeilen [3, 3, 1, 5, 5, 1, 1, 1], Spalten [2, 5, 4, 1, 1, 2, 1, 4]; Anschlussanker E7/W1 statt vorgezeichneter Voll-/Leerstreifen. Auswahl nahe am bisherigen technischen Slotband mit positionsabhaengiger Tiefenstaffelung; das ist keine menschliche Schwierigkeitsannahme. Anlass: \u003E=3 direkte Null/Voll-Linien. Echter Erstkontakt und Sternzeitkalibrierung bleiben NOT_EXECUTED.",
+    "timeClass": "UNCALIBRATED",
+    "starThresholdsSeconds": null
+  },
+  "completion": {
+    "mapSegmentId": "draft-s1-04-03-07-map",
+    "trainMomentId": "draft-s1-04-03-07-train",
+    "resultTextKey": "level.s1.04.03.07.result"
+  },
+  "solution": {
+    "path": [
+      {
+        "x": 7,
+        "y": 7,
+        "track": "TRACK_NE"
+      },
+      {
+        "x": 7,
+        "y": 6,
+        "track": "TRACK_NS"
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "track": "TRACK_NS"
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "track": "TRACK_SW"
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "track": "TRACK_EW"
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "track": "TRACK_NE"
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "track": "TRACK_SW"
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "track": "TRACK_EW"
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "track": "TRACK_EW"
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "track": "TRACK_ES"
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "track": "TRACK_WN"
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "track": "TRACK_NE"
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "track": "TRACK_NS"
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "track": "TRACK_NS"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "track": "TRACK_ES"
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "track": "TRACK_WN"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "track": "TRACK_SW"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "track": "TRACK_EW"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "track": "TRACK_ES"
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "track": "TRACK_WN"
+      }
+    ]
+  },
+  "proofRef": {
+    "artifactId": "proofs/S1-04-03-07/solver-v2.proof-v1.json",
+    "proofFormatVersion": 1,
+    "proofHash": {
+      "profile": "STP-PROOF-JCS-1",
+      "sha256": "b7a0bd6f37f51b0fad6833e2ebf90a5b1a9f9acabec193d1323de2c5630b55e3"
+    }
+  }
+}

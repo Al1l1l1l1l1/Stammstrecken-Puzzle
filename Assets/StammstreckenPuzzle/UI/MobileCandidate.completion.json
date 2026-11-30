@@ -1,0 +1,2691 @@
+{
+  "reviewCompletionContractVersion": 1,
+  "completionCatalog": {
+    "schemaVersion": 1,
+    "catalogId": "completion-qa-mobile-candidate",
+    "catalogRevision": 1,
+    "approvalStatus": "DRAFT",
+    "rewardDefinitions": [
+      {
+        "reasonCode": "LEVEL_FIRST_CLEAR",
+        "subjectKind": "LEVEL",
+        "amountPatience": 15,
+        "claimCardinality": "ONCE_PER_SUBJECT"
+      },
+      {
+        "reasonCode": "LEVEL_SECOND_STAR",
+        "subjectKind": "LEVEL",
+        "amountPatience": 5,
+        "claimCardinality": "ONCE_PER_SUBJECT"
+      },
+      {
+        "reasonCode": "LEVEL_THIRD_STAR",
+        "subjectKind": "LEVEL",
+        "amountPatience": 10,
+        "claimCardinality": "ONCE_PER_SUBJECT"
+      },
+      {
+        "reasonCode": "ROUTE_CLEAR",
+        "subjectKind": "ROUTE",
+        "amountPatience": 60,
+        "claimCardinality": "ONCE_PER_SUBJECT"
+      },
+      {
+        "reasonCode": "SECTION_CLEAR",
+        "subjectKind": "SECTION",
+        "amountPatience": 150,
+        "claimCardinality": "ONCE_PER_SUBJECT"
+      },
+      {
+        "reasonCode": "POST_CLEAR_PATIENCE",
+        "subjectKind": "LEVEL",
+        "amountPatience": 10,
+        "claimCardinality": "ONCE_PER_SUBJECT"
+      }
+    ],
+    "completionMoments": [
+      {
+        "id": "s1-01-01-01-completion",
+        "mapSegmentId": "draft-s1-01-01-01-map",
+        "trainMomentId": "draft-s1-01-01-01-train",
+        "resultTextKey": "level.s1.01.01.01.result"
+      },
+      {
+        "id": "s1-01-01-02-completion",
+        "mapSegmentId": "draft-s1-01-01-02-map",
+        "trainMomentId": "draft-s1-01-01-02-train",
+        "resultTextKey": "level.s1.01.01.02.result"
+      },
+      {
+        "id": "s1-01-01-03-completion",
+        "mapSegmentId": "draft-s1-01-01-03-map",
+        "trainMomentId": "draft-s1-01-01-03-train",
+        "resultTextKey": "level.s1.01.01.03.result"
+      },
+      {
+        "id": "s1-01-01-04-completion",
+        "mapSegmentId": "draft-s1-01-01-04-map",
+        "trainMomentId": "draft-s1-01-01-04-train",
+        "resultTextKey": "level.s1.01.01.04.result"
+      },
+      {
+        "id": "s1-01-01-05-completion",
+        "mapSegmentId": "draft-s1-01-01-05-map",
+        "trainMomentId": "draft-s1-01-01-05-train",
+        "resultTextKey": "level.s1.01.01.05.result"
+      },
+      {
+        "id": "s1-01-01-06-completion",
+        "mapSegmentId": "draft-s1-01-01-06-map",
+        "trainMomentId": "draft-s1-01-01-06-train",
+        "resultTextKey": "level.s1.01.01.06.result"
+      },
+      {
+        "id": "s1-01-01-07-completion",
+        "mapSegmentId": "draft-s1-01-01-07-map",
+        "trainMomentId": "draft-s1-01-01-07-train",
+        "resultTextKey": "level.s1.01.01.07.result"
+      },
+      {
+        "id": "s1-01-01-08-completion",
+        "mapSegmentId": "draft-s1-01-01-08-map",
+        "trainMomentId": "draft-s1-01-01-08-train",
+        "resultTextKey": "level.s1.01.01.08.result"
+      },
+      {
+        "id": "s1-01-01-09-completion",
+        "mapSegmentId": "draft-s1-01-01-09-map",
+        "trainMomentId": "draft-s1-01-01-09-train",
+        "resultTextKey": "level.s1.01.01.09.result"
+      },
+      {
+        "id": "s1-01-01-10-completion",
+        "mapSegmentId": "draft-s1-01-01-10-map",
+        "trainMomentId": "draft-s1-01-01-10-train",
+        "resultTextKey": "level.s1.01.01.10.result"
+      },
+      {
+        "id": "s1-01-01-11-completion",
+        "mapSegmentId": "draft-s1-01-01-11-map",
+        "trainMomentId": "draft-s1-01-01-11-train",
+        "resultTextKey": "level.s1.01.01.11.result"
+      },
+      {
+        "id": "s1-01-01-12-completion",
+        "mapSegmentId": "draft-s1-01-01-12-map",
+        "trainMomentId": "draft-s1-01-01-12-train",
+        "resultTextKey": "level.s1.01.01.12.result"
+      },
+      {
+        "id": "s1-01-02-01-completion",
+        "mapSegmentId": "draft-s1-01-02-01-map",
+        "trainMomentId": "draft-s1-01-02-01-train",
+        "resultTextKey": "level.s1.01.02.01.result"
+      },
+      {
+        "id": "s1-01-02-02-completion",
+        "mapSegmentId": "draft-s1-01-02-02-map",
+        "trainMomentId": "draft-s1-01-02-02-train",
+        "resultTextKey": "level.s1.01.02.02.result"
+      },
+      {
+        "id": "s1-01-02-03-completion",
+        "mapSegmentId": "draft-s1-01-02-03-map",
+        "trainMomentId": "draft-s1-01-02-03-train",
+        "resultTextKey": "level.s1.01.02.03.result"
+      },
+      {
+        "id": "s1-01-02-04-completion",
+        "mapSegmentId": "draft-s1-01-02-04-map",
+        "trainMomentId": "draft-s1-01-02-04-train",
+        "resultTextKey": "level.s1.01.02.04.result"
+      },
+      {
+        "id": "s1-01-02-05-completion",
+        "mapSegmentId": "draft-s1-01-02-05-map",
+        "trainMomentId": "draft-s1-01-02-05-train",
+        "resultTextKey": "level.s1.01.02.05.result"
+      },
+      {
+        "id": "s1-01-02-06-completion",
+        "mapSegmentId": "draft-s1-01-02-06-map",
+        "trainMomentId": "draft-s1-01-02-06-train",
+        "resultTextKey": "level.s1.01.02.06.result"
+      },
+      {
+        "id": "s1-01-02-07-completion",
+        "mapSegmentId": "draft-s1-01-02-07-map",
+        "trainMomentId": "draft-s1-01-02-07-train",
+        "resultTextKey": "level.s1.01.02.07.result"
+      },
+      {
+        "id": "s1-01-02-08-completion",
+        "mapSegmentId": "draft-s1-01-02-08-map",
+        "trainMomentId": "draft-s1-01-02-08-train",
+        "resultTextKey": "level.s1.01.02.08.result"
+      },
+      {
+        "id": "s1-01-02-09-completion",
+        "mapSegmentId": "draft-s1-01-02-09-map",
+        "trainMomentId": "draft-s1-01-02-09-train",
+        "resultTextKey": "level.s1.01.02.09.result"
+      },
+      {
+        "id": "s1-01-02-10-completion",
+        "mapSegmentId": "draft-s1-01-02-10-map",
+        "trainMomentId": "draft-s1-01-02-10-train",
+        "resultTextKey": "level.s1.01.02.10.result"
+      },
+      {
+        "id": "s1-01-02-11-completion",
+        "mapSegmentId": "draft-s1-01-02-11-map",
+        "trainMomentId": "draft-s1-01-02-11-train",
+        "resultTextKey": "level.s1.01.02.11.result"
+      },
+      {
+        "id": "s1-01-02-12-completion",
+        "mapSegmentId": "draft-s1-01-02-12-map",
+        "trainMomentId": "draft-s1-01-02-12-train",
+        "resultTextKey": "level.s1.01.02.12.result"
+      },
+      {
+        "id": "s1-01-03-01-completion",
+        "mapSegmentId": "draft-s1-01-03-01-map",
+        "trainMomentId": "draft-s1-01-03-01-train",
+        "resultTextKey": "level.s1.01.03.01.result"
+      },
+      {
+        "id": "s1-01-03-02-completion",
+        "mapSegmentId": "draft-s1-01-03-02-map",
+        "trainMomentId": "draft-s1-01-03-02-train",
+        "resultTextKey": "level.s1.01.03.02.result"
+      },
+      {
+        "id": "s1-01-03-03-completion",
+        "mapSegmentId": "draft-s1-01-03-03-map",
+        "trainMomentId": "draft-s1-01-03-03-train",
+        "resultTextKey": "level.s1.01.03.03.result"
+      },
+      {
+        "id": "s1-01-03-04-completion",
+        "mapSegmentId": "draft-s1-01-03-04-map",
+        "trainMomentId": "draft-s1-01-03-04-train",
+        "resultTextKey": "level.s1.01.03.04.result"
+      },
+      {
+        "id": "s1-01-03-05-completion",
+        "mapSegmentId": "draft-s1-01-03-05-map",
+        "trainMomentId": "draft-s1-01-03-05-train",
+        "resultTextKey": "level.s1.01.03.05.result"
+      },
+      {
+        "id": "s1-01-03-06-completion",
+        "mapSegmentId": "draft-s1-01-03-06-map",
+        "trainMomentId": "draft-s1-01-03-06-train",
+        "resultTextKey": "level.s1.01.03.06.result"
+      },
+      {
+        "id": "s1-01-03-07-completion",
+        "mapSegmentId": "draft-s1-01-03-07-map",
+        "trainMomentId": "draft-s1-01-03-07-train",
+        "resultTextKey": "level.s1.01.03.07.result"
+      },
+      {
+        "id": "s1-01-03-08-completion",
+        "mapSegmentId": "draft-s1-01-03-08-map",
+        "trainMomentId": "draft-s1-01-03-08-train",
+        "resultTextKey": "level.s1.01.03.08.result"
+      },
+      {
+        "id": "s1-01-03-09-completion",
+        "mapSegmentId": "draft-s1-01-03-09-map",
+        "trainMomentId": "draft-s1-01-03-09-train",
+        "resultTextKey": "level.s1.01.03.09.result"
+      },
+      {
+        "id": "s1-01-03-10-completion",
+        "mapSegmentId": "draft-s1-01-03-10-map",
+        "trainMomentId": "draft-s1-01-03-10-train",
+        "resultTextKey": "level.s1.01.03.10.result"
+      },
+      {
+        "id": "s1-01-03-11-completion",
+        "mapSegmentId": "draft-s1-01-03-11-map",
+        "trainMomentId": "draft-s1-01-03-11-train",
+        "resultTextKey": "level.s1.01.03.11.result"
+      },
+      {
+        "id": "s1-01-03-12-completion",
+        "mapSegmentId": "draft-s1-01-03-12-map",
+        "trainMomentId": "draft-s1-01-03-12-train",
+        "resultTextKey": "level.s1.01.03.12.result"
+      },
+      {
+        "id": "s1-01-04-01-completion",
+        "mapSegmentId": "draft-s1-01-04-01-map",
+        "trainMomentId": "draft-s1-01-04-01-train",
+        "resultTextKey": "level.s1.01.04.01.result"
+      },
+      {
+        "id": "s1-01-04-02-completion",
+        "mapSegmentId": "draft-s1-01-04-02-map",
+        "trainMomentId": "draft-s1-01-04-02-train",
+        "resultTextKey": "level.s1.01.04.02.result"
+      },
+      {
+        "id": "s1-01-04-03-completion",
+        "mapSegmentId": "draft-s1-01-04-03-map",
+        "trainMomentId": "draft-s1-01-04-03-train",
+        "resultTextKey": "level.s1.01.04.03.result"
+      },
+      {
+        "id": "s1-01-04-04-completion",
+        "mapSegmentId": "draft-s1-01-04-04-map",
+        "trainMomentId": "draft-s1-01-04-04-train",
+        "resultTextKey": "level.s1.01.04.04.result"
+      },
+      {
+        "id": "s1-01-04-05-completion",
+        "mapSegmentId": "draft-s1-01-04-05-map",
+        "trainMomentId": "draft-s1-01-04-05-train",
+        "resultTextKey": "level.s1.01.04.05.result"
+      },
+      {
+        "id": "s1-01-04-06-completion",
+        "mapSegmentId": "draft-s1-01-04-06-map",
+        "trainMomentId": "draft-s1-01-04-06-train",
+        "resultTextKey": "level.s1.01.04.06.result"
+      },
+      {
+        "id": "s1-01-04-07-completion",
+        "mapSegmentId": "draft-s1-01-04-07-map",
+        "trainMomentId": "draft-s1-01-04-07-train",
+        "resultTextKey": "level.s1.01.04.07.result"
+      },
+      {
+        "id": "s1-01-04-08-completion",
+        "mapSegmentId": "draft-s1-01-04-08-map",
+        "trainMomentId": "draft-s1-01-04-08-train",
+        "resultTextKey": "level.s1.01.04.08.result"
+      },
+      {
+        "id": "s1-01-04-09-completion",
+        "mapSegmentId": "draft-s1-01-04-09-map",
+        "trainMomentId": "draft-s1-01-04-09-train",
+        "resultTextKey": "level.s1.01.04.09.result"
+      },
+      {
+        "id": "s1-01-04-10-completion",
+        "mapSegmentId": "draft-s1-01-04-10-map",
+        "trainMomentId": "draft-s1-01-04-10-train",
+        "resultTextKey": "level.s1.01.04.10.result"
+      },
+      {
+        "id": "s1-01-04-11-completion",
+        "mapSegmentId": "draft-s1-01-04-11-map",
+        "trainMomentId": "draft-s1-01-04-11-train",
+        "resultTextKey": "level.s1.01.04.11.result"
+      },
+      {
+        "id": "s1-01-04-12-completion",
+        "mapSegmentId": "draft-s1-01-04-12-map",
+        "trainMomentId": "draft-s1-01-04-12-train",
+        "resultTextKey": "level.s1.01.04.12.result"
+      },
+      {
+        "id": "s1-02-01-01-completion",
+        "mapSegmentId": "draft-s1-02-01-01-map",
+        "trainMomentId": "draft-s1-02-01-01-train",
+        "resultTextKey": "level.s1.02.01.01.result"
+      },
+      {
+        "id": "s1-02-01-02-completion",
+        "mapSegmentId": "draft-s1-02-01-02-map",
+        "trainMomentId": "draft-s1-02-01-02-train",
+        "resultTextKey": "level.s1.02.01.02.result"
+      },
+      {
+        "id": "s1-02-01-03-completion",
+        "mapSegmentId": "draft-s1-02-01-03-map",
+        "trainMomentId": "draft-s1-02-01-03-train",
+        "resultTextKey": "level.s1.02.01.03.result"
+      },
+      {
+        "id": "s1-02-01-04-completion",
+        "mapSegmentId": "draft-s1-02-01-04-map",
+        "trainMomentId": "draft-s1-02-01-04-train",
+        "resultTextKey": "level.s1.02.01.04.result"
+      },
+      {
+        "id": "s1-02-01-05-completion",
+        "mapSegmentId": "draft-s1-02-01-05-map",
+        "trainMomentId": "draft-s1-02-01-05-train",
+        "resultTextKey": "level.s1.02.01.05.result"
+      },
+      {
+        "id": "s1-02-01-06-completion",
+        "mapSegmentId": "draft-s1-02-01-06-map",
+        "trainMomentId": "draft-s1-02-01-06-train",
+        "resultTextKey": "level.s1.02.01.06.result"
+      },
+      {
+        "id": "s1-02-01-07-completion",
+        "mapSegmentId": "draft-s1-02-01-07-map",
+        "trainMomentId": "draft-s1-02-01-07-train",
+        "resultTextKey": "level.s1.02.01.07.result"
+      },
+      {
+        "id": "s1-02-01-08-completion",
+        "mapSegmentId": "draft-s1-02-01-08-map",
+        "trainMomentId": "draft-s1-02-01-08-train",
+        "resultTextKey": "level.s1.02.01.08.result"
+      },
+      {
+        "id": "s1-02-01-09-completion",
+        "mapSegmentId": "draft-s1-02-01-09-map",
+        "trainMomentId": "draft-s1-02-01-09-train",
+        "resultTextKey": "level.s1.02.01.09.result"
+      },
+      {
+        "id": "s1-02-01-10-completion",
+        "mapSegmentId": "draft-s1-02-01-10-map",
+        "trainMomentId": "draft-s1-02-01-10-train",
+        "resultTextKey": "level.s1.02.01.10.result"
+      },
+      {
+        "id": "s1-02-01-11-completion",
+        "mapSegmentId": "draft-s1-02-01-11-map",
+        "trainMomentId": "draft-s1-02-01-11-train",
+        "resultTextKey": "level.s1.02.01.11.result"
+      },
+      {
+        "id": "s1-02-01-12-completion",
+        "mapSegmentId": "draft-s1-02-01-12-map",
+        "trainMomentId": "draft-s1-02-01-12-train",
+        "resultTextKey": "level.s1.02.01.12.result"
+      },
+      {
+        "id": "s1-02-02-01-completion",
+        "mapSegmentId": "draft-s1-02-02-01-map",
+        "trainMomentId": "draft-s1-02-02-01-train",
+        "resultTextKey": "level.s1.02.02.01.result"
+      },
+      {
+        "id": "s1-02-02-02-completion",
+        "mapSegmentId": "draft-s1-02-02-02-map",
+        "trainMomentId": "draft-s1-02-02-02-train",
+        "resultTextKey": "level.s1.02.02.02.result"
+      },
+      {
+        "id": "s1-02-02-03-completion",
+        "mapSegmentId": "draft-s1-02-02-03-map",
+        "trainMomentId": "draft-s1-02-02-03-train",
+        "resultTextKey": "level.s1.02.02.03.result"
+      },
+      {
+        "id": "s1-02-02-04-completion",
+        "mapSegmentId": "draft-s1-02-02-04-map",
+        "trainMomentId": "draft-s1-02-02-04-train",
+        "resultTextKey": "level.s1.02.02.04.result"
+      },
+      {
+        "id": "s1-02-02-05-completion",
+        "mapSegmentId": "draft-s1-02-02-05-map",
+        "trainMomentId": "draft-s1-02-02-05-train",
+        "resultTextKey": "level.s1.02.02.05.result"
+      },
+      {
+        "id": "s1-02-02-06-completion",
+        "mapSegmentId": "draft-s1-02-02-06-map",
+        "trainMomentId": "draft-s1-02-02-06-train",
+        "resultTextKey": "level.s1.02.02.06.result"
+      },
+      {
+        "id": "s1-02-02-07-completion",
+        "mapSegmentId": "draft-s1-02-02-07-map",
+        "trainMomentId": "draft-s1-02-02-07-train",
+        "resultTextKey": "level.s1.02.02.07.result"
+      },
+      {
+        "id": "s1-02-02-08-completion",
+        "mapSegmentId": "draft-s1-02-02-08-map",
+        "trainMomentId": "draft-s1-02-02-08-train",
+        "resultTextKey": "level.s1.02.02.08.result"
+      },
+      {
+        "id": "s1-02-02-09-completion",
+        "mapSegmentId": "draft-s1-02-02-09-map",
+        "trainMomentId": "draft-s1-02-02-09-train",
+        "resultTextKey": "level.s1.02.02.09.result"
+      },
+      {
+        "id": "s1-02-02-10-completion",
+        "mapSegmentId": "draft-s1-02-02-10-map",
+        "trainMomentId": "draft-s1-02-02-10-train",
+        "resultTextKey": "level.s1.02.02.10.result"
+      },
+      {
+        "id": "s1-02-02-11-completion",
+        "mapSegmentId": "draft-s1-02-02-11-map",
+        "trainMomentId": "draft-s1-02-02-11-train",
+        "resultTextKey": "level.s1.02.02.11.result"
+      },
+      {
+        "id": "s1-02-02-12-completion",
+        "mapSegmentId": "draft-s1-02-02-12-map",
+        "trainMomentId": "draft-s1-02-02-12-train",
+        "resultTextKey": "level.s1.02.02.12.result"
+      },
+      {
+        "id": "s1-02-03-01-completion",
+        "mapSegmentId": "draft-s1-02-03-01-map",
+        "trainMomentId": "draft-s1-02-03-01-train",
+        "resultTextKey": "level.s1.02.03.01.result"
+      },
+      {
+        "id": "s1-02-03-02-completion",
+        "mapSegmentId": "draft-s1-02-03-02-map",
+        "trainMomentId": "draft-s1-02-03-02-train",
+        "resultTextKey": "level.s1.02.03.02.result"
+      },
+      {
+        "id": "s1-02-03-03-completion",
+        "mapSegmentId": "draft-s1-02-03-03-map",
+        "trainMomentId": "draft-s1-02-03-03-train",
+        "resultTextKey": "level.s1.02.03.03.result"
+      },
+      {
+        "id": "s1-02-03-04-completion",
+        "mapSegmentId": "draft-s1-02-03-04-map",
+        "trainMomentId": "draft-s1-02-03-04-train",
+        "resultTextKey": "level.s1.02.03.04.result"
+      },
+      {
+        "id": "s1-02-03-05-completion",
+        "mapSegmentId": "draft-s1-02-03-05-map",
+        "trainMomentId": "draft-s1-02-03-05-train",
+        "resultTextKey": "level.s1.02.03.05.result"
+      },
+      {
+        "id": "s1-02-03-06-completion",
+        "mapSegmentId": "draft-s1-02-03-06-map",
+        "trainMomentId": "draft-s1-02-03-06-train",
+        "resultTextKey": "level.s1.02.03.06.result"
+      },
+      {
+        "id": "s1-02-03-07-completion",
+        "mapSegmentId": "draft-s1-02-03-07-map",
+        "trainMomentId": "draft-s1-02-03-07-train",
+        "resultTextKey": "level.s1.02.03.07.result"
+      },
+      {
+        "id": "s1-02-03-08-completion",
+        "mapSegmentId": "draft-s1-02-03-08-map",
+        "trainMomentId": "draft-s1-02-03-08-train",
+        "resultTextKey": "level.s1.02.03.08.result"
+      },
+      {
+        "id": "s1-02-03-09-completion",
+        "mapSegmentId": "draft-s1-02-03-09-map",
+        "trainMomentId": "draft-s1-02-03-09-train",
+        "resultTextKey": "level.s1.02.03.09.result"
+      },
+      {
+        "id": "s1-02-03-10-completion",
+        "mapSegmentId": "draft-s1-02-03-10-map",
+        "trainMomentId": "draft-s1-02-03-10-train",
+        "resultTextKey": "level.s1.02.03.10.result"
+      },
+      {
+        "id": "s1-02-03-11-completion",
+        "mapSegmentId": "draft-s1-02-03-11-map",
+        "trainMomentId": "draft-s1-02-03-11-train",
+        "resultTextKey": "level.s1.02.03.11.result"
+      },
+      {
+        "id": "s1-02-03-12-completion",
+        "mapSegmentId": "draft-s1-02-03-12-map",
+        "trainMomentId": "draft-s1-02-03-12-train",
+        "resultTextKey": "level.s1.02.03.12.result"
+      },
+      {
+        "id": "s1-02-04-01-completion",
+        "mapSegmentId": "draft-s1-02-04-01-map",
+        "trainMomentId": "draft-s1-02-04-01-train",
+        "resultTextKey": "level.s1.02.04.01.result"
+      },
+      {
+        "id": "s1-02-04-02-completion",
+        "mapSegmentId": "draft-s1-02-04-02-map",
+        "trainMomentId": "draft-s1-02-04-02-train",
+        "resultTextKey": "level.s1.02.04.02.result"
+      },
+      {
+        "id": "s1-02-04-03-completion",
+        "mapSegmentId": "draft-s1-02-04-03-map",
+        "trainMomentId": "draft-s1-02-04-03-train",
+        "resultTextKey": "level.s1.02.04.03.result"
+      },
+      {
+        "id": "s1-02-04-04-completion",
+        "mapSegmentId": "draft-s1-02-04-04-map",
+        "trainMomentId": "draft-s1-02-04-04-train",
+        "resultTextKey": "level.s1.02.04.04.result"
+      },
+      {
+        "id": "s1-02-04-05-completion",
+        "mapSegmentId": "draft-s1-02-04-05-map",
+        "trainMomentId": "draft-s1-02-04-05-train",
+        "resultTextKey": "level.s1.02.04.05.result"
+      },
+      {
+        "id": "s1-02-04-06-completion",
+        "mapSegmentId": "draft-s1-02-04-06-map",
+        "trainMomentId": "draft-s1-02-04-06-train",
+        "resultTextKey": "level.s1.02.04.06.result"
+      },
+      {
+        "id": "s1-02-04-07-completion",
+        "mapSegmentId": "draft-s1-02-04-07-map",
+        "trainMomentId": "draft-s1-02-04-07-train",
+        "resultTextKey": "level.s1.02.04.07.result"
+      },
+      {
+        "id": "s1-02-04-08-completion",
+        "mapSegmentId": "draft-s1-02-04-08-map",
+        "trainMomentId": "draft-s1-02-04-08-train",
+        "resultTextKey": "level.s1.02.04.08.result"
+      },
+      {
+        "id": "s1-02-04-09-completion",
+        "mapSegmentId": "draft-s1-02-04-09-map",
+        "trainMomentId": "draft-s1-02-04-09-train",
+        "resultTextKey": "level.s1.02.04.09.result"
+      },
+      {
+        "id": "s1-02-04-10-completion",
+        "mapSegmentId": "draft-s1-02-04-10-map",
+        "trainMomentId": "draft-s1-02-04-10-train",
+        "resultTextKey": "level.s1.02.04.10.result"
+      },
+      {
+        "id": "s1-02-04-11-completion",
+        "mapSegmentId": "draft-s1-02-04-11-map",
+        "trainMomentId": "draft-s1-02-04-11-train",
+        "resultTextKey": "level.s1.02.04.11.result"
+      },
+      {
+        "id": "s1-02-04-12-completion",
+        "mapSegmentId": "draft-s1-02-04-12-map",
+        "trainMomentId": "draft-s1-02-04-12-train",
+        "resultTextKey": "level.s1.02.04.12.result"
+      },
+      {
+        "id": "s1-03-01-01-completion",
+        "mapSegmentId": "draft-s1-03-01-01-map",
+        "trainMomentId": "draft-s1-03-01-01-train",
+        "resultTextKey": "level.s1.03.01.01.result"
+      },
+      {
+        "id": "s1-03-01-02-completion",
+        "mapSegmentId": "draft-s1-03-01-02-map",
+        "trainMomentId": "draft-s1-03-01-02-train",
+        "resultTextKey": "level.s1.03.01.02.result"
+      },
+      {
+        "id": "s1-03-01-03-completion",
+        "mapSegmentId": "draft-s1-03-01-03-map",
+        "trainMomentId": "draft-s1-03-01-03-train",
+        "resultTextKey": "level.s1.03.01.03.result"
+      },
+      {
+        "id": "s1-03-01-04-completion",
+        "mapSegmentId": "draft-s1-03-01-04-map",
+        "trainMomentId": "draft-s1-03-01-04-train",
+        "resultTextKey": "level.s1.03.01.04.result"
+      },
+      {
+        "id": "s1-03-01-05-completion",
+        "mapSegmentId": "draft-s1-03-01-05-map",
+        "trainMomentId": "draft-s1-03-01-05-train",
+        "resultTextKey": "level.s1.03.01.05.result"
+      },
+      {
+        "id": "s1-03-01-06-completion",
+        "mapSegmentId": "draft-s1-03-01-06-map",
+        "trainMomentId": "draft-s1-03-01-06-train",
+        "resultTextKey": "level.s1.03.01.06.result"
+      },
+      {
+        "id": "s1-03-01-07-completion",
+        "mapSegmentId": "draft-s1-03-01-07-map",
+        "trainMomentId": "draft-s1-03-01-07-train",
+        "resultTextKey": "level.s1.03.01.07.result"
+      },
+      {
+        "id": "s1-03-01-08-completion",
+        "mapSegmentId": "draft-s1-03-01-08-map",
+        "trainMomentId": "draft-s1-03-01-08-train",
+        "resultTextKey": "level.s1.03.01.08.result"
+      },
+      {
+        "id": "s1-03-01-09-completion",
+        "mapSegmentId": "draft-s1-03-01-09-map",
+        "trainMomentId": "draft-s1-03-01-09-train",
+        "resultTextKey": "level.s1.03.01.09.result"
+      },
+      {
+        "id": "s1-03-01-10-completion",
+        "mapSegmentId": "draft-s1-03-01-10-map",
+        "trainMomentId": "draft-s1-03-01-10-train",
+        "resultTextKey": "level.s1.03.01.10.result"
+      },
+      {
+        "id": "s1-03-01-11-completion",
+        "mapSegmentId": "draft-s1-03-01-11-map",
+        "trainMomentId": "draft-s1-03-01-11-train",
+        "resultTextKey": "level.s1.03.01.11.result"
+      },
+      {
+        "id": "s1-03-01-12-completion",
+        "mapSegmentId": "draft-s1-03-01-12-map",
+        "trainMomentId": "draft-s1-03-01-12-train",
+        "resultTextKey": "level.s1.03.01.12.result"
+      },
+      {
+        "id": "s1-03-02-01-completion",
+        "mapSegmentId": "draft-s1-03-02-01-map",
+        "trainMomentId": "draft-s1-03-02-01-train",
+        "resultTextKey": "level.s1.03.02.01.result"
+      },
+      {
+        "id": "s1-03-02-02-completion",
+        "mapSegmentId": "draft-s1-03-02-02-map",
+        "trainMomentId": "draft-s1-03-02-02-train",
+        "resultTextKey": "level.s1.03.02.02.result"
+      },
+      {
+        "id": "s1-03-02-03-completion",
+        "mapSegmentId": "draft-s1-03-02-03-map",
+        "trainMomentId": "draft-s1-03-02-03-train",
+        "resultTextKey": "level.s1.03.02.03.result"
+      },
+      {
+        "id": "s1-03-02-04-completion",
+        "mapSegmentId": "draft-s1-03-02-04-map",
+        "trainMomentId": "draft-s1-03-02-04-train",
+        "resultTextKey": "level.s1.03.02.04.result"
+      },
+      {
+        "id": "s1-03-02-05-completion",
+        "mapSegmentId": "draft-s1-03-02-05-map",
+        "trainMomentId": "draft-s1-03-02-05-train",
+        "resultTextKey": "level.s1.03.02.05.result"
+      },
+      {
+        "id": "s1-03-02-06-completion",
+        "mapSegmentId": "draft-s1-03-02-06-map",
+        "trainMomentId": "draft-s1-03-02-06-train",
+        "resultTextKey": "level.s1.03.02.06.result"
+      },
+      {
+        "id": "s1-03-02-07-completion",
+        "mapSegmentId": "draft-s1-03-02-07-map",
+        "trainMomentId": "draft-s1-03-02-07-train",
+        "resultTextKey": "level.s1.03.02.07.result"
+      },
+      {
+        "id": "s1-03-02-08-completion",
+        "mapSegmentId": "draft-s1-03-02-08-map",
+        "trainMomentId": "draft-s1-03-02-08-train",
+        "resultTextKey": "level.s1.03.02.08.result"
+      },
+      {
+        "id": "s1-03-02-09-completion",
+        "mapSegmentId": "draft-s1-03-02-09-map",
+        "trainMomentId": "draft-s1-03-02-09-train",
+        "resultTextKey": "level.s1.03.02.09.result"
+      },
+      {
+        "id": "s1-03-02-10-completion",
+        "mapSegmentId": "draft-s1-03-02-10-map",
+        "trainMomentId": "draft-s1-03-02-10-train",
+        "resultTextKey": "level.s1.03.02.10.result"
+      },
+      {
+        "id": "s1-03-02-11-completion",
+        "mapSegmentId": "draft-s1-03-02-11-map",
+        "trainMomentId": "draft-s1-03-02-11-train",
+        "resultTextKey": "level.s1.03.02.11.result"
+      },
+      {
+        "id": "s1-03-02-12-completion",
+        "mapSegmentId": "draft-s1-03-02-12-map",
+        "trainMomentId": "draft-s1-03-02-12-train",
+        "resultTextKey": "level.s1.03.02.12.result"
+      },
+      {
+        "id": "s1-03-03-01-completion",
+        "mapSegmentId": "draft-s1-03-03-01-map",
+        "trainMomentId": "draft-s1-03-03-01-train",
+        "resultTextKey": "level.s1.03.03.01.result"
+      },
+      {
+        "id": "s1-03-03-02-completion",
+        "mapSegmentId": "draft-s1-03-03-02-map",
+        "trainMomentId": "draft-s1-03-03-02-train",
+        "resultTextKey": "level.s1.03.03.02.result"
+      },
+      {
+        "id": "s1-03-03-03-completion",
+        "mapSegmentId": "draft-s1-03-03-03-map",
+        "trainMomentId": "draft-s1-03-03-03-train",
+        "resultTextKey": "level.s1.03.03.03.result"
+      },
+      {
+        "id": "s1-03-03-04-completion",
+        "mapSegmentId": "draft-s1-03-03-04-map",
+        "trainMomentId": "draft-s1-03-03-04-train",
+        "resultTextKey": "level.s1.03.03.04.result"
+      },
+      {
+        "id": "s1-03-03-05-completion",
+        "mapSegmentId": "draft-s1-03-03-05-map",
+        "trainMomentId": "draft-s1-03-03-05-train",
+        "resultTextKey": "level.s1.03.03.05.result"
+      },
+      {
+        "id": "s1-03-03-06-completion",
+        "mapSegmentId": "draft-s1-03-03-06-map",
+        "trainMomentId": "draft-s1-03-03-06-train",
+        "resultTextKey": "level.s1.03.03.06.result"
+      },
+      {
+        "id": "s1-03-03-07-completion",
+        "mapSegmentId": "draft-s1-03-03-07-map",
+        "trainMomentId": "draft-s1-03-03-07-train",
+        "resultTextKey": "level.s1.03.03.07.result"
+      },
+      {
+        "id": "s1-03-03-08-completion",
+        "mapSegmentId": "draft-s1-03-03-08-map",
+        "trainMomentId": "draft-s1-03-03-08-train",
+        "resultTextKey": "level.s1.03.03.08.result"
+      },
+      {
+        "id": "s1-03-03-09-completion",
+        "mapSegmentId": "draft-s1-03-03-09-map",
+        "trainMomentId": "draft-s1-03-03-09-train",
+        "resultTextKey": "level.s1.03.03.09.result"
+      },
+      {
+        "id": "s1-03-03-10-completion",
+        "mapSegmentId": "draft-s1-03-03-10-map",
+        "trainMomentId": "draft-s1-03-03-10-train",
+        "resultTextKey": "level.s1.03.03.10.result"
+      },
+      {
+        "id": "s1-03-03-11-completion",
+        "mapSegmentId": "draft-s1-03-03-11-map",
+        "trainMomentId": "draft-s1-03-03-11-train",
+        "resultTextKey": "level.s1.03.03.11.result"
+      },
+      {
+        "id": "s1-03-03-12-completion",
+        "mapSegmentId": "draft-s1-03-03-12-map",
+        "trainMomentId": "draft-s1-03-03-12-train",
+        "resultTextKey": "level.s1.03.03.12.result"
+      },
+      {
+        "id": "s1-03-04-01-completion",
+        "mapSegmentId": "draft-s1-03-04-01-map",
+        "trainMomentId": "draft-s1-03-04-01-train",
+        "resultTextKey": "level.s1.03.04.01.result"
+      },
+      {
+        "id": "s1-03-04-02-completion",
+        "mapSegmentId": "draft-s1-03-04-02-map",
+        "trainMomentId": "draft-s1-03-04-02-train",
+        "resultTextKey": "level.s1.03.04.02.result"
+      },
+      {
+        "id": "s1-03-04-03-completion",
+        "mapSegmentId": "draft-s1-03-04-03-map",
+        "trainMomentId": "draft-s1-03-04-03-train",
+        "resultTextKey": "level.s1.03.04.03.result"
+      },
+      {
+        "id": "s1-03-04-04-completion",
+        "mapSegmentId": "draft-s1-03-04-04-map",
+        "trainMomentId": "draft-s1-03-04-04-train",
+        "resultTextKey": "level.s1.03.04.04.result"
+      },
+      {
+        "id": "s1-03-04-05-completion",
+        "mapSegmentId": "draft-s1-03-04-05-map",
+        "trainMomentId": "draft-s1-03-04-05-train",
+        "resultTextKey": "level.s1.03.04.05.result"
+      },
+      {
+        "id": "s1-03-04-06-completion",
+        "mapSegmentId": "draft-s1-03-04-06-map",
+        "trainMomentId": "draft-s1-03-04-06-train",
+        "resultTextKey": "level.s1.03.04.06.result"
+      },
+      {
+        "id": "s1-03-04-07-completion",
+        "mapSegmentId": "draft-s1-03-04-07-map",
+        "trainMomentId": "draft-s1-03-04-07-train",
+        "resultTextKey": "level.s1.03.04.07.result"
+      },
+      {
+        "id": "s1-03-04-08-completion",
+        "mapSegmentId": "draft-s1-03-04-08-map",
+        "trainMomentId": "draft-s1-03-04-08-train",
+        "resultTextKey": "level.s1.03.04.08.result"
+      },
+      {
+        "id": "s1-03-04-09-completion",
+        "mapSegmentId": "draft-s1-03-04-09-map",
+        "trainMomentId": "draft-s1-03-04-09-train",
+        "resultTextKey": "level.s1.03.04.09.result"
+      },
+      {
+        "id": "s1-03-04-10-completion",
+        "mapSegmentId": "draft-s1-03-04-10-map",
+        "trainMomentId": "draft-s1-03-04-10-train",
+        "resultTextKey": "level.s1.03.04.10.result"
+      },
+      {
+        "id": "s1-03-04-11-completion",
+        "mapSegmentId": "draft-s1-03-04-11-map",
+        "trainMomentId": "draft-s1-03-04-11-train",
+        "resultTextKey": "level.s1.03.04.11.result"
+      },
+      {
+        "id": "s1-03-04-12-completion",
+        "mapSegmentId": "draft-s1-03-04-12-map",
+        "trainMomentId": "draft-s1-03-04-12-train",
+        "resultTextKey": "level.s1.03.04.12.result"
+      },
+      {
+        "id": "s1-04-01-01-completion",
+        "mapSegmentId": "draft-s1-04-01-01-map",
+        "trainMomentId": "draft-s1-04-01-01-train",
+        "resultTextKey": "level.s1.04.01.01.result"
+      },
+      {
+        "id": "s1-04-01-02-completion",
+        "mapSegmentId": "draft-s1-04-01-02-map",
+        "trainMomentId": "draft-s1-04-01-02-train",
+        "resultTextKey": "level.s1.04.01.02.result"
+      },
+      {
+        "id": "s1-04-01-03-completion",
+        "mapSegmentId": "draft-s1-04-01-03-map",
+        "trainMomentId": "draft-s1-04-01-03-train",
+        "resultTextKey": "level.s1.04.01.03.result"
+      },
+      {
+        "id": "s1-04-01-04-completion",
+        "mapSegmentId": "draft-s1-04-01-04-map",
+        "trainMomentId": "draft-s1-04-01-04-train",
+        "resultTextKey": "level.s1.04.01.04.result"
+      },
+      {
+        "id": "s1-04-01-05-completion",
+        "mapSegmentId": "draft-s1-04-01-05-map",
+        "trainMomentId": "draft-s1-04-01-05-train",
+        "resultTextKey": "level.s1.04.01.05.result"
+      },
+      {
+        "id": "s1-04-01-06-completion",
+        "mapSegmentId": "draft-s1-04-01-06-map",
+        "trainMomentId": "draft-s1-04-01-06-train",
+        "resultTextKey": "level.s1.04.01.06.result"
+      },
+      {
+        "id": "s1-04-01-07-completion",
+        "mapSegmentId": "draft-s1-04-01-07-map",
+        "trainMomentId": "draft-s1-04-01-07-train",
+        "resultTextKey": "level.s1.04.01.07.result"
+      },
+      {
+        "id": "s1-04-01-08-completion",
+        "mapSegmentId": "draft-s1-04-01-08-map",
+        "trainMomentId": "draft-s1-04-01-08-train",
+        "resultTextKey": "level.s1.04.01.08.result"
+      },
+      {
+        "id": "s1-04-01-09-completion",
+        "mapSegmentId": "draft-s1-04-01-09-map",
+        "trainMomentId": "draft-s1-04-01-09-train",
+        "resultTextKey": "level.s1.04.01.09.result"
+      },
+      {
+        "id": "s1-04-01-10-completion",
+        "mapSegmentId": "draft-s1-04-01-10-map",
+        "trainMomentId": "draft-s1-04-01-10-train",
+        "resultTextKey": "level.s1.04.01.10.result"
+      },
+      {
+        "id": "s1-04-01-11-completion",
+        "mapSegmentId": "draft-s1-04-01-11-map",
+        "trainMomentId": "draft-s1-04-01-11-train",
+        "resultTextKey": "level.s1.04.01.11.result"
+      },
+      {
+        "id": "s1-04-01-12-completion",
+        "mapSegmentId": "draft-s1-04-01-12-map",
+        "trainMomentId": "draft-s1-04-01-12-train",
+        "resultTextKey": "level.s1.04.01.12.result"
+      },
+      {
+        "id": "s1-04-02-01-completion",
+        "mapSegmentId": "draft-s1-04-02-01-map",
+        "trainMomentId": "draft-s1-04-02-01-train",
+        "resultTextKey": "level.s1.04.02.01.result"
+      },
+      {
+        "id": "s1-04-02-02-completion",
+        "mapSegmentId": "draft-s1-04-02-02-map",
+        "trainMomentId": "draft-s1-04-02-02-train",
+        "resultTextKey": "level.s1.04.02.02.result"
+      },
+      {
+        "id": "s1-04-02-03-completion",
+        "mapSegmentId": "draft-s1-04-02-03-map",
+        "trainMomentId": "draft-s1-04-02-03-train",
+        "resultTextKey": "level.s1.04.02.03.result"
+      },
+      {
+        "id": "s1-04-02-04-completion",
+        "mapSegmentId": "draft-s1-04-02-04-map",
+        "trainMomentId": "draft-s1-04-02-04-train",
+        "resultTextKey": "level.s1.04.02.04.result"
+      },
+      {
+        "id": "s1-04-02-05-completion",
+        "mapSegmentId": "draft-s1-04-02-05-map",
+        "trainMomentId": "draft-s1-04-02-05-train",
+        "resultTextKey": "level.s1.04.02.05.result"
+      },
+      {
+        "id": "s1-04-02-06-completion",
+        "mapSegmentId": "draft-s1-04-02-06-map",
+        "trainMomentId": "draft-s1-04-02-06-train",
+        "resultTextKey": "level.s1.04.02.06.result"
+      },
+      {
+        "id": "s1-04-02-07-completion",
+        "mapSegmentId": "draft-s1-04-02-07-map",
+        "trainMomentId": "draft-s1-04-02-07-train",
+        "resultTextKey": "level.s1.04.02.07.result"
+      },
+      {
+        "id": "s1-04-02-08-completion",
+        "mapSegmentId": "draft-s1-04-02-08-map",
+        "trainMomentId": "draft-s1-04-02-08-train",
+        "resultTextKey": "level.s1.04.02.08.result"
+      },
+      {
+        "id": "s1-04-02-09-completion",
+        "mapSegmentId": "draft-s1-04-02-09-map",
+        "trainMomentId": "draft-s1-04-02-09-train",
+        "resultTextKey": "level.s1.04.02.09.result"
+      },
+      {
+        "id": "s1-04-02-10-completion",
+        "mapSegmentId": "draft-s1-04-02-10-map",
+        "trainMomentId": "draft-s1-04-02-10-train",
+        "resultTextKey": "level.s1.04.02.10.result"
+      },
+      {
+        "id": "s1-04-02-11-completion",
+        "mapSegmentId": "draft-s1-04-02-11-map",
+        "trainMomentId": "draft-s1-04-02-11-train",
+        "resultTextKey": "level.s1.04.02.11.result"
+      },
+      {
+        "id": "s1-04-02-12-completion",
+        "mapSegmentId": "draft-s1-04-02-12-map",
+        "trainMomentId": "draft-s1-04-02-12-train",
+        "resultTextKey": "level.s1.04.02.12.result"
+      },
+      {
+        "id": "s1-04-03-01-completion",
+        "mapSegmentId": "draft-s1-04-03-01-map",
+        "trainMomentId": "draft-s1-04-03-01-train",
+        "resultTextKey": "level.s1.04.03.01.result"
+      },
+      {
+        "id": "s1-04-03-02-completion",
+        "mapSegmentId": "draft-s1-04-03-02-map",
+        "trainMomentId": "draft-s1-04-03-02-train",
+        "resultTextKey": "level.s1.04.03.02.result"
+      },
+      {
+        "id": "s1-04-03-03-completion",
+        "mapSegmentId": "draft-s1-04-03-03-map",
+        "trainMomentId": "draft-s1-04-03-03-train",
+        "resultTextKey": "level.s1.04.03.03.result"
+      },
+      {
+        "id": "s1-04-03-04-completion",
+        "mapSegmentId": "draft-s1-04-03-04-map",
+        "trainMomentId": "draft-s1-04-03-04-train",
+        "resultTextKey": "level.s1.04.03.04.result"
+      },
+      {
+        "id": "s1-04-03-05-completion",
+        "mapSegmentId": "draft-s1-04-03-05-map",
+        "trainMomentId": "draft-s1-04-03-05-train",
+        "resultTextKey": "level.s1.04.03.05.result"
+      },
+      {
+        "id": "s1-04-03-06-completion",
+        "mapSegmentId": "draft-s1-04-03-06-map",
+        "trainMomentId": "draft-s1-04-03-06-train",
+        "resultTextKey": "level.s1.04.03.06.result"
+      },
+      {
+        "id": "s1-04-03-07-completion",
+        "mapSegmentId": "draft-s1-04-03-07-map",
+        "trainMomentId": "draft-s1-04-03-07-train",
+        "resultTextKey": "level.s1.04.03.07.result"
+      },
+      {
+        "id": "s1-04-03-08-completion",
+        "mapSegmentId": "draft-s1-04-03-08-map",
+        "trainMomentId": "draft-s1-04-03-08-train",
+        "resultTextKey": "level.s1.04.03.08.result"
+      },
+      {
+        "id": "s1-04-03-09-completion",
+        "mapSegmentId": "draft-s1-04-03-09-map",
+        "trainMomentId": "draft-s1-04-03-09-train",
+        "resultTextKey": "level.s1.04.03.09.result"
+      },
+      {
+        "id": "s1-04-03-10-completion",
+        "mapSegmentId": "draft-s1-04-03-10-map",
+        "trainMomentId": "draft-s1-04-03-10-train",
+        "resultTextKey": "level.s1.04.03.10.result"
+      },
+      {
+        "id": "s1-04-03-11-completion",
+        "mapSegmentId": "draft-s1-04-03-11-map",
+        "trainMomentId": "draft-s1-04-03-11-train",
+        "resultTextKey": "level.s1.04.03.11.result"
+      },
+      {
+        "id": "s1-04-03-12-completion",
+        "mapSegmentId": "draft-s1-04-03-12-map",
+        "trainMomentId": "draft-s1-04-03-12-train",
+        "resultTextKey": "level.s1.04.03.12.result"
+      },
+      {
+        "id": "s1-04-04-01-completion",
+        "mapSegmentId": "draft-s1-04-04-01-map",
+        "trainMomentId": "draft-s1-04-04-01-train",
+        "resultTextKey": "level.s1.04.04.01.result"
+      },
+      {
+        "id": "s1-04-04-02-completion",
+        "mapSegmentId": "draft-s1-04-04-02-map",
+        "trainMomentId": "draft-s1-04-04-02-train",
+        "resultTextKey": "level.s1.04.04.02.result"
+      },
+      {
+        "id": "s1-04-04-03-completion",
+        "mapSegmentId": "draft-s1-04-04-03-map",
+        "trainMomentId": "draft-s1-04-04-03-train",
+        "resultTextKey": "level.s1.04.04.03.result"
+      },
+      {
+        "id": "s1-04-04-04-completion",
+        "mapSegmentId": "draft-s1-04-04-04-map",
+        "trainMomentId": "draft-s1-04-04-04-train",
+        "resultTextKey": "level.s1.04.04.04.result"
+      },
+      {
+        "id": "s1-04-04-05-completion",
+        "mapSegmentId": "draft-s1-04-04-05-map",
+        "trainMomentId": "draft-s1-04-04-05-train",
+        "resultTextKey": "level.s1.04.04.05.result"
+      },
+      {
+        "id": "s1-04-04-06-completion",
+        "mapSegmentId": "draft-s1-04-04-06-map",
+        "trainMomentId": "draft-s1-04-04-06-train",
+        "resultTextKey": "level.s1.04.04.06.result"
+      },
+      {
+        "id": "s1-04-04-07-completion",
+        "mapSegmentId": "draft-s1-04-04-07-map",
+        "trainMomentId": "draft-s1-04-04-07-train",
+        "resultTextKey": "level.s1.04.04.07.result"
+      },
+      {
+        "id": "s1-04-04-08-completion",
+        "mapSegmentId": "draft-s1-04-04-08-map",
+        "trainMomentId": "draft-s1-04-04-08-train",
+        "resultTextKey": "level.s1.04.04.08.result"
+      },
+      {
+        "id": "s1-04-04-09-completion",
+        "mapSegmentId": "draft-s1-04-04-09-map",
+        "trainMomentId": "draft-s1-04-04-09-train",
+        "resultTextKey": "level.s1.04.04.09.result"
+      },
+      {
+        "id": "s1-04-04-10-completion",
+        "mapSegmentId": "draft-s1-04-04-10-map",
+        "trainMomentId": "draft-s1-04-04-10-train",
+        "resultTextKey": "level.s1.04.04.10.result"
+      },
+      {
+        "id": "s1-04-04-11-completion",
+        "mapSegmentId": "draft-s1-04-04-11-map",
+        "trainMomentId": "draft-s1-04-04-11-train",
+        "resultTextKey": "level.s1.04.04.11.result"
+      },
+      {
+        "id": "s1-04-04-12-completion",
+        "mapSegmentId": "draft-s1-04-04-12-map",
+        "trainMomentId": "draft-s1-04-04-12-train",
+        "resultTextKey": "level.s1.04.04.12.result"
+      },
+      {
+        "id": "s1-05-01-01-completion",
+        "mapSegmentId": "draft-s1-05-01-01-map",
+        "trainMomentId": "draft-s1-05-01-01-train",
+        "resultTextKey": "level.s1.05.01.01.result"
+      },
+      {
+        "id": "s1-05-01-02-completion",
+        "mapSegmentId": "draft-s1-05-01-02-map",
+        "trainMomentId": "draft-s1-05-01-02-train",
+        "resultTextKey": "level.s1.05.01.02.result"
+      },
+      {
+        "id": "s1-05-01-03-completion",
+        "mapSegmentId": "draft-s1-05-01-03-map",
+        "trainMomentId": "draft-s1-05-01-03-train",
+        "resultTextKey": "level.s1.05.01.03.result"
+      },
+      {
+        "id": "s1-05-01-04-completion",
+        "mapSegmentId": "draft-s1-05-01-04-map",
+        "trainMomentId": "draft-s1-05-01-04-train",
+        "resultTextKey": "level.s1.05.01.04.result"
+      },
+      {
+        "id": "s1-05-01-05-completion",
+        "mapSegmentId": "draft-s1-05-01-05-map",
+        "trainMomentId": "draft-s1-05-01-05-train",
+        "resultTextKey": "level.s1.05.01.05.result"
+      },
+      {
+        "id": "s1-05-01-06-completion",
+        "mapSegmentId": "draft-s1-05-01-06-map",
+        "trainMomentId": "draft-s1-05-01-06-train",
+        "resultTextKey": "level.s1.05.01.06.result"
+      },
+      {
+        "id": "s1-05-01-07-completion",
+        "mapSegmentId": "draft-s1-05-01-07-map",
+        "trainMomentId": "draft-s1-05-01-07-train",
+        "resultTextKey": "level.s1.05.01.07.result"
+      },
+      {
+        "id": "s1-05-01-08-completion",
+        "mapSegmentId": "draft-s1-05-01-08-map",
+        "trainMomentId": "draft-s1-05-01-08-train",
+        "resultTextKey": "level.s1.05.01.08.result"
+      },
+      {
+        "id": "s1-05-01-09-completion",
+        "mapSegmentId": "draft-s1-05-01-09-map",
+        "trainMomentId": "draft-s1-05-01-09-train",
+        "resultTextKey": "level.s1.05.01.09.result"
+      },
+      {
+        "id": "s1-05-01-10-completion",
+        "mapSegmentId": "draft-s1-05-01-10-map",
+        "trainMomentId": "draft-s1-05-01-10-train",
+        "resultTextKey": "level.s1.05.01.10.result"
+      },
+      {
+        "id": "s1-05-01-11-completion",
+        "mapSegmentId": "draft-s1-05-01-11-map",
+        "trainMomentId": "draft-s1-05-01-11-train",
+        "resultTextKey": "level.s1.05.01.11.result"
+      },
+      {
+        "id": "s1-05-01-12-completion",
+        "mapSegmentId": "draft-s1-05-01-12-map",
+        "trainMomentId": "draft-s1-05-01-12-train",
+        "resultTextKey": "level.s1.05.01.12.result"
+      },
+      {
+        "id": "s1-05-02-01-completion",
+        "mapSegmentId": "draft-s1-05-02-01-map",
+        "trainMomentId": "draft-s1-05-02-01-train",
+        "resultTextKey": "level.s1.05.02.01.result"
+      },
+      {
+        "id": "s1-05-02-02-completion",
+        "mapSegmentId": "draft-s1-05-02-02-map",
+        "trainMomentId": "draft-s1-05-02-02-train",
+        "resultTextKey": "level.s1.05.02.02.result"
+      },
+      {
+        "id": "s1-05-02-03-completion",
+        "mapSegmentId": "draft-s1-05-02-03-map",
+        "trainMomentId": "draft-s1-05-02-03-train",
+        "resultTextKey": "level.s1.05.02.03.result"
+      },
+      {
+        "id": "s1-05-02-04-completion",
+        "mapSegmentId": "draft-s1-05-02-04-map",
+        "trainMomentId": "draft-s1-05-02-04-train",
+        "resultTextKey": "level.s1.05.02.04.result"
+      },
+      {
+        "id": "s1-05-02-05-completion",
+        "mapSegmentId": "draft-s1-05-02-05-map",
+        "trainMomentId": "draft-s1-05-02-05-train",
+        "resultTextKey": "level.s1.05.02.05.result"
+      },
+      {
+        "id": "s1-05-02-06-completion",
+        "mapSegmentId": "draft-s1-05-02-06-map",
+        "trainMomentId": "draft-s1-05-02-06-train",
+        "resultTextKey": "level.s1.05.02.06.result"
+      },
+      {
+        "id": "s1-05-02-07-completion",
+        "mapSegmentId": "draft-s1-05-02-07-map",
+        "trainMomentId": "draft-s1-05-02-07-train",
+        "resultTextKey": "level.s1.05.02.07.result"
+      },
+      {
+        "id": "s1-05-02-08-completion",
+        "mapSegmentId": "draft-s1-05-02-08-map",
+        "trainMomentId": "draft-s1-05-02-08-train",
+        "resultTextKey": "level.s1.05.02.08.result"
+      },
+      {
+        "id": "s1-05-02-09-completion",
+        "mapSegmentId": "draft-s1-05-02-09-map",
+        "trainMomentId": "draft-s1-05-02-09-train",
+        "resultTextKey": "level.s1.05.02.09.result"
+      },
+      {
+        "id": "s1-05-02-10-completion",
+        "mapSegmentId": "draft-s1-05-02-10-map",
+        "trainMomentId": "draft-s1-05-02-10-train",
+        "resultTextKey": "level.s1.05.02.10.result"
+      },
+      {
+        "id": "s1-05-02-11-completion",
+        "mapSegmentId": "draft-s1-05-02-11-map",
+        "trainMomentId": "draft-s1-05-02-11-train",
+        "resultTextKey": "level.s1.05.02.11.result"
+      },
+      {
+        "id": "s1-05-02-12-completion",
+        "mapSegmentId": "draft-s1-05-02-12-map",
+        "trainMomentId": "draft-s1-05-02-12-train",
+        "resultTextKey": "level.s1.05.02.12.result"
+      },
+      {
+        "id": "s1-05-03-01-completion",
+        "mapSegmentId": "draft-s1-05-03-01-map",
+        "trainMomentId": "draft-s1-05-03-01-train",
+        "resultTextKey": "level.s1.05.03.01.result"
+      },
+      {
+        "id": "s1-05-03-02-completion",
+        "mapSegmentId": "draft-s1-05-03-02-map",
+        "trainMomentId": "draft-s1-05-03-02-train",
+        "resultTextKey": "level.s1.05.03.02.result"
+      },
+      {
+        "id": "s1-05-03-03-completion",
+        "mapSegmentId": "draft-s1-05-03-03-map",
+        "trainMomentId": "draft-s1-05-03-03-train",
+        "resultTextKey": "level.s1.05.03.03.result"
+      },
+      {
+        "id": "s1-05-03-04-completion",
+        "mapSegmentId": "draft-s1-05-03-04-map",
+        "trainMomentId": "draft-s1-05-03-04-train",
+        "resultTextKey": "level.s1.05.03.04.result"
+      },
+      {
+        "id": "s1-05-03-05-completion",
+        "mapSegmentId": "draft-s1-05-03-05-map",
+        "trainMomentId": "draft-s1-05-03-05-train",
+        "resultTextKey": "level.s1.05.03.05.result"
+      },
+      {
+        "id": "s1-05-03-06-completion",
+        "mapSegmentId": "draft-s1-05-03-06-map",
+        "trainMomentId": "draft-s1-05-03-06-train",
+        "resultTextKey": "level.s1.05.03.06.result"
+      },
+      {
+        "id": "s1-05-03-07-completion",
+        "mapSegmentId": "draft-s1-05-03-07-map",
+        "trainMomentId": "draft-s1-05-03-07-train",
+        "resultTextKey": "level.s1.05.03.07.result"
+      },
+      {
+        "id": "s1-05-03-08-completion",
+        "mapSegmentId": "draft-s1-05-03-08-map",
+        "trainMomentId": "draft-s1-05-03-08-train",
+        "resultTextKey": "level.s1.05.03.08.result"
+      },
+      {
+        "id": "s1-05-03-09-completion",
+        "mapSegmentId": "draft-s1-05-03-09-map",
+        "trainMomentId": "draft-s1-05-03-09-train",
+        "resultTextKey": "level.s1.05.03.09.result"
+      },
+      {
+        "id": "s1-05-03-10-completion",
+        "mapSegmentId": "draft-s1-05-03-10-map",
+        "trainMomentId": "draft-s1-05-03-10-train",
+        "resultTextKey": "level.s1.05.03.10.result"
+      },
+      {
+        "id": "s1-05-03-11-completion",
+        "mapSegmentId": "draft-s1-05-03-11-map",
+        "trainMomentId": "draft-s1-05-03-11-train",
+        "resultTextKey": "level.s1.05.03.11.result"
+      },
+      {
+        "id": "s1-05-03-12-completion",
+        "mapSegmentId": "draft-s1-05-03-12-map",
+        "trainMomentId": "draft-s1-05-03-12-train",
+        "resultTextKey": "level.s1.05.03.12.result"
+      },
+      {
+        "id": "s1-05-04-01-completion",
+        "mapSegmentId": "draft-s1-05-04-01-map",
+        "trainMomentId": "draft-s1-05-04-01-train",
+        "resultTextKey": "level.s1.05.04.01.result"
+      },
+      {
+        "id": "s1-05-04-02-completion",
+        "mapSegmentId": "draft-s1-05-04-02-map",
+        "trainMomentId": "draft-s1-05-04-02-train",
+        "resultTextKey": "level.s1.05.04.02.result"
+      },
+      {
+        "id": "s1-05-04-03-completion",
+        "mapSegmentId": "draft-s1-05-04-03-map",
+        "trainMomentId": "draft-s1-05-04-03-train",
+        "resultTextKey": "level.s1.05.04.03.result"
+      },
+      {
+        "id": "s1-05-04-04-completion",
+        "mapSegmentId": "draft-s1-05-04-04-map",
+        "trainMomentId": "draft-s1-05-04-04-train",
+        "resultTextKey": "level.s1.05.04.04.result"
+      },
+      {
+        "id": "s1-05-04-05-completion",
+        "mapSegmentId": "draft-s1-05-04-05-map",
+        "trainMomentId": "draft-s1-05-04-05-train",
+        "resultTextKey": "level.s1.05.04.05.result"
+      },
+      {
+        "id": "s1-05-04-06-completion",
+        "mapSegmentId": "draft-s1-05-04-06-map",
+        "trainMomentId": "draft-s1-05-04-06-train",
+        "resultTextKey": "level.s1.05.04.06.result"
+      },
+      {
+        "id": "s1-05-04-07-completion",
+        "mapSegmentId": "draft-s1-05-04-07-map",
+        "trainMomentId": "draft-s1-05-04-07-train",
+        "resultTextKey": "level.s1.05.04.07.result"
+      },
+      {
+        "id": "s1-05-04-08-completion",
+        "mapSegmentId": "draft-s1-05-04-08-map",
+        "trainMomentId": "draft-s1-05-04-08-train",
+        "resultTextKey": "level.s1.05.04.08.result"
+      },
+      {
+        "id": "s1-05-04-09-completion",
+        "mapSegmentId": "draft-s1-05-04-09-map",
+        "trainMomentId": "draft-s1-05-04-09-train",
+        "resultTextKey": "level.s1.05.04.09.result"
+      },
+      {
+        "id": "s1-05-04-10-completion",
+        "mapSegmentId": "draft-s1-05-04-10-map",
+        "trainMomentId": "draft-s1-05-04-10-train",
+        "resultTextKey": "level.s1.05.04.10.result"
+      },
+      {
+        "id": "s1-05-04-11-completion",
+        "mapSegmentId": "draft-s1-05-04-11-map",
+        "trainMomentId": "draft-s1-05-04-11-train",
+        "resultTextKey": "level.s1.05.04.11.result"
+      },
+      {
+        "id": "s1-05-04-12-completion",
+        "mapSegmentId": "draft-s1-05-04-12-map",
+        "trainMomentId": "draft-s1-05-04-12-train",
+        "resultTextKey": "level.s1.05.04.12.result"
+      }
+    ]
+  },
+  "starTimes": [
+    {
+      "puzzleId": "S1-01-01-01",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-02",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-03",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-01-04",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-05",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-06",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-07",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-08",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-09",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-10",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-01-11",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-01-12",
+      "twoStarMs": 60000,
+      "threeStarMs": 30000
+    },
+    {
+      "puzzleId": "S1-01-02-01",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-02-02",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-03",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-02-04",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-05",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-06",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-07",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-08",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-09",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-02-10",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-11",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-02-12",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-01",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-02",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-03-03",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-04",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-05",
+      "twoStarMs": 70000,
+      "threeStarMs": 35000
+    },
+    {
+      "puzzleId": "S1-01-03-06",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-07",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-08",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-09",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-10",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-11",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-03-12",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-01",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-02",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-03",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-04",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-05",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-06",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-07",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-08",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-09",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-10",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-11",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-01-04-12",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-01-01",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-01-02",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-02-01-03",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-01-04",
+      "twoStarMs": 80000,
+      "threeStarMs": 40000
+    },
+    {
+      "puzzleId": "S1-02-01-05",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-01-06",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-01-07",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-01-08",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-01-09",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-01-10",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-01-11",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-01-12",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-02-01",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-02",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-03",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-04",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-02-05",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-02-06",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-07",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-08",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-02-09",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-10",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-02-11",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-02-12",
+      "twoStarMs": 100000,
+      "threeStarMs": 50000
+    },
+    {
+      "puzzleId": "S1-02-03-01",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-03-02",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-03-03",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-03-04",
+      "twoStarMs": 90000,
+      "threeStarMs": 45000
+    },
+    {
+      "puzzleId": "S1-02-03-05",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-03-06",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-03-07",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-03-08",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-03-09",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-03-10",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-03-11",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-02-03-12",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-01",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-04-02",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-04-03",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-04",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-04-05",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-06",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-04-07",
+      "twoStarMs": 110000,
+      "threeStarMs": 55000
+    },
+    {
+      "puzzleId": "S1-02-04-08",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-09",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-10",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-11",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-02-04-12",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-01-01",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-03-01-02",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-01-03",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-01-04",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-03-01-05",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-01-06",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-01-07",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-03-01-08",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-01-09",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-01-10",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-01-11",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-01-12",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-01",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-02-02",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-02-03",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-04",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-02-05",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-02-06",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-02-07",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-08",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-09",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-10",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-11",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-02-12",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-03-01",
+      "twoStarMs": 120000,
+      "threeStarMs": 60000
+    },
+    {
+      "puzzleId": "S1-03-03-02",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-03-03",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-03-04",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-03-05",
+      "twoStarMs": 130000,
+      "threeStarMs": 65000
+    },
+    {
+      "puzzleId": "S1-03-03-06",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-03-03-07",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-03-08",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-03-09",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-03-10",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-03-11",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-03-12",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-03-04-01",
+      "twoStarMs": 140000,
+      "threeStarMs": 70000
+    },
+    {
+      "puzzleId": "S1-03-04-02",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-03",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-04",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-05",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-06",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-04-07",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-08",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-04-09",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-10",
+      "twoStarMs": 150000,
+      "threeStarMs": 75000
+    },
+    {
+      "puzzleId": "S1-03-04-11",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-03-04-12",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-04-01-01",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-04-01-02",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-01-03",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-04-01-04",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-01-05",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-01-06",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-01-07",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-01-08",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-01-09",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-01-10",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-01-11",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-01-12",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-02-01",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-04-02-02",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-02-03",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-04-02-04",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-02-05",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-02-06",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-02-07",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-02-08",
+      "twoStarMs": 200000,
+      "threeStarMs": 100000
+    },
+    {
+      "puzzleId": "S1-04-02-09",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-04-02-10",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-02-11",
+      "twoStarMs": 200000,
+      "threeStarMs": 100000
+    },
+    {
+      "puzzleId": "S1-04-02-12",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-03-01",
+      "twoStarMs": 190000,
+      "threeStarMs": 95000
+    },
+    {
+      "puzzleId": "S1-04-03-02",
+      "twoStarMs": 170000,
+      "threeStarMs": 85000
+    },
+    {
+      "puzzleId": "S1-04-03-03",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-03-04",
+      "twoStarMs": 160000,
+      "threeStarMs": 80000
+    },
+    {
+      "puzzleId": "S1-04-03-05",
+      "twoStarMs": 180000,
+      "threeStarMs": 90000
+    },
+    {
+      "puzzleId": "S1-04-03-06",
+      "twoStarMs": 210000,
+      "threeStarMs": 105000
+    },
+    {
+      "puzzleId": "S1-04-03-07",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-04-03-08",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-04-03-09",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-04-03-10",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-04-03-11",
+      "twoStarMs": 250000,
+      "threeStarMs": 125000
+    },
+    {
+      "puzzleId": "S1-04-03-12",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-04-04-01",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-04-04-02",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-04-04-03",
+      "twoStarMs": 210000,
+      "threeStarMs": 105000
+    },
+    {
+      "puzzleId": "S1-04-04-04",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-04-04-05",
+      "twoStarMs": 210000,
+      "threeStarMs": 105000
+    },
+    {
+      "puzzleId": "S1-04-04-06",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-04-04-07",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-04-04-08",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-04-04-09",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-04-04-10",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-04-04-11",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-04-04-12",
+      "twoStarMs": 250000,
+      "threeStarMs": 125000
+    },
+    {
+      "puzzleId": "S1-05-01-01",
+      "twoStarMs": 250000,
+      "threeStarMs": 125000
+    },
+    {
+      "puzzleId": "S1-05-01-02",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-05-01-03",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-05-01-04",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-05-01-05",
+      "twoStarMs": 250000,
+      "threeStarMs": 125000
+    },
+    {
+      "puzzleId": "S1-05-01-06",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-05-01-07",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-05-01-08",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-05-01-09",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-05-01-10",
+      "twoStarMs": 230000,
+      "threeStarMs": 115000
+    },
+    {
+      "puzzleId": "S1-05-01-11",
+      "twoStarMs": 250000,
+      "threeStarMs": 125000
+    },
+    {
+      "puzzleId": "S1-05-01-12",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-05-02-01",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-05-02-02",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-05-02-03",
+      "twoStarMs": 220000,
+      "threeStarMs": 110000
+    },
+    {
+      "puzzleId": "S1-05-02-04",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-05-02-05",
+      "twoStarMs": 260000,
+      "threeStarMs": 130000
+    },
+    {
+      "puzzleId": "S1-05-02-06",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-02-07",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-02-08",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-02-09",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-02-10",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-02-11",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-02-12",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-03-01",
+      "twoStarMs": 240000,
+      "threeStarMs": 120000
+    },
+    {
+      "puzzleId": "S1-05-03-02",
+      "twoStarMs": 280000,
+      "threeStarMs": 140000
+    },
+    {
+      "puzzleId": "S1-05-03-03",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-03-04",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-03-05",
+      "twoStarMs": 280000,
+      "threeStarMs": 140000
+    },
+    {
+      "puzzleId": "S1-05-03-06",
+      "twoStarMs": 280000,
+      "threeStarMs": 140000
+    },
+    {
+      "puzzleId": "S1-05-03-07",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-03-08",
+      "twoStarMs": 280000,
+      "threeStarMs": 140000
+    },
+    {
+      "puzzleId": "S1-05-03-09",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-03-10",
+      "twoStarMs": 280000,
+      "threeStarMs": 140000
+    },
+    {
+      "puzzleId": "S1-05-03-11",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-03-12",
+      "twoStarMs": 300000,
+      "threeStarMs": 150000
+    },
+    {
+      "puzzleId": "S1-05-04-01",
+      "twoStarMs": 270000,
+      "threeStarMs": 135000
+    },
+    {
+      "puzzleId": "S1-05-04-02",
+      "twoStarMs": 310000,
+      "threeStarMs": 155000
+    },
+    {
+      "puzzleId": "S1-05-04-03",
+      "twoStarMs": 280000,
+      "threeStarMs": 140000
+    },
+    {
+      "puzzleId": "S1-05-04-04",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-04-05",
+      "twoStarMs": 290000,
+      "threeStarMs": 145000
+    },
+    {
+      "puzzleId": "S1-05-04-06",
+      "twoStarMs": 370000,
+      "threeStarMs": 185000
+    },
+    {
+      "puzzleId": "S1-05-04-07",
+      "twoStarMs": 380000,
+      "threeStarMs": 190000
+    },
+    {
+      "puzzleId": "S1-05-04-08",
+      "twoStarMs": 340000,
+      "threeStarMs": 170000
+    },
+    {
+      "puzzleId": "S1-05-04-09",
+      "twoStarMs": 390000,
+      "threeStarMs": 195000
+    },
+    {
+      "puzzleId": "S1-05-04-10",
+      "twoStarMs": 380000,
+      "threeStarMs": 190000
+    },
+    {
+      "puzzleId": "S1-05-04-11",
+      "twoStarMs": 380000,
+      "threeStarMs": 190000
+    },
+    {
+      "puzzleId": "S1-05-04-12",
+      "twoStarMs": 380000,
+      "threeStarMs": 190000
+    }
+  ]
+}

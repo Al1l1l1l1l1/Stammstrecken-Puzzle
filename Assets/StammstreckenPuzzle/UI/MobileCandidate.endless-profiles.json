@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "use": "InternalPreview",
+  "approvalStatus": "DRAFT",
+  "productApproved": false,
+  "humanCasesRequiredPerProfile": 12,
+  "profiles": [
+    {
+      "profileId": "dienstbeginn",
+      "label": "Dienstbeginn",
+      "approvalStatus": "DRAFT",
+      "humanStatus": "NOT_EXECUTED",
+      "generatorVersion": "path-search-v2",
+      "noveltyVersion": "public-d4-l1-v1",
+      "publicCatalogHashSha256": "8395e83da4775d40de809e1151fef7e1a815e48eddabaa09571e11dd232cd638",
+      "parameters": {
+        "minSize": 4,
+        "maxSize": 5,
+        "minDensityPercent": 25,
+        "maxDensityPercent": 65,
+        "minDeductionSteps": 0,
+        "minDeductionDepth": 0,
+        "maxAttempts": 1024,
+        "pathStateBudget": 5000,
+        "totalBudgetMs": 6000,
+        "solverBudgetMs": 150,
+        "maxTrivialLines": 8,
+        "recentSimilarityPercent": 12
+      },
+      "solverVersion": "solver-v2",
+      "profileHashSha256": "11dcadaca10e5844dcdf0d3c3c4c19ab47bced914507b26656198b8162b09753"
+    },
+    {
+      "profileId": "regelbetrieb",
+      "label": "Regelbetrieb",
+      "approvalStatus": "DRAFT",
+      "humanStatus": "NOT_EXECUTED",
+      "generatorVersion": "path-search-v2",
+      "noveltyVersion": "public-d4-l1-v1",
+      "publicCatalogHashSha256": "8395e83da4775d40de809e1151fef7e1a815e48eddabaa09571e11dd232cd638",
+      "parameters": {
+        "minSize": 5,
+        "maxSize": 6,
+        "minDensityPercent": 30,
+        "maxDensityPercent": 65,
+        "minDeductionSteps": 50,
+        "minDeductionDepth": 5,
+        "maxAttempts": 2048,
+        "pathStateBudget": 10000,
+        "totalBudgetMs": 10000,
+        "solverBudgetMs": 250,
+        "maxTrivialLines": 8,
+        "recentSimilarityPercent": 12
+      },
+      "solverVersion": "solver-v2",
+      "profileHashSha256": "ed5730c23d21b672905dbed3a835bc64fe4b33ae51c52faabf94729f5255b9cb"
+    },
+    {
+      "profileId": "stoerungslage",
+      "label": "Störungslage",
+      "approvalStatus": "DRAFT",
+      "humanStatus": "NOT_EXECUTED",
+      "generatorVersion": "path-search-v2",
+      "noveltyVersion": "public-d4-l1-v1",
+      "publicCatalogHashSha256": "8395e83da4775d40de809e1151fef7e1a815e48eddabaa09571e11dd232cd638",
+      "parameters": {
+        "minSize": 6,
+        "maxSize": 8,
+        "minDensityPercent": 30,
+        "maxDensityPercent": 65,
+        "minDeductionSteps": 85,
+        "minDeductionDepth": 8,
+        "maxAttempts": 4096,
+        "pathStateBudget": 30000,
+        "totalBudgetMs": 15000,
+        "solverBudgetMs": 500,
+        "maxTrivialLines": 9,
+        "recentSimilarityPercent": 12
+      },
+      "solverVersion": "solver-v2",
+      "profileHashSha256": "e1ab71ffd5166acd8acbba60e7b6f2c4a6775327f75cc8d3dfb76c436814605f"
+    },
+    {
+      "profileId": "grosslage",
+      "label": "Großlage",
+      "approvalStatus": "DRAFT",
+      "humanStatus": "NOT_EXECUTED",
+      "generatorVersion": "path-search-v2",
+      "noveltyVersion": "public-d4-l1-v1",
+      "publicCatalogHashSha256": "8395e83da4775d40de809e1151fef7e1a815e48eddabaa09571e11dd232cd638",
+      "parameters": {
+        "minSize": 8,
+        "maxSize": 10,
+        "minDensityPercent": 30,
+        "maxDensityPercent": 65,
+        "minDeductionSteps": 130,
+        "minDeductionDepth": 12,
+        "maxAttempts": 10000,
+        "pathStateBudget": 50000,
+        "totalBudgetMs": 20000,
+        "solverBudgetMs": 700,
+        "maxTrivialLines": 10,
+        "recentSimilarityPercent": 12
+      },
+      "solverVersion": "solver-v2",
+      "profileHashSha256": "0255739fdc54fc44f6d9b57d95c96e63ad1eb87b4075614838e27f39b4c82a8f"
+    }
+  ]
+}
