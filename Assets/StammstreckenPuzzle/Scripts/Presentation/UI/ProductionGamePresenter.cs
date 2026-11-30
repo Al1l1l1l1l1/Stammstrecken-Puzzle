@@ -18,7 +18,7 @@ namespace STP.Presentation.UI
         private readonly Func<SavedReviewUiRequest,Task>? runRequest;
         private readonly Dictionary<string,Button> buttons=new Dictionary<string,Button>(StringComparer.Ordinal);
         private readonly Dictionary<string,Action> actions=new Dictionary<string,Action>(StringComparer.Ordinal);
-        private readonly Dictionary<string,VisualElement> namedElements = new Dictionary<string,VisualElement>(StringComparer.Ordinal);
+        private readonly ProductionUiElements namedElements;
         private readonly Button[] tools=new Button[9];
         private readonly Button[] nodes=new Button[12];
         private readonly RailwayIllustrationElement homeArt;
@@ -107,6 +107,7 @@ namespace STP.Presentation.UI
         public ProductionGamePresenter(VisualElement root,TextAsset productLocale,Func<long> monotonicMilliseconds)
         {
             Root=root??throw new ArgumentNullException(nameof(root));
+            namedElements = new ProductionUiElements(Root, "PRODUCT_UI_ELEMENT_MISSING:");
             clock=monotonicMilliseconds??throw new ArgumentNullException(nameof(monotonicMilliseconds));
             locale=new ProductionGameLocalization(productLocale);
             try
@@ -323,9 +324,16 @@ namespace STP.Presentation.UI
         }
 
         /// <summary>Refreshes confirmed state without rebuilding cells or changing their layout.</summary>
-        public void Refresh()
+        public void Refresh() => Refresh(false);
+
+        /// <summary>Updates the live frame while keeping unopened menus out of the rendering loop.</summary>
+        public void RefreshFrame() => Refresh(true);
+
+        private void Refresh(bool visibleOnly)
         {
-            CheckThread();if(disposed)return;PollRequest();PollHint();PollHintVideo();if(assignedReview!=null){RefreshAssignedReview();return;}productPanels.SetRecoveryAttention(HasSavedRecoveryAttention);productPanels.Refresh();postgamePanels.Refresh();
+            CheckThread();if(disposed)return;PollRequest();PollHint();PollHintVideo();if(assignedReview!=null){RefreshAssignedReview();return;}productPanels.SetRecoveryAttention(HasSavedRecoveryAttention);
+            if (visibleOnly) productPanels.RefreshVisible(); else productPanels.Refresh();
+            postgamePanels.Refresh();
             var currentResult=screen==Screen.Puzzle&&model?.PuzzleView?.Phase==DevelopmentPreviewPhase.Results;
             if(resultContinuation.PollWhenReady(currentResult,CanContinueResult,model?.PuzzleView?.AttemptId??Guid.Empty))OpenNext();
             // Loading is a provisional state. A platform visit may deliver mail and must wait for the real save.
@@ -340,6 +348,9 @@ namespace STP.Presentation.UI
             }
             initialSaveObserved |= model.State.Status != SavedReviewStatus.Loading;
             var state=model.State;
+            // The station has its own labels for the same controls. Updating both layouts
+            // would invalidate the text and geometry twice on every frame.
+            bool stationLabels = memory != null && programme != null && !closedMemory;
             BindPuzzleView(model.PuzzleView);
             var clear=pending==null&&!requestFault&&!postgamePanels.IsBusy&&!resultContinuation.IsPending&&!productPanels.IsLocalDataBlocking;
             var editing=clear&&!IsProductModalOpen&&state.CanMutate&&view!=null&&view.Phase==DevelopmentPreviewPhase.Editing&&!view.IsPaused;
@@ -349,21 +360,29 @@ namespace STP.Presentation.UI
                 if(renderedRevision!=view.Revision||renderedState!=state.Version||renderedInteractive!=editing)
                 {Grid?.Refresh(editing);renderedRevision=view.Revision;renderedInteractive=editing;}
                 var second=view.ElapsedAt(clock())/1000;
-                if(second!=renderedSecond){Require<Label>("puzzle-time").text=L("time",second/60,second%60);Require<Label>("result-time").text=L("result.time",second/60,second%60);renderedSecond=second;}
+                if (second != renderedSecond)
+                {
+                    if (!stationLabels) Require<Label>("puzzle-time").text = L("time",second/60,second%60);
+                    Require<Label>("result-time").text=L("result.time",second/60,second%60);
+                    renderedSecond=second;
+                }
                 var index=CurrentCampaignIndex;var section=Math.Max(0,index)/48;var route=(Math.Max(0,index)%48)/12;
                 var display=index>=0?campaignText?.Resolve(index,L("section."+section),L("route."+(section*4+route))):readDynamicText?.Invoke(view.Puzzle.Identity.PuzzleId)??new ProductionPuzzleDisplay(L("endless.title"),L("endless.puzzle.title"),L("endless.puzzle.title"),L("puzzle.instruction"),L("endless.puzzle.result"));
                 Require<Label>("puzzle-context").text=index>=0?L("puzzle.context",L("section."+section),index%12+1):display!=null?L("endless.puzzle.context",display.Section,display.Route):L("endless.context");
-                Require<Label>("puzzle-title").text=display?.Title??L("route."+(section*4+route));
+                if (!stationLabels) Require<Label>("puzzle-title").text=display?.Title??L("route."+(section*4+route));
                 Require<Label>("puzzle-title").tooltip=display?.Title??string.Empty;
                 Require<Label>("result-copy").text=display?.Result??string.Empty;
                 var mode=activePuzzleMode?.Invoke();var known=mode=="FIRST_RUN"||mode=="PRACTICE"||mode=="REVISION"||mode=="ENDLESS";
                 Require<Label>("result-mode").text=known?L("puzzle.mode."+mode):string.Empty;
                 if(index>=0&&(mode=="PRACTICE"||mode=="REVISION"))Require<Label>("puzzle-context").text=L("puzzle.context",L("puzzle.mode."+mode),index%12+1);
                 Require<Label>("puzzle-phase").tooltip=display?.Status??string.Empty;
-                var phaseBody=L(state.Status==SavedReviewStatus.TrainRide?"ride.running":state.Status==SavedReviewStatus.ProgressCommitted||state.Status==SavedReviewStatus.CompletionPending?"ride.preparing":"puzzle.instruction");
-                if(display!=null&&view.Phase==DevelopmentPreviewPhase.Editing)phaseBody=display.Status;
                 var starText=StarTargetText(index);
-                Require<Label>("puzzle-phase").text=L("puzzle.size",view.Width,view.Height)+(starText.Length>0?"  ·  "+starText:string.Empty)+"\n"+phaseBody;
+                if (!stationLabels)
+                {
+                    var phaseBody=L(state.Status==SavedReviewStatus.TrainRide?"ride.running":state.Status==SavedReviewStatus.ProgressCommitted||state.Status==SavedReviewStatus.CompletionPending?"ride.preparing":"puzzle.instruction");
+                    if(display!=null&&view.Phase==DevelopmentPreviewPhase.Editing)phaseBody=display.Status;
+                    Require<Label>("puzzle-phase").text=L("puzzle.size",view.Width,view.Height)+(starText.Length>0?"  ·  "+starText:string.Empty)+"\n"+phaseBody;
+                }
                 if(memory==null||view.Phase!=DevelopmentPreviewPhase.Results)Require<Label>("result-star-targets").text=starText;SetVisible(Require<VisualElement>("result-star-targets"),starText.Length>0);
                 SetVisible(Require<VisualElement>("result-panel"),view.Phase==DevelopmentPreviewPhase.Results&&!requestFault);
                 var stars=state.Progress?.SelectedStars??0;
@@ -378,7 +397,7 @@ namespace STP.Presentation.UI
             var confirmed=state.Progress;var clears=confirmed?.FirstClearCount??0;var next=NextIndex;
             Require<Label>("home-balance").text=L("balance",confirmed?.BalancePatience??0L);
             Require<Label>("home-section").text=L("section."+(next/48));
-            Require<Label>("home-route").text=L("route."+(next/12));
+            if (!stationLabels) Require<Label>("home-route").text=L("route."+(next/12));
             Require<Label>("home-progress").text=L("progress",clears,confirmed?.MemberCount??240);
             Require<Label>("profile-clears").text=L("profile.clears",clears);
             Require<Label>("profile-balance").text=L("profile.balance",confirmed?.BalancePatience??0L);
@@ -406,7 +425,7 @@ namespace STP.Presentation.UI
                     cosmeticsRendered = true;
                 }
             }
-            buttons["home-play"].text=L(view!=null&&view.Phase==DevelopmentPreviewPhase.Editing?"resume":"play");
+            if (!stationLabels) buttons["home-play"].text=L(view!=null&&view.Phase==DevelopmentPreviewPhase.Editing?"resume":"play");
             buttons["home-play"].SetEnabled(clear&&(state.CanCreateProfile||state.CanNavigate||view!=null));
             buttons["home-map"].SetEnabled(clear&&state.CanNavigate);SetVisible(Require<VisualElement>("home-mail"),state.CanCreateProfile&&assignedReview==null);
             var campaignResult=view!=null&&CurrentCampaignIndex>=0&&view.Phase==DevelopmentPreviewPhase.Results;
@@ -418,7 +437,8 @@ namespace STP.Presentation.UI
             SetVisible(Require<VisualElement>("reset-round-overlay"),resetRoundOpen);
             Require<Label>("reset-round-count").text=resetRoundCount>0?L("reset-round.count",resetRoundCount*2):string.Empty;
             buttons["puzzle-reset"].SetEnabled(editing&&!resetRoundOpen);SetVisible(buttons["puzzle-reset"],assignedReview==null);
-            if(mapClears!=clears||mapStart!=(mapRoute<0?next/12:mapRoute)*12||renderedMapGeneration!=(state.Progress?.Generation??0))
+            bool mapChanged = mapClears!=clears || mapStart!=(mapRoute<0?next/12:mapRoute)*12 || renderedMapGeneration!=(state.Progress?.Generation??0);
+            if(mapChanged)
             {
                 mapStart=(mapRoute<0?next/12:mapRoute)*12;mapClears=clears;renderedMapGeneration=state.Progress?.Generation??0;
                 Require<Label>("map-title").text=L("route."+(mapStart/12));
@@ -428,7 +448,12 @@ namespace STP.Presentation.UI
                     nodes[i].EnableInClassList("map-node--cleared",IsCleared(mapStart+i));nodes[i].EnableInClassList("map-node--current",mapStart+i==next);
                 }
             }
-            for(var i=0;i<nodes.Length;i++)nodes[i].SetEnabled(clear&&state.CanNavigate&&CanOpen(mapStart+i));
+            // Opening the map always rechecks its live permissions. A hidden map needs
+            // no repeated campaign lookups while its confirmed progress is unchanged.
+            if (screen == Screen.Map || mapChanged || renderedState != state.Version)
+            {
+                for(var i=0;i<nodes.Length;i++)nodes[i].SetEnabled(clear&&state.CanNavigate&&CanOpen(mapStart+i));
+            }
             buttons["map-previous"].SetEnabled(clear&&mapStart>0);buttons["map-next"].SetEnabled(clear&&mapStart<228);
             if (screen == Screen.Profile) RenderCampaignRecords(state.Progress?.Generation ?? 0);
             RenderErrors(state,clear);RenderScreen();renderedState=state.Version;
@@ -500,14 +525,7 @@ namespace STP.Presentation.UI
         private bool IsCleared(int index)=>clearedPuzzle?.Invoke(index)??index<(model?.State.Progress?.FirstClearCount??0);
         private bool CanOpen(int index)=>index>=0&&index<240&&(canOpenPuzzle?.Invoke(index)??index<=NextIndex);
         private string L(string key,params object[] args)=>locale.Resolve(key,args);
-        private T Require<T>(string id) where T : VisualElement
-        {
-            if (namedElements.TryGetValue(id, out var existing) && existing is T cached &&
-                cached.name == id && Root.Contains(cached)) return cached;
-            var element = Root.Q<T>(id) ?? throw new InvalidOperationException("PRODUCT_UI_ELEMENT_MISSING:" + id);
-            namedElements[id] = element;
-            return element;
-        }
+        private T Require<T>(string id) where T : VisualElement => namedElements.Require<T>(id);
         private void CheckThread(){if(Thread.CurrentThread.ManagedThreadId!=ownerThread)throw new InvalidOperationException("PRODUCT_UI_WRONG_THREAD");}
         private void CheckStartup(){CheckThread();if(disposed)throw new ObjectDisposedException(nameof(ProductionGamePresenter));if(model!=null||assignedReview!=null)throw new InvalidOperationException("PRODUCT_UI_ALREADY_BOUND");}
         private void AddButton(string id,string key,Action action)

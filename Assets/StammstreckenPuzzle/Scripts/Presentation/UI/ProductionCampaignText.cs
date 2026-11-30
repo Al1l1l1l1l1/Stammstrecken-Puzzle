@@ -14,6 +14,7 @@ namespace STP.Presentation.UI
         private readonly SharedTableData shared;
         private readonly Locale locale;
         private bool disposed;
+        private readonly ProductionPuzzleDisplay?[] displays = new ProductionPuzzleDisplay?[240];
         /// <summary>Validates canonical ordering and explicit draft opt-in before constructing its own table.</summary>
         public ProductionCampaignText(TextAsset source,bool allowInternalDraft=false):this(source,allowInternalDraft?SourceUse.InternalDraft:SourceUse.Production){}
         /// <summary>Isolated technical fixture reader. It grants no product or source approval.</summary>
@@ -37,7 +38,13 @@ namespace STP.Presentation.UI
         public ProductionPuzzleDisplay Resolve(int index,string section,string route)
         {
             if(disposed)throw new ObjectDisposedException(nameof(ProductionCampaignText));if(index<0||index>=240)throw new ArgumentOutOfRangeException(nameof(index));
-            return new ProductionPuzzleDisplay(section,route,Get(index,"title"),Get(index,"status"),Get(index,"result"));
+            var display = displays[index];
+            if (display == null || display.Section != section || display.Route != route)
+            {
+                display = new ProductionPuzzleDisplay(section,route,Get(index,"title"),Get(index,"status"),Get(index,"result"));
+                displays[index] = display;
+            }
+            return display;
         }
         /// <summary>Disposes only this table's owned Unity objects.</summary>
         public void Dispose(){if(disposed)return;disposed=true;Destroy(table);Destroy(shared);Destroy(locale);}

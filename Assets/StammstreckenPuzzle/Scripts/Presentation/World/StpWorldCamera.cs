@@ -27,6 +27,10 @@ namespace STP.Presentation.World
         private bool riding;
         private float arrived, rideStart;
         private bool reduced;
+        private bool hasCameraFrame;
+        private Rect framedBoard;
+        private Vector2 framedPanel;
+        private float framedTilt, framedSettle;
         private Transform? specialTrain;
         private struct PieceMotion
         {
@@ -85,6 +89,7 @@ namespace STP.Presentation.World
 
         private void ClearStage()
         {
+            hasCameraFrame = false;
             if(stage!=null){stage.gameObject.SetActive(false); Destroy(stage.gameObject);}
             foreach(var mesh in meshes.Values)Destroy(mesh);
             meshes.Clear(); cars.Clear(); passengers.Clear(); pigeons.Clear(); clockHands.Clear(); motions.Clear();
@@ -207,6 +212,8 @@ namespace STP.Presentation.World
             float tilt=editing?Mathf.Lerp(12,40,riding&&!reduced?Mathf.SmoothStep(0,1,(Time.unscaledTime-rideStart)/.6f):0):54;
             float visibleWidth=editing?puzzle!.Width:sceneName=="Depot"?Mathf.Lerp(3.4f,5.8f,(cars.Count-1)/3f):8.4f;
             float settle=reduced||editing?0:1-Mathf.SmoothStep(0,1,(Time.unscaledTime-arrived)/.48f);
+            if (hasCameraFrame && framedBoard.Equals(board) && framedPanel.Equals(panel) &&
+                framedTilt == tilt && framedSettle == settle) return;
             float distance=editing?38:12+settle*1.8f;
             float unitsPerPoint=visibleWidth/board.width;
             var center=editing?new Vector3(puzzle!.Width*.5f,0,-puzzle.Height*.5f):new Vector3(0,.45f,0);
@@ -231,6 +238,11 @@ namespace STP.Presentation.World
             lens.fieldOfView=fieldOfView;
             lens.projectionMatrix=projection;
             lens.backgroundColor=StpKit.H(editing?0xC7BA9A:district==1?0xE6C99D:0xAED8E3);
+            framedBoard = board;
+            framedPanel = panel;
+            framedTilt = tilt;
+            framedSettle = settle;
+            hasCameraFrame = true;
         }
 
         private void BuildConsist(StpVehicle stock,bool covered)

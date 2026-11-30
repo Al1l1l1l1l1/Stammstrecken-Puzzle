@@ -355,8 +355,13 @@ namespace STP.Presentation.UI
             var voice=programme!.Voice;
             var targets=index>=0?starTargets?.Invoke(index):null;
             long elapsed=v.ElapsedAt(clock());long secs=elapsed/1000;
-            var record=index>=0?readCampaignRecord?.Invoke(index):null;
-            if(observedAttempt!=v.AttemptId){observedAttempt=v.AttemptId;previousBest=record?.RevisionBestElapsedMs??record?.FirstRunBestElapsedMs;balanceAtStart=model!.State.Progress?.BalancePatience??0;}
+            if (observedAttempt != v.AttemptId)
+            {
+                var record=index>=0?readCampaignRecord?.Invoke(index):null;
+                observedAttempt=v.AttemptId;
+                previousBest=record?.RevisionBestElapsedMs??record?.FirstRunBestElapsedMs;
+                balanceAtStart=model!.State.Progress?.BalancePatience??0;
+            }
             Require<Label>("puzzle-phase").text=$"{v.Width}×{v.Height}";
             Require<Label>("puzzle-time").text=Minutes(secs);
             var ticker=Require<Label>("puzzle-title");ticker.text=Require<Label>("puzzle-phase").tooltip;

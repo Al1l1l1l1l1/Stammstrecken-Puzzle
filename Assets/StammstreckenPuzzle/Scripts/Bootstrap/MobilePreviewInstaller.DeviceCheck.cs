@@ -18,6 +18,7 @@ namespace STP.Bootstrap
             public int[] rows = Array.Empty<int>(), columns = Array.Empty<int>();
             public string[] equipped = Array.Empty<string>(), owned = Array.Empty<string>();
             public List<VisibleTarget> targets = new List<VisibleTarget>();
+            public string errorCode = "";
             public double measuredFps;
         }
 
@@ -50,6 +51,7 @@ namespace STP.Bootstrap
             var panel = root.panel;
             if (panel == null) return;
             var page = new DevicePage { storage = StorageRoot, status = model?.State.Status.ToString() ?? "Starting",
+                errorCode = model?.State.ErrorCode ?? "",
                 mode = model?.CurrentModeName ?? "", frameTarget = UnityEngine.Application.targetFrameRate,
                 clears = model?.State.Progress?.FirstClearCount ?? 0 };
             if (sampleFrames > 0) { page.measuredFps = (sampleFrames - 1) / (now - sampleStart); sampleFrames = 0; }

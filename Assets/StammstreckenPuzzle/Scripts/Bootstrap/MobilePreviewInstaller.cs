@@ -576,10 +576,15 @@ namespace STP.Bootstrap
             PollDeviceCheck();
 #endif
             UpdateFrameRate();
-            dispatcher?.Drain(); ApplySafeArea(); presenter?.Refresh();
-            // Frame-local comparison only: never suppress either gameplay refresh while a puzzle exists.
+            dispatcher?.Drain(); ApplySafeArea(); presenter?.RefreshFrame();
+            // The first projection always polls the UI. Project again in this frame only
+            // when the root subsequently changes what the player sees or can do.
             var frameModel=model;var framePresenter=presenter;var frameState=model?.State;
-            bool frameHadPuzzle=model?.PuzzleView!=null;
+            var frameView = model?.PuzzleView;
+            var viewRevision = frameView?.Revision;
+            var viewPhase = frameView?.Phase;
+            var viewPaused = frameView?.IsPaused;
+            var frameRide = ride;
             bool frameSuspended=suspended,frameSaveBlocked=saveBlocked,frameFault=fault;
             bool? frameHelp=presenter?.IsHelpOpen,frameModal=presenter?.IsProductModalOpen,framePuzzleScreen=presenter?.IsPuzzleScreenActive;
             bool frameExternal=paused||!focused||experience?.IsNativeUiBusy==true;
@@ -594,12 +599,13 @@ namespace STP.Bootstrap
                     operation = ObserveAsync(() => model.TickAutosaveAsync(lifetime.Token));
             }
             UpdateRide();RefreshAudio();
-            // The unchanged first refresh polls every frame. A background completion is observed there next frame;
-            // Root-owned state/view/modal/lifecycle changes still receive their same-frame second projection.
-            if(frameHadPuzzle||model.PuzzleView!=null||!ReferenceEquals(frameModel,model)||!ReferenceEquals(framePresenter,presenter)||
+            var currentView = model.PuzzleView;
+            bool puzzleChanged = !ReferenceEquals(frameView,currentView) || viewRevision != currentView?.Revision ||
+                viewPhase != currentView?.Phase || viewPaused != currentView?.IsPaused;
+            if(puzzleChanged||ride!=null||frameRide!=ride||!ReferenceEquals(frameModel,model)||!ReferenceEquals(framePresenter,presenter)||
                 !ReferenceEquals(frameState,model.State)||frameSuspended!=suspended||frameSaveBlocked!=saveBlocked||frameFault!=fault||
                 frameHelp!=presenter.IsHelpOpen||frameModal!=presenter.IsProductModalOpen||framePuzzleScreen!=presenter.IsPuzzleScreenActive||
-                frameExternal!=(paused||!focused||experience?.IsNativeUiBusy==true))presenter.Refresh();
+                frameExternal!=(paused||!focused||experience?.IsNativeUiBusy==true))presenter.RefreshFrame();
         }
         private async Task ObserveAsync(Func<Task> action)
         {

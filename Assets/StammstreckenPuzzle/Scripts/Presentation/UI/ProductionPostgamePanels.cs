@@ -10,7 +10,7 @@ namespace STP.Presentation.UI
     /// <summary>Four-profile postgame selection, exact open-record actions and explicitly requested completion bonuses.</summary>
     public sealed class ProductionPostgamePanels:IDisposable
     {
-        private readonly VisualElement root;
+        private readonly ProductionUiElements namedElements;
         private readonly ProductionGameLocalization locale;
         private readonly RailwayIllustrationElement art;
         private readonly Dictionary<Button,Action> fixedActions=new Dictionary<Button,Action>();
@@ -31,7 +31,8 @@ namespace STP.Presentation.UI
         /// <summary>Creates panels, without querying a clock, generator or provider.</summary>
         public ProductionPostgamePanels(VisualElement root,ProductionGameLocalization locale,Action revision)
         {
-            this.root=root;this.locale=locale;art=new RailwayIllustrationElement();Require<VisualElement>("endless-art").Add(art);Add("home-endless","endless.open",()=>{open=true;Refresh();});Add("home-revision","revision.open",revision);
+            namedElements = new ProductionUiElements(root, "POSTGAME_ELEMENT_MISSING:");
+            this.locale=locale;art=new RailwayIllustrationElement();Require<VisualElement>("endless-art").Add(art);Add("home-endless","endless.open",()=>{open=true;Refresh();});Add("home-revision","revision.open",revision);
             Add("endless-close","notice.close",()=>{if(endlessTask==null){open=false;pendingAbandon=null;Refresh();}});
             Add("endless-abandon-confirm","endless.abandon.confirm",()=>{var id=pendingAbandon;if(id!=null&&abandonId!=null){pendingAbandon=null;Run(()=>abandonId(id));}});
             Add("endless-abandon-cancel","cancel",()=>{pendingAbandon=null;Refresh();});
@@ -131,7 +132,7 @@ namespace STP.Presentation.UI
         private static void Poll(ref Task? task,ref bool failed){if(task==null||!task.IsCompleted)return;var completed=task;task=null;try{completed.GetAwaiter().GetResult();}catch{failed=true;}}
         private static void Observe(Task? task){if(task!=null)_=task.ContinueWith(t=>{_ = t.Exception;},CancellationToken.None,TaskContinuationOptions.OnlyOnFaulted,TaskScheduler.Default);}
         private string L(string key,params object[] values)=>locale.Resolve(key,values);
-        private T Require<T>(string id)where T:VisualElement=>root.Q<T>(id)??throw new InvalidOperationException("POSTGAME_ELEMENT_MISSING:"+id);
+        private T Require<T>(string id) where T : VisualElement => namedElements.Require<T>(id);
         private void Visible(string id,bool value)=>Require<VisualElement>(id).style.display=value?DisplayStyle.Flex:DisplayStyle.None;
         private void Add(string id,string key,Action action){var button=Require<Button>(id);button.text=L(key);button.clicked+=action;fixedActions.Add(button,action);}
     }

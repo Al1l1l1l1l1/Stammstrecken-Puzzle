@@ -44,7 +44,7 @@ def wait(check, title, timeout=100):
         if check(p):
             return p
         time.sleep(.25)
-    raise RuntimeError(f"{title}: {last['status']}, {last['puzzle']}, {list(targets(last))}")
+    raise RuntimeError(f"{title}: {last['status']} {last.get('errorCode', '')}, {last['puzzle']}, {list(targets(last))}")
 
 
 def ready(name, p):
