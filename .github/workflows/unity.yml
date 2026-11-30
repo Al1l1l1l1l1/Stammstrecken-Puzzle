@@ -834,6 +834,7 @@ jobs:
 
       - name: Vollständigen Android-Candidate bauen und tatsächliches APK prüfen
         env:
+          STP_MEASURE_PC: ${{ inputs.device_build || github.ref_name == 'rework/wp-049-abschluss' }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
@@ -842,7 +843,7 @@ jobs:
             -w "${GITHUB_WORKSPACE}" \
             -e UNITY_EMAIL -e UNITY_PASSWORD \
             -e STP_PROJECT_PATH="${GITHUB_WORKSPACE}" \
-            -e STP_MEASURE_PC='${{ inputs.device_build }}' \
+            -e STP_MEASURE_PC \
             -e STP_BUILD_LABEL="ci-android-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             -e STP_NATIVE_CALLER_CHECKOUT="${GITHUB_SHA}" \
             -e STP_SOURCE_BINDING="CI checkout ${GITHUB_SHA}; run ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT}; declared MobilePreviewBuild settings, no independent clean-source attestation" \

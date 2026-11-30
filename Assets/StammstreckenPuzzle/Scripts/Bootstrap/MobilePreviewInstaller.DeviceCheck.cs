@@ -18,7 +18,7 @@ namespace STP.Bootstrap
             public int[] rows = Array.Empty<int>(), columns = Array.Empty<int>();
             public string[] equipped = Array.Empty<string>(), owned = Array.Empty<string>();
             public List<VisibleTarget> targets = new List<VisibleTarget>();
-            public string errorCode = "";
+            public string errorCode = "", depotItem = "";
             public double measuredFps;
         }
 
@@ -71,8 +71,15 @@ namespace STP.Bootstrap
             }
             var bounds = panel.visualTree.worldBound;
             float sx = Screen.width / bounds.width, sy = Screen.height / bounds.height;
+            var depotOpen = root.Q<VisualElement>("depot-screen")?.style.display.value == DisplayStyle.Flex;
+            const string cosmeticAction = "cosmetic-action-";
             root.Query<VisualElement>().ForEach(element => {
-                if (string.IsNullOrEmpty(element.name) || !(element is Button || element.name.StartsWith("puzzle-cell-", StringComparison.Ordinal))) return;
+                if (string.IsNullOrEmpty(element.name)) return;
+                // The selected card can extend below the viewport. Its purchase button is still tapped only when visible.
+                if (depotOpen && element is Button && element.name.StartsWith(cosmeticAction, StringComparison.Ordinal) &&
+                    element.parent?.style.display.value == DisplayStyle.Flex)
+                    page.depotItem = element.name.Substring(cosmeticAction.Length);
+                if (!(element is Button || element.name.StartsWith("puzzle-cell-", StringComparison.Ordinal))) return;
                 Rect box = element.worldBound;
                 if (box.width <= 0 || box.height <= 0 || !bounds.Contains(box.center)) return;
                 var hit = panel.Pick(box.center);

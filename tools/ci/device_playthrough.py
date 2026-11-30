@@ -55,17 +55,17 @@ def ready(name, p):
 def tap(name, p=None):
     if p is None:
         p = wait(lambda x: ready(name, x), name)
-        # Result sheets move after a bonus offer or a scrolling gesture.
-        if name.startswith("result-"):
-            previous = None
-            for _ in range(15):
-                target = targets(p).get(name)
-                current = (target["x"], target["y"]) if target and target["enabled"] else None
-                if current is not None and current == previous: break
-                previous = current
-                time.sleep(.4)
-                p = page()
-            else: raise RuntimeError("Schaltfläche bewegt sich: " + name)
+    # Scrolling and a newly selected card can move the next button between two UI frames.
+    if name.startswith(("result-", "depot-", "cosmetic-action-")):
+        previous = None
+        for _ in range(15):
+            target = targets(p).get(name)
+            current = (target["x"], target["y"]) if target and target["enabled"] else None
+            if current is not None and current == previous: break
+            previous = current
+            time.sleep(.3)
+            p = page()
+        else: raise RuntimeError("Schaltfläche bewegt sich: " + name)
     t = targets(p)[name]
     adb("shell", "input", "tap", str(t["x"]), str(t["y"]))
 
@@ -223,26 +223,40 @@ def home():
     raise RuntimeError("Bahnsteig nicht erreicht: " + str(list(targets(page()))))
 
 
+def depot_control(name, down):
+    for _ in range(5):
+        p = page()
+        if ready(name, p):
+            return p
+        scroll_panel(down)
+    return wait(lambda p: ready(name, p), name, 6)
+
+
 def select_cosmetic(item):
     print("Betriebshof: " + item, flush=True)
+    p = wait(lambda p: p.get("depotItem"), "Ausgewähltes Angebot im Betriebshof")
+    seen = set()
+    while p["depotItem"] != item:
+        previous = p["depotItem"]
+        if previous in seen:
+            raise RuntimeError(f"{item} fehlt im Betriebshof: {sorted(seen)}")
+        seen.add(previous)
+        for attempt in range(2):
+            tap("depot-next", depot_control("depot-next", False))
+            try:
+                p = wait(lambda state: state.get("depotItem") not in ("", None, previous),
+                         "Nächstes Angebot nach " + previous, 5)
+                break
+            except RuntimeError:
+                if attempt or last.get("depotItem") != previous:
+                    raise
     action = "cosmetic-action-" + item
-    for _ in range(40):
-        p = page()
-        for _ in range(4):
-            if any(key.startswith("cosmetic-action-") for key in targets(p)): break
-            scroll_panel(True)
-            p = page()
-        if action in targets(p): break
-        for _ in range(4):
-            if ready("depot-next", p): break
-            scroll_panel(False)
-            p = page()
-        tap("depot-next")
-    tap(action)
-    wait(lambda p:item in p["owned"],"Kauf "+item)
-    if item not in last["equipped"]:
-        tap(action)
-        wait(lambda p:item in p["equipped"],"Ausrüsten "+item)
+    if item not in p["owned"]:
+        tap(action, depot_control(action, True))
+        p = wait(lambda state: item in state["owned"], "Kauf " + item)
+    if item not in p["equipped"]:
+        tap(action, depot_control(action, True))
+        wait(lambda state: item in state["equipped"], "Ausrüsten " + item)
 
 
 def main():

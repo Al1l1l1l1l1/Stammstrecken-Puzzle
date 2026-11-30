@@ -36,6 +36,7 @@ namespace STP.Tests.Content.EditMode
             Assert.DoesNotThrow(filters.EnsureValidOrThrow);
             Assert.That(filters.vulkanDeviceDenyFilters.Any(rule =>
                 Regex.IsMatch("AMD Radeon RX 9070 XT", rule.deviceName) &&
+                Regex.IsMatch("AMD Radeon(TM) Graphics", rule.deviceName) &&
                 Regex.IsMatch("sdk_gphone64_x86_64", rule.productName) &&
                 Regex.IsMatch("15", rule.androidOsVersionString) && Regex.IsMatch("16", rule.androidOsVersionString) &&
                 !Regex.IsMatch("14", rule.androidOsVersionString) && !Regex.IsMatch("Adreno (TM) 644", rule.deviceName)), Is.True);
