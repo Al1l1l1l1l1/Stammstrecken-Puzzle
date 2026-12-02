@@ -257,7 +257,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             var closeHint=Find<Button>("hint-close");
             while(!closeHint.enabledInHierarchy&&Time.realtimeSinceStartup<deadline)yield return null;
             Assert.That(closeHint.enabledInHierarchy,Is.True,
-                $"Hinweis nach gespeichertem Kreditabzug gesperrt: {Find<Label>(\"hint-save-state\").text}; {installer.PendingOperation.Status}");
+                "Hinweis nach gespeichertem Kreditabzug gesperrt: " + Find<Label>("hint-save-state").text + " (" + installer.PendingOperation.Status + ")");
             Submit("hint-close");yield return Idle();yield return null;
             Assert.That(view.IsPaused,Is.False);
             long generation=candidate.Persisted.Snapshot.Generation;
