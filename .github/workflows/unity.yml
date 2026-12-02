@@ -664,6 +664,18 @@ jobs:
           LIC_CLIENT=/opt/unity/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client
           "${LIC_CLIENT}" --username "${UNITY_EMAIL}" --password "${UNITY_PASSWORD}" --deactivate-all || true
 
+      - name: Fehlgeschlagene Unity-Tests mit Befund ins Protokoll schreiben
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for path in Path("TestResults").rglob("*.xml"):
+              root = ET.parse(path).getroot()
+              for test in root.findall(".//test-case[@result='Failed']"):
+                  print(test.get("fullname"), test.findtext("failure/message"), test.findtext("failure/stack-trace"))
+          PY
+
       - name: Testergebnisse archivieren
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -795,6 +807,18 @@ jobs:
         run: |
           LIC_CLIENT=/opt/unity/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client
           "${LIC_CLIENT}" --username "${UNITY_EMAIL}" --password "${UNITY_PASSWORD}" --deactivate-all || true
+
+      - name: Fehlgeschlagene Unity-Tests mit Befund ins Protokoll schreiben
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for path in Path("TestResults").rglob("*.xml"):
+              root = ET.parse(path).getroot()
+              for test in root.findall(".//test-case[@result='Failed']"):
+                  print(test.get("fullname"), test.findtext("failure/message"), test.findtext("failure/stack-trace"))
+          PY
 
       - name: Testergebnisse archivieren
         if: always()
