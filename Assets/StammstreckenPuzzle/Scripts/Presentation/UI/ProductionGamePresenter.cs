@@ -424,7 +424,7 @@ namespace STP.Presentation.UI
                 var snapshot = model.ConfirmedSnapshot;
                 if (screen == Screen.Depot || !cosmeticsRendered || !ReferenceEquals(snapshot, renderedCosmeticsSnapshot))
                 {
-                    RenderCosmetics(clear);
+                    RenderCosmetics(clear,confirmed?.BalancePatience);
                     renderedCosmeticsSnapshot = snapshot;
                     cosmeticsRendered = true;
                 }
@@ -590,7 +590,7 @@ namespace STP.Presentation.UI
         }
         private void ChooseTool(DevelopmentTool tool)
         {if(!CanEdit||activeTool==tool)return;activeTool=tool;Refresh();EmitFeedback(ProductionFeedbackCue.ToolFocus);}
-        private void RenderCosmetics(bool clear)
+        private void RenderCosmetics(bool clear,long? balance)
         {
             if(assetCatalog==null||cosmeticsCatalog==null||ownsCosmetic==null||equippedCosmetic==null||canActCosmetic==null)return;
             var selected=new List<string>();
@@ -598,7 +598,13 @@ namespace STP.Presentation.UI
             {
                 if(!cosmeticsCatalog.TryGet(asset.id,out var item)||item==null||item.AssetAddress!=asset.assetAddress)throw new InvalidOperationException("PRODUCT_COSMETICS_ASSET_MISMATCH");
                 var owned=ownsCosmetic(item.Id);var active=equippedCosmetic(item.Id);if(active&&owned)selected.Add(item.Id);var canUnequip=active&&owned&&(item.Type=="LIVERY"||item.Type=="OPERATING_OBJECT"||item.Type=="WAGON");
-                cosmeticStates[item.Id].text=L(active?"cosmetic.equipped":owned?"cosmetic.owned":item.Acquisition=="MILESTONE_GRANT"?"cosmetic.milestone":"cosmetic.available");
+                var stateLabel=cosmeticStates[item.Id];
+                if(!owned&&item.Acquisition=="PATIENCE_PURCHASE"&&item.PricePatience.HasValue&&balance.HasValue&&balance.Value<item.PricePatience.Value)
+                {
+                    var missing=item.PricePatience.Value-balance.Value;
+                    stateLabel.text=missing==1?L("cosmetic.missing-one"):L("cosmetic.missing",missing);
+                }
+                else stateLabel.text=L(active?"cosmetic.equipped":owned?"cosmetic.owned":item.Acquisition=="MILESTONE_GRANT"?"cosmetic.milestone":"cosmetic.available");
                 var button=cosmeticButtons[item.Id];button.text=owned?L(active?canUnequip?"cosmetic.unequip":"cosmetic.equipped":"cosmetic.equip"):
                     item.PricePatience.HasValue?L("cosmetic.price",item.PricePatience.Value):L("cosmetic.claim");
                 button.SetEnabled(clear&&(!active||canUnequip)&&canActCosmetic(item.Id));
