@@ -65,7 +65,8 @@ namespace STP.Presentation.UI
             Require<Button>("nav-profile").text=W("id-card");
             Require<Button>("puzzle-reset").text=W("replan");
             Require<Label>("proof-heading").text=W("certificate");
-            Require<Label>("proof-statement").text=programme.Voice.proofOfPunctuality.statement;
+            Require<Button>("depot-prev").tooltip=W("depot-prev");
+            Require<Button>("depot-next").tooltip=W("depot-next");
             RegisterPanelGags();
             void Wire(string id,Action callback){var button=Require<Button>(id);actions.Add(id,callback);buttons.Add(id,button);button.clicked+=callback;}
             Wire("mail-open",OpenMail);Wire("mail-close",CloseMail);
@@ -132,6 +133,7 @@ namespace STP.Presentation.UI
             var text=campaignText?.Resolve(index,L("section."+index/48),L("route."+index/12));
             int stars=readCampaignRecord?.Invoke(index).Stars??0;
             Require<Label>("map-selection").text=$"{text?.Title}  ·  {item.Width}×{item.Height}  {new string('★',stars)}";
+            buttons["map-dispatch"].text=IsCleared(index)?W(SeasonComplete?"start-revision":"start-practice"):W("dispatch");
             SetVisible(Require<VisualElement>("map-ticket"),true);
         }
 
@@ -148,8 +150,7 @@ namespace STP.Presentation.UI
                     if(!reducedMotion)for(int i=0;i<4;i++){
                         int flip=i;board.schedule.Execute(()=>{
                             if(disposed||!wasDaily)return;
-                            var lines=programme.Voice.boardMessagesRare;
-                            board.text=flip<3&&lines.Length>0?lines[flip%lines.Length]:W("daily");
+                            board.text=flip%2==0?W("daily-flaps"):W("daily");
                             sound?.Invoke("Flap");
                         }).StartingIn((i+1)*140);
                     }
@@ -244,7 +245,7 @@ namespace STP.Presentation.UI
             string scene=screen switch{Screen.Map=>"Map",Screen.Depot=>"Depot",Screen.Profile=>"Profile",Screen.Puzzle=>"Puzzle",_=>model.State.CanCreateProfile?"Office":"Platform"};
             if(postgamePanels.IsModalOpen&&Require<VisualElement>("endless-overlay").style.display.value==DisplayStyle.Flex)scene="Endless";
             int zone=(screen==Screen.Map?Math.Max(0,mapStart):screen==Screen.Puzzle&&CurrentCampaignIndex>=0?CurrentCampaignIndex:NextIndex)/48;
-            bool finale=scene=="Puzzle"&&CurrentCampaignIndex==239&&SeasonComplete&&view?.Phase==DevelopmentPreviewPhase.Results;
+            bool finale=scene=="Puzzle"&&CurrentCampaignIndex==239&&SeasonComplete&&view?.Phase==DevelopmentPreviewPhase.Results&&activePuzzleMode?.Invoke()=="FIRST_RUN";
             if(finale)scene="Finale";
             if(scene=="Map"&&revisionDesk)scene="Revision";
             if(scene!=lastScene)
@@ -261,7 +262,7 @@ namespace STP.Presentation.UI
                     var welcome=programme.Mails.FirstOrDefault(m=>m.trigger=="FIRST_START");
                     if(welcome!=null){memory.Read(welcome.id);var card=Require<VisualElement>("home-mail");
                         card.Q<Label>(className:"mail-from").text=welcome.from;card.Q<Label>(className:"mail-subject").text=welcome.subject;
-                        card.Q<Label>(className:"mail-body").text=string.Join(" ",welcome.body);card.Q<Label>(className:"mail-ps").text=welcome.ps;}
+                        card.Q<Label>(className:"mail-body").text=string.Join(" ",welcome.body);card.Q<Label>(className:"mail-ps").text=string.IsNullOrEmpty(welcome.ps)?"":"P.S. "+welcome.ps;}
                 }
                 if(scene=="Platform"){CheckCircular();UpdateBadge();}
                 if(scene=="Map"||scene=="Revision")mapPulseStart=Time.unscaledTime;
@@ -280,8 +281,17 @@ namespace STP.Presentation.UI
             }
             Require<Label>("map-gag").text=gagLine;Require<VisualElement>("map-nodes").EnableInClassList("filing-cabinet",scene=="Revision");
             Require<Label>("endless-deadline").text=sign.endless;
-            Require<Label>("home-route").text=platformTitle;
-            buttons["home-play"].text=W(scene=="Office"?"accept":"dispatch");
+            if(scene=="Office"||scene=="Platform")
+            {
+                bool resume=view?.Phase==DevelopmentPreviewPhase.Editing;
+                var homeTitle=resume?CurrentPuzzleTitle():SeasonComplete?W("platform-complete"):platformTitle;
+                Require<Label>("home-route").text=homeTitle;
+                if(resume&&CurrentCampaignIndex>=0)Require<Label>("home-section").text=L("section."+CurrentCampaignIndex/48);
+                if(resume&&CurrentCampaignIndex<0)Require<Label>("home-section").text=W("endless");
+                bool nextRevision=SeasonComplete&&view?.Phase==DevelopmentPreviewPhase.Results&&CurrentCampaignIndex>=0&&CurrentCampaignIndex<239&&CanOpen(CurrentCampaignIndex+1);
+                buttons["home-play"].text=scene=="Office"?W("accept"):resume?L("resume"):nextRevision?W("start-revision"):
+                    SeasonComplete?(CurrentCampaignIndex<0&&view?.Phase==DevelopmentPreviewPhase.Results&&endlessProfile?.Invoke()!=null?W("again"):L("endless.open")):W("dispatch");
+            }
             SetVisible(buttons["mail-open"],scene!="Office");
             if(scene=="Depot")UpdateDepotText();
             if((scene=="Puzzle"||finale)&&view!=null)RefreshBoardText();
@@ -304,32 +314,39 @@ namespace STP.Presentation.UI
                 }
                 var board=scene=="Puzzle"?view:null;
                 bool covered=scene=="Depot"&&depotIds.Count>0&&depotIds[depotIndex].StartsWith("train-",StringComparison.Ordinal)&&ownsCosmetic?.Invoke(depotIds[depotIndex])==false;
-                worldCamera.SetStage(scene,zone,board,frameAppearance,previewEquipment,previewProps,covered,memory.State.menuVisits,!reducedMotion&&rareVisit&&(chosenGag.Contains("through")||chosenGag.Contains("ohne halt")||chosenGag.Contains("durchfahrt")));
+                worldCamera.SetStage(scene,zone,board,frameAppearance,previewEquipment,previewProps,covered,memory.State.menuVisits,!reducedMotion&&rareVisit&&chosenGag=="gag-through");
                 if(board!=null&&(!ReferenceEquals(drawnBoard,board)||drawnRevision!=board.Revision||drawnPhase!=board.Phase))
                 {worldCamera.SyncBoard();drawnBoard=board;drawnRevision=board.Revision;drawnPhase=board.Phase;}
                 var panel=area.panel.visualTree;
                 worldCamera.Frame(area.worldBound,panel.layout.size);
                 string timetable=GagTimetable(scene);
-                worldCamera.UpdateSign(sign.title,scene=="Endless"?sign.endless:sign.line.Replace("{year}",year.ToString()),year,finale?W("on-time"):timetable);
+                worldCamera.UpdateSign(sign.title,scene=="Endless"?sign.endless:sign.line.Replace("{year}",year.ToString()),year,finale?W("network-open"):timetable);
             }
         }
         private IReviewPuzzleSession? drawnBoard;private long drawnRevision=-1;private DevelopmentPreviewPhase drawnPhase;
         private void UpdateDepotText(){if(depotIds.Count>0)Require<Label>("depot-current-name").text=L("cosmetic."+depotIds[depotIndex]+".title");}
         private void ChooseGag(string scene,int zone)
         {
-            var possible=programme!.Gags.Where(g=>(g.scene=="ALL"||g.scene==scene.ToUpperInvariant()||g.scene=="WORLD_"+(zone+1))&&(g.kind=="RARE")==rareVisit).ToArray();
+            var boardLines=programme!.Voice.boardMessagesRare;
+            if(scene=="Platform"&&rareVisit&&memory!.State.menuVisits%2==0&&boardLines.Length>0)
+            {
+                gagLine=boardLines[(memory.State.menuVisits/2)%boardLines.Length];
+                chosenGag="";
+                return;
+            }
+            var possible=programme.Gags.Where(g=>(g.scene=="ALL"||g.scene==scene.ToUpperInvariant()||scene=="Platform"&&g.scene=="WORLD_"+(zone+1))&&(g.kind=="RARE")==rareVisit).ToArray();
             if(possible.Length==0){chosenGag="";gagLine="";return;}
-            var gag=possible[(memory!.State.menuVisits/2)%possible.Length];gagLine=gag.line;chosenGag=(gag.id+" "+string.Join(" ",gag.objects)+" "+gag.line).ToLowerInvariant();
+            var gag=possible[(memory!.State.menuVisits/2)%possible.Length];gagLine=gag.line;chosenGag=gag.id;
             if(!string.IsNullOrEmpty(gag.sound))sound?.Invoke(gag.sound);
         }
         private string GagTimetable(string scene)
         {
             if(scene!="Platform")return gagLine;
-            if(!rareVisit)return platformTitle;
-            if(chosenGag.Contains("delay")||chosenGag.Contains("fällt")||chosenGag.Contains("cancel")){
+            if(!rareVisit)return Require<Label>("home-route").text;
+            if(chosenGag=="gag-delay"){
                 int flap=Mathf.Clamp((int)((Time.unscaledTime-sceneOpened)/1.2f),0,3);
                 if(lastFlap!=flap){lastFlap=flap;sound?.Invoke(flap==3?"Sigh":"Flap");}
-                return flap==3?gagLine:new[]{"+5","+10","+20"}[flap];
+                return flap==3?gagLine:string.Format(W("delay-minutes"),new[]{5,10,20}[flap]);
             }
             return gagLine;
         }
@@ -348,24 +365,34 @@ namespace STP.Presentation.UI
             var pool=programme!.Mails.Where(m=>m.trigger=="RANDOM_CIRCULAR"&&!Received(m)).ToArray();
             if(pool.Length>0)memory.Circular(date,pool[UnityEngine.Random.Range(0,pool.Length)].id);
         }
+        private static long DisplaySeconds(long milliseconds)=>milliseconds/1000+(milliseconds%1000>0?1:0);
         private static string Minutes(long seconds)=>$"{seconds/60}:{seconds%60:00}";
         private void RefreshBoardText()
         {
             var v=view!;int index=CurrentCampaignIndex;
             var voice=programme!.Voice;
-            var targets=index>=0?starTargets?.Invoke(index):null;
-            long elapsed=v.ElapsedAt(clock());long secs=elapsed/1000;
+            var targets=activePuzzleMode?.Invoke()=="PRACTICE"?null:starTargets?.Invoke(index);
+            long elapsed=v.ElapsedAt(clock());long secs=DisplaySeconds(elapsed);
             if (observedAttempt != v.AttemptId)
             {
                 var record=index>=0?readCampaignRecord?.Invoke(index):null;
                 observedAttempt=v.AttemptId;
-                previousBest=record?.RevisionBestElapsedMs??record?.FirstRunBestElapsedMs;
+                previousBest=record?.FirstRunBestElapsedMs;
+                if(record?.RevisionBestElapsedMs is long revisionBest)
+                    previousBest=previousBest.HasValue?Math.Min(previousBest.Value,revisionBest):revisionBest;
                 balanceAtStart=model!.State.Progress?.BalancePatience??0;
             }
+            if(v.Phase==DevelopmentPreviewPhase.Editing)balanceAtStart=model!.State.Progress?.BalancePatience??0;
             Require<Label>("puzzle-phase").text=$"{v.Width}×{v.Height}";
             Require<Label>("puzzle-time").text=Minutes(secs);
             var ticker=Require<Label>("puzzle-title");ticker.text=Require<Label>("puzzle-phase").tooltip;
-            if(!reducedMotion&&ticker.layout.width>0){
+            Root.EnableInClassList("station-still",reducedMotion);
+            if(reducedMotion)
+            {
+                ticker.style.width=StyleKeyword.Auto;
+                ticker.style.translate=new Translate(0,0);
+            }
+            else if(ticker.layout.width>0){
                 float natural=ticker.MeasureTextSize(ticker.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x;
                 float overflow=Mathf.Max(0,natural-ticker.parent.contentRect.width);
                 // Keep the single-line board message inside its fixed aperture.
@@ -373,37 +400,67 @@ namespace STP.Presentation.UI
                 ticker.style.width=Mathf.Max(ticker.parent.contentRect.width,natural+1);
                 ticker.style.translate=new Translate(-travel,0);
             }
-            Require<Label>("puzzle-targets").text=targets.HasValue?$"★★★ {Minutes(targets.Value.three/1000)}  ·  ★★ {Minutes(targets.Value.two/1000)}  ·  ★ {W("arrival")}":"";
-            Require<Label>("puzzle-delay").text=targets.HasValue&&elapsed>targets.Value.three?"+"+Minutes((elapsed-targets.Value.three)/1000):"";
+            Require<Label>("puzzle-targets").text=targets.HasValue?StarTargetText(index)+"  ·  ★ "+W("arrival"):"";
+            Require<Label>("puzzle-delay").text=targets.HasValue&&elapsed>targets.Value.three?string.Format(W("target-delay"),Minutes(DisplaySeconds(elapsed-targets.Value.three))):"";
             string hintLabel=L("hint");
             if(CanEdit && hintCreditCount!=null)
             {
                 // The board can open before its first durable draft exists.
                 // Only a confirmed identity has a displayable credit count.
-                try { hintLabel+=" "+hintCreditCount(); }
+                try { hintLabel=string.Format(W("hint-button"),hintCreditCount()); }
                 catch(ArgumentException) { }
                 catch(InvalidOperationException) { }
             }
             buttons["puzzle-hint"].text=hintLabel;
             int step=index+1;var tutorial=voice.tutorial.FirstOrDefault(item=>item.step==step);
             var banner=Require<Label>("tutorial-banner");
-            if(v.Phase==DevelopmentPreviewPhase.TrainRide){banner.text=worldCamera?.ReversedOrder==true&&drawnStock.Wagons?.Length>0?W("reversed"):voice.arrivalAnnouncements.FirstOrDefault()??"";SetVisible(banner,true);}
+            if(v.Phase==DevelopmentPreviewPhase.TrainRide){banner.text=worldCamera?.ReversedOrder==true&&drawnStock.Wagons?.Length>0?W("reversed"):RideAnnouncement(voice.arrivalAnnouncements,index,v.AttemptId);SetVisible(banner,true);}
             else {bool show=v.Phase==DevelopmentPreviewPhase.Editing&&tutorial!=null&&!memory!.State.tutorialStepsDone.Contains(step);
                 banner.text=show?tutorial!.text:"";SetVisible(banner,show);}
             if(v.Phase!=DevelopmentPreviewPhase.Results)return;
-            int stars=model!.State.Progress?.SelectedStars??0;
-            buttons["result-next"].text=index==239&&SeasonComplete?voice.seasonEnd.greyedNext:W(index<0?"again":"next");
+            int stars=StarsForThisRide();
+            Require<Label>("proof-statement").text=programme.Voice.proofOfPunctuality.statements[stars];
+            buttons["result-next"].text=index==239&&SeasonComplete?voice.seasonEnd.greyedNext:
+                index>=0&&SeasonComplete?W("start-revision"):W(index<0?"again":"next");
             buttons["result-home"].text=W("signal-box");
-            if(index<0){SetVisible(buttons["result-next"],false);buttons["result-endless"].text=W("again");}
-            else SetVisible(buttons["result-next"],true);
+            SetVisible(buttons["result-next"],index>=0);
+            buttons["result-endless"].text=index<0&&endlessProfile?.Invoke()!=null?W("again"):L("endless.open");
             if(resultAttempt==v.AttemptId)return;
             resultAttempt=v.AttemptId;
             if(step==5)memory!.CompleteTutorial(5);
-            long delta=targets.HasValue&&stars<3?Math.Max(0,(elapsed-(stars==2?targets.Value.three:targets.Value.two)+999)/1000):0;
+            long delta=targets.HasValue&&stars>0&&stars<3?DisplaySeconds(Math.Max(0,elapsed-(stars==2?targets.Value.three:targets.Value.two))):0;
             Require<Label>("result-star-targets").text=delta>0?string.Format(W("shortfall"),Minutes(delta),stars==2?"★★★":"★★"):"";
-            Require<Label>("result-record").text=(!previousBest.HasValue||elapsed<previousBest.Value)&&index>=0?W("record"):"";
-            Celebrate(stars,Math.Max(0,(model.State.Progress?.BalancePatience??balanceAtStart)-balanceAtStart));
+            Require<Label>("result-record").text=stars>0&&(!previousBest.HasValue||elapsed<previousBest.Value)&&index>=0?W("record"):"";
+            Celebrate(stars,Math.Max(0,(model!.State.Progress?.BalancePatience??balanceAtStart)-balanceAtStart));
         }
+        private string CurrentPuzzleTitle()
+        {
+            if(view==null)return platformTitle;
+            return Require<Label>("puzzle-title").tooltip+"  ·  "+view.Width+"×"+view.Height;
+        }
+
+        private static string RideAnnouncement(string[] lines,int index,Guid attempt)
+        {
+            if(lines.Length==0)return string.Empty;
+            int slot=index>=0?index:(attempt.GetHashCode() & int.MaxValue);
+            return lines[slot%lines.Length];
+        }
+
+        private int StarsForThisRide()
+        {
+            if(view==null||view.Phase!=DevelopmentPreviewPhase.Results)return 0;
+            if(CurrentCampaignIndex<0)return Mathf.Clamp(model?.State.Progress?.SelectedStars??0,0,3);
+            var targets=starTargets?.Invoke(CurrentCampaignIndex);
+            return RideStars(activePuzzleMode?.Invoke(),view.ElapsedAt(clock()),targets);
+        }
+
+        internal static int RideStars(string? mode,long elapsed,(long two,long three)? targets)
+        {
+            if(mode=="PRACTICE")return 0;
+            if(!targets.HasValue)return 1;
+            return elapsed<=targets.Value.three?3:elapsed<=targets.Value.two?2:1;
+        }
+
         private void OnTutorialAction(DevelopmentTool tool,int x,int y)
         {
             if(memory==null||view==null)return;

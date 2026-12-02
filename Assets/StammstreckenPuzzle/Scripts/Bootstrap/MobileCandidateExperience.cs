@@ -126,7 +126,13 @@ namespace STP.Bootstrap
         }
         private (long two,long three)? ReadStarTargets(int index)
         {
-            if(index<0||index>=saved.Puzzles.Count)return null;
+            if(index<0)
+            {
+                if(saved.PuzzleView?.Puzzle.Identity.PuzzleId==activeEndlessTextId&&activeEndlessCalibration!=null)
+                    return (activeEndlessCalibration.TwoStarMs,activeEndlessCalibration.ThreeStarMs);
+                return null;
+            }
+            if(index>=saved.Puzzles.Count)return null;
             return composition.Completion.TryGet(saved.Puzzles[index].Identity,out var values)&&values!=null&&values.TwoStarMs.HasValue&&values.ThreeStarMs.HasValue
                 ?(values.TwoStarMs.Value,values.ThreeStarMs.Value):((long,long)?)null;
         }
@@ -245,12 +251,13 @@ namespace STP.Bootstrap
         private DailyView ReadDaily()=>ReadDaily(State,localDateTime,CanRequestAds);
         private static DailyView ReadDaily(LocalProfileState? state,Func<DateTime> dateSource,bool canRequestAds)
         {
-            string date=DailyDate(dateSource);
+            var today=dateSource();
+            string date=today.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture);
             var records=state?.Metagame?.Daily.Where(d=>d.Date==date).ToArray()??Array.Empty<LocalDailyClaim>();
             var free=records.SingleOrDefault(d=>d.Slot=="FREE");var video=records.SingleOrDefault(d=>d.Slot=="REWARDED");
             var terminal=video?.Terminal??free?.Terminal;
             bool pending=records.Any(d=>d.Terminal==null&&d.Reward?.State!="CLOSED_NO_REWARD");
-            return new DailyView(date,state!=null&&free?.Terminal==null,
+            return new DailyView(today.ToString("d. MMMM yyyy",CultureInfo.GetCultureInfo("de-DE")),state!=null&&free?.Terminal==null,
                 state!=null&&free?.Terminal!=null&&video?.Terminal==null&&canRequestAds&&
                 (video==null||video.Reward?.State=="CLOSED_NO_REWARD"),terminal==null?(int?)null:(int)terminal.Amount,pending);
         }

@@ -43,6 +43,14 @@ public final class PunctualityProof {
         });
     }
 
+    private static void drawFitted(Canvas page, String text, float x, float y, float width, Paint ink) {
+        float size = ink.getTextSize();
+        float measured = ink.measureText(text);
+        if (measured > width) ink.setTextSize(size * width / measured);
+        page.drawText(text, x, y, ink);
+        ink.setTextSize(size);
+    }
+
     public static void share(Activity activity, String title, String route, String grid, String time,
                              String stars, String statement, String chooser) {
         activity.runOnUiThread(() -> {
@@ -57,12 +65,12 @@ public final class PunctualityProof {
                 ink.setTextSize(60); ink.setColor(Color.WHITE);
                 page.drawText(title, 78, 113, ink);
                 ink.setColor(Color.rgb(26, 49, 66)); ink.setTextSize(34);
-                page.drawText(route + "   ·   " + grid, 80, 252, ink);
+                drawFitted(page, route + "   ·   " + grid, 80, 252, 920, ink);
                 ink.setTextSize(82); page.drawText(time, 78, 374, ink);
                 page.save(); page.rotate(-3, 500, 475);
                 ink.setColor(Color.rgb(132, 46, 49)); ink.setStyle(Paint.Style.STROKE); ink.setStrokeWidth(7);
                 page.drawRoundRect(72, 408, 975, 526, 15, 15, ink);
-                ink.setStyle(Paint.Style.FILL); ink.setTextSize(46); page.drawText(stars, 104, 484, ink);
+                ink.setStyle(Paint.Style.FILL); ink.setTextSize(46); drawFitted(page, stars, 104, 484, 820, ink);
                 page.restore(); ink.setColor(Color.rgb(38, 52, 56)); ink.setTextSize(32);
                 String line = ""; int baseline = 626;
                 for (String word : statement.split(" ")) {
@@ -74,7 +82,7 @@ public final class PunctualityProof {
                 page.drawText(line, 80, baseline, ink);
                 File dir = new File(activity.getCacheDir(), "punctuality");
                 if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException();
-                File file = new File(dir, "Puenktlichkeitsnachweis.png");
+                File file = new File(dir, "Fahrtnachweis.png");
                 try (FileOutputStream stream = new FileOutputStream(file)) {
                     if (!image.compress(Bitmap.CompressFormat.PNG, 100, stream)) throw new IOException();
                 }

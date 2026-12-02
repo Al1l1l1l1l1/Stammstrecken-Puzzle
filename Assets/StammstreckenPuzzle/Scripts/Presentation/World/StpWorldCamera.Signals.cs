@@ -41,7 +41,7 @@ namespace STP.Presentation.World
             Vector3 TextAt(float yOffset,float xOffset=0)=>center+face.transform.localRotation*new Vector3(xOffset,yOffset,-.057f);
             previousYears=Lettering("",TextAt(.11f),.0185f,Tone(0x5E615C));
             yearSign=Lettering("",TextAt(-.13f),.024f,Tone(0x243A46));
-            Lettering("?",TextAt(.27f,.73f),.045f,Tone(0x30383D));
+            if(sceneName!="Endless")Lettering("?",TextAt(.27f,.73f),.045f,Tone(0x30383D));
             var strike=Place("Überholte Planung",b=>b.Box(Vector3.zero,new Vector3(.50f,.009f,.011f),Tone(0xB34B38)));
             strike.transform.localPosition=TextAt(.09f)-face.transform.forward*.012f;strike.transform.localRotation=face.transform.localRotation;
             cachedYear="";
@@ -52,7 +52,13 @@ namespace STP.Presentation.World
                 cachedYear=year;yearSign.text=title+"\n"+year;
                 previousYears.text=$"{value-10}   {value-8}   {value-6}   {value-4}   {value-2}";
             }
-            if(stationIndicator!=null&&stationIndicator.text!=line)stationIndicator.text=line;
+            if(stationIndicator!=null&&stationIndicator.text!=line)
+            {
+                stationIndicator.text=line;
+                float width=stationIndicator.GetComponent<MeshRenderer>().localBounds.size.x;
+                float available=sceneName=="Finale"?6.5f:2.45f;
+                stationIndicator.transform.localScale=Vector3.one*Mathf.Min(1,available/Mathf.Max(width,.01f));
+            }
         }
         private void Dust(float x,float y)
         {

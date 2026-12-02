@@ -39,6 +39,7 @@ namespace STP.Presentation.UI
         private Func<string?>? endlessProfile;
         private bool resetRoundOpen;
         private int resetRoundCount;
+        private bool hintIntroductionShown;
         private string[] selectedCosmetics=Array.Empty<string>();
         private readonly ScrollView viewport;
         private readonly HintDisplayGate hintDisplayGate;
@@ -359,7 +360,7 @@ namespace STP.Presentation.UI
             {
                 if(renderedRevision!=view.Revision||renderedState!=state.Version||renderedInteractive!=editing)
                 {Grid?.Refresh(editing);renderedRevision=view.Revision;renderedInteractive=editing;}
-                var second=view.ElapsedAt(clock())/1000;
+                var second=DisplaySeconds(view.ElapsedAt(clock()));
                 if (second != renderedSecond)
                 {
                     if (!stationLabels) Require<Label>("puzzle-time").text = L("time",second/60,second%60);
@@ -368,13 +369,16 @@ namespace STP.Presentation.UI
                 }
                 var index=CurrentCampaignIndex;var section=Math.Max(0,index)/48;var route=(Math.Max(0,index)%48)/12;
                 var display=index>=0?campaignText?.Resolve(index,L("section."+section),L("route."+(section*4+route))):readDynamicText?.Invoke(view.Puzzle.Identity.PuzzleId)??new ProductionPuzzleDisplay(L("endless.title"),L("endless.puzzle.title"),L("endless.puzzle.title"),L("puzzle.instruction"),L("endless.puzzle.result"));
-                Require<Label>("puzzle-context").text=index>=0?L("puzzle.context",L("section."+section),index%12+1):display!=null?L("endless.puzzle.context",display.Section,display.Route):L("endless.context");
+                string journey=index>=0?L("puzzle.context",display?.Title??L("route."+(section*4+route)),index%12+1):
+                    display!=null?L("endless.puzzle.context",display.Section,display.Route):L("endless.context");
+                Require<Label>("puzzle-context").text=journey;
+                if(stationLabels)Require<Label>("proof-journey").text=journey;
                 if (!stationLabels) Require<Label>("puzzle-title").text=display?.Title??L("route."+(section*4+route));
                 Require<Label>("puzzle-title").tooltip=display?.Title??string.Empty;
                 Require<Label>("result-copy").text=display?.Result??string.Empty;
                 var mode=activePuzzleMode?.Invoke();var known=mode=="FIRST_RUN"||mode=="PRACTICE"||mode=="REVISION"||mode=="ENDLESS";
                 Require<Label>("result-mode").text=known?L("puzzle.mode."+mode):string.Empty;
-                if(index>=0&&(mode=="PRACTICE"||mode=="REVISION"))Require<Label>("puzzle-context").text=L("puzzle.context",L("puzzle.mode."+mode),index%12+1);
+                if(index>=0&&(mode=="PRACTICE"||mode=="REVISION"))Require<Label>("puzzle-context").text=L("puzzle.mode."+mode)+" · "+journey;
                 Require<Label>("puzzle-phase").tooltip=display?.Status??string.Empty;
                 var starText=StarTargetText(index);
                 if (!stationLabels)
@@ -385,7 +389,7 @@ namespace STP.Presentation.UI
                 }
                 if(memory==null||view.Phase!=DevelopmentPreviewPhase.Results)Require<Label>("result-star-targets").text=starText;SetVisible(Require<VisualElement>("result-star-targets"),starText.Length>0);
                 SetVisible(Require<VisualElement>("result-panel"),view.Phase==DevelopmentPreviewPhase.Results&&!requestFault);
-                var stars=state.Progress?.SelectedStars??0;
+                var stars=view.Phase==DevelopmentPreviewPhase.Results?StarsForThisRide():0;
                 Require<Label>("result-stars").text=L("result.stars."+Mathf.Clamp(stars,0,3));
                 buttons["result-next"].text=L(index>=0?"result.next":"endless.next");
                 Require<Label>("result-progress").text=L("progress",state.Progress?.FirstClearCount??0,state.Progress?.MemberCount??240);
@@ -432,10 +436,11 @@ namespace STP.Presentation.UI
             var seasonEnd=campaignResult&&SeasonComplete&&CurrentCampaignIndex>=239;
             buttons["result-next"].SetEnabled(clear&&state.CanNavigate&&!seasonEnd);buttons["result-home"].SetEnabled(clear);
             if(seasonEnd)buttons["result-next"].text=L("result.next.final");
-            SetVisible(Require<VisualElement>("result-season-end"),seasonEnd);SetVisible(buttons["result-endless"],(campaignResult&&SeasonComplete)||(view?.Phase==DevelopmentPreviewPhase.Results&&CurrentCampaignIndex<0));buttons["result-endless"].SetEnabled(clear);
+            SetVisible(Require<VisualElement>("result-season-end"),seasonEnd&&activePuzzleMode?.Invoke()=="FIRST_RUN");SetVisible(buttons["result-endless"],(campaignResult&&SeasonComplete)||(view?.Phase==DevelopmentPreviewPhase.Results&&CurrentCampaignIndex<0));buttons["result-endless"].SetEnabled(clear);
             if(view==null||view.Phase!=DevelopmentPreviewPhase.Editing||screen!=Screen.Puzzle)resetRoundOpen=false;
             SetVisible(Require<VisualElement>("reset-round-overlay"),resetRoundOpen);
-            Require<Label>("reset-round-count").text=resetRoundCount>0?L("reset-round.count",resetRoundCount*2):string.Empty;
+            var shiftedYears=memory?.State.deadlineShiftYears??resetRoundCount*2;
+            Require<Label>("reset-round-count").text=shiftedYears>0?L("reset-round.count",shiftedYears):string.Empty;
             buttons["puzzle-reset"].SetEnabled(editing&&!resetRoundOpen);SetVisible(buttons["puzzle-reset"],assignedReview==null);
             bool mapChanged = mapClears!=clears || mapStart!=(mapRoute<0?next/12:mapRoute)*12 || renderedMapGeneration!=(state.Progress?.Generation??0);
             if(mapChanged)
@@ -474,6 +479,10 @@ namespace STP.Presentation.UI
             DevelopmentTool.TrackNS=>"tool.ns",DevelopmentTool.TrackEW=>"tool.ew",DevelopmentTool.TrackNE=>"tool.ne",DevelopmentTool.TrackES=>"tool.es",DevelopmentTool.TrackSW=>"tool.sw",DevelopmentTool.TrackWN=>"tool.wn",
             _=>throw new ArgumentOutOfRangeException(nameof(value))
         };
+        internal static string ContentKey(DevelopmentTool tool,string prefix)
+        {
+            return prefix+ToolKey(tool).Substring("tool.".Length);
+        }
         private int CurrentCampaignIndex => currentCampaignIndex;
         private int CampaignIndexFor(IReviewPuzzleSession? puzzle)
         {
@@ -492,8 +501,8 @@ namespace STP.Presentation.UI
                 var display=campaignText?.Resolve(i,L("section."+(i/48)),L("route."+(i/12)));var row=new VisualElement();row.AddToClassList("profile-record");
                 var title=new Label(display?.Title??L("record.number",i+1));title.AddToClassList("profile-record-title");row.Add(title);
                 row.Add(new Label(L("record.stars",new string('★',record.Stars))));
-                if(record.FirstRunBestElapsedMs.HasValue){var seconds=record.FirstRunBestElapsedMs.Value/1000;row.Add(new Label(L("record.first-time",seconds/60,seconds%60)));}
-                if(record.RevisionBestElapsedMs.HasValue){var seconds=record.RevisionBestElapsedMs.Value/1000;row.Add(new Label(L("record.revision-time",seconds/60,seconds%60)));}
+                if(record.FirstRunBestElapsedMs.HasValue){var seconds=DisplaySeconds(record.FirstRunBestElapsedMs.Value);row.Add(new Label(L("record.first-time",seconds/60,seconds%60)));}
+                if(record.RevisionBestElapsedMs.HasValue){var seconds=DisplaySeconds(record.RevisionBestElapsedMs.Value);row.Add(new Label(L("record.revision-time",seconds/60,seconds%60)));}
                 if(record.DirectSolved)row.Add(new Label(L("record.direct")));host.Add(row);
             }
             Require<Label>("profile-direct").text=L("record.direct-total",direct,completed);
@@ -501,8 +510,8 @@ namespace STP.Presentation.UI
         private bool SeasonComplete{get{var p=model?.State.Progress;return p!=null&&p.MemberCount>0&&p.FirstClearCount>=p.MemberCount;}}
         private string StarTargetText(int index)
         {
-            if(index<0||starTargets==null)return string.Empty;
-            var t=starTargets(index);if(!t.HasValue)return string.Empty;
+            if(activePuzzleMode?.Invoke()=="PRACTICE")return string.Empty;
+            var t=starTargets?.Invoke(index);if(!t.HasValue)return string.Empty;
             var three=(int)(t.Value.three/1000);var two=(int)(t.Value.two/1000);
             return L("puzzle.stars.targets",three/60,three%60,two/60,two%60);
         }
@@ -651,12 +660,16 @@ namespace STP.Presentation.UI
                         if(offer==null)Require<Label>("hint-fact").text=L("hint.no-safe-conclusion");
                         else
                         {
-                            Require<Label>("hint-fact").text=L("hint.fact",offer.X+1,offer.Y+1,L(ToolKey((DevelopmentTool)(int)offer.Content)));
-                            Require<Label>("hint-explanation").text=L("hint.explanation");
+                            Require<Label>("hint-fact").text=L("hint.fact",offer.X+1,offer.Y+1,L(ContentKey((DevelopmentTool)(int)offer.Content,"hint.content.")));
+                            bool introduce=!hintIntroductionShown&&memory?.State.firedTriggers.Contains("HINT_INTRODUCTION")!=true;
+                            Require<Label>("hint-explanation").text=introduce?L("hint.explanation"):string.Empty;
                             hintDisplayGate.Arm(()=>
                             {
                                 if(!disposed&&hintHelpOpen&&CurrentHintAttempt&&ReferenceEquals(hintOffer,offer))
-                                {hintReceipt=offer.AcknowledgeDisplayed();RetryHintCommit();}
+                                {
+                                    if(introduce){hintIntroductionShown=true;memory?.Fire("HINT_INTRODUCTION");}
+                                    hintReceipt=offer.AcknowledgeDisplayed();RetryHintCommit();
+                                }
                             });
                         }
                     }

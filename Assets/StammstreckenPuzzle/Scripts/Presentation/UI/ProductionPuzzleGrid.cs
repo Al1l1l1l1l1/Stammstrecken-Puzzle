@@ -78,7 +78,7 @@ namespace STP.Presentation.UI
                 var i=y*GridWidth+x;var value=model.CellAt(x,y);
                 glyphs[i].style.display=NativeStage?DisplayStyle.None:DisplayStyle.Flex;
                 glyphs[i].SetContent(revealing&&(value==DevelopmentTool.EmptyMarker||value==DevelopmentTool.OccupiedMarker)?DevelopmentTool.Clear:value);
-                var key=value==DevelopmentTool.Clear?"accessibility.cell.empty":ProductionGamePresenter.ToolKey(value);
+                var key=value==DevelopmentTool.Clear?"accessibility.cell.empty":ProductionGamePresenter.ContentKey(value,"cell.content.");
                 cells[i].tooltip=localize("cell",new object[]{x+1,y+1,localize(key,Array.Empty<object>())});
                 if(cells[i].enabledSelf!=interactive)cells[i].SetEnabled(interactive);
             }

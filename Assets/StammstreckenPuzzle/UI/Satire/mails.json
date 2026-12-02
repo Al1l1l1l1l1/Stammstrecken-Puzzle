@@ -8,10 +8,10 @@
       "subject": "Willkommen im Team",
       "body": [
         "Sie sind die erste Neueinstellung seit 2017.",
-        "Ihr erster Auftrag ist eine Verbindung von A nach B.",
-        "Die Zahlen am Rand zeigen, wie viele Felder der Zug in jeder Reihe belegt."
+        "Ihr erster Auftrag: Bauen Sie ein Gleis von A nach B.",
+        "Die Randzahlen zeigen, wie viele Gleisfelder in jede Zeile und Spalte gehören."
       ],
-      "ps": "Der Betriebshof hat aktuell Personalmangel. Könnten Sie den nebenbei auch übernehmen?",
+      "ps": "Im Betriebshof ist gerade eine Stelle frei. Könnten Sie den nebenbei auch übernehmen?",
       "gift": null
     },
     {
@@ -20,9 +20,8 @@
       "from": "BETRIEBSHOF",
       "subject": "Nebenan brennt noch Licht",
       "body": [
-        "Hallo, ich bin Gerd.",
-        "Sie haben nach dem Betriebshof gefragt.",
-        "Sie sprechen mit ihm."
+        "Hallo, ich bin Gerd. Falls Sie mal den Betriebshof brauchen: Ich bin werktags bis vier in der Halle.",
+        "Danach übernimmt mein Anrufbeantworter. Das ist bei uns die Spätschicht."
       ],
       "ps": null,
       "gift": null
@@ -31,7 +30,7 @@
       "id": "mail-halle",
       "trigger": "FIRST_DEPOT",
       "from": "BETRIEBSHOF",
-      "subject": "Der zweite Schlüssel",
+      "subject": "Der Werkstattschlüssel",
       "body": [
         "Der Schlüssel zur Werkstatt passt auch an der Kaffeeküche.",
         "Das ist dieselbe Tür."
@@ -55,11 +54,10 @@
       "id": "mail-wagen",
       "trigger": "FIRST_WAGON",
       "from": "BETRIEBSHOF",
-      "subject": "Jetzt mit Anhang",
+      "subject": "Ein Wagen für Ihren Zug",
       "body": [
-        "Ihr erster Wagen steht hinten am Zug.",
-        "Man hört die Kupplung bis an meinen Schreibtisch.",
-        "Liegt auch daran, wo mein Schreibtisch steht."
+        "Ihr erster Wagen steht zur Abholung in der Halle.",
+        "Wenn Sie ihn anhängen möchten, stellen Sie ihn im Betriebshof in Dienst."
       ],
       "ps": null,
       "gift": null
@@ -68,12 +66,12 @@
       "id": "mail-tunnel",
       "trigger": "WORLD_ENTER_1",
       "from": "ABTEILUNGSLEITUNG",
-      "subject": "Ein Schlüssel für den Tunnel",
+      "subject": "Der Schlüssel zum Stellwerk",
       "body": [
         "Hier müssen morgens alle durch denselben Tunnel.",
-        "Sie bekommen den einzigen freien Schlüssel."
+        "Falls die Tür zum Stellwerk klemmt: Den Schlüssel beim Drehen ein Stück zurückziehen."
       ],
-      "ps": "Würden Sie auf dem Rückweg am Aufzug das Wort „morgen“ austauschen?",
+      "ps": "Am Aufzug hängt noch mein Zettel „Reparatur morgen“. Könnten Sie wenigstens das Datum dazuschreiben?",
       "gift": null
     },
     {
@@ -141,7 +139,7 @@
       "id": "mail-reset",
       "trigger": "FIRST_RESET",
       "from": "ABTEILUNGSLEITUNG",
-      "subject": "Zwei neue Ziffern",
+      "subject": "Ein neuer Termin",
       "body": [
         "Vielen Dank für den neuen Plan.",
         "Am Schild haben wir die Fertigstellung um zwei Jahre verschoben."
@@ -153,7 +151,7 @@
       "id": "mail-zehn",
       "trigger": "CLEARS_10",
       "from": "ABTEILUNGSLEITUNG",
-      "subject": "Zehn Gleise frei",
+      "subject": "Zehn Strecken frei",
       "body": [
         "Zehn Ihrer Strecken sind offen.",
         "Auf der Liste mit den Störungen ist jetzt Platz für meine Unterschrift."
@@ -167,8 +165,8 @@
       "from": "BETRIEBSHOF",
       "subject": "Eine Kiste übrig",
       "body": [
-        "Nach Ihrer fünfzigsten Strecke habe ich die Schrauben nachgezählt.",
-        "Diesmal gehört die übrige Kiste tatsächlich zum Regal."
+        "Nach Ihrer fünfzigsten Strecke blieb eine Kiste Schrauben übrig.",
+        "Als ich sie ins Regal stellte, kam mir der oberste Regalboden entgegen."
       ],
       "ps": null,
       "gift": null
@@ -179,8 +177,8 @@
       "from": "PRESSESTELLE",
       "subject": "Hundert Ankünfte",
       "body": [
-        "Ihre hundertste Strecke ist offen.",
-        "Die geplante Sammelmeldung über Ausfälle erscheint heute als leeres Blatt."
+        "Sie haben die hundertste Strecke freigegeben.",
+        "Für die Sondermeldung haben wir kurz den Vordruck geändert. Unter „Ausfallgrund“ steht jetzt „Dank an die Bauleitung“."
       ],
       "ps": null,
       "gift": null
@@ -203,11 +201,10 @@
       "from": "ABTEILUNGSLEITUNG",
       "subject": "Das ganze Netz fährt",
       "body": [
-        "Ich bin heute von A bis B gefahren.",
-        "Unterwegs musste ich kein einziges Mal fragen, wie es weitergeht.",
+        "Ich bin heute von A bis B gefahren. Unterwegs musste ich kein einziges Mal fragen, wie es weitergeht.",
         "Das verdanken wir Ihnen."
       ],
-      "ps": "Ab morgen beginnen die Bauarbeiten für Saison zwei. Könnten Sie aufschließen?",
+      "ps": "Den Schlüssel dürfen Sie behalten. Mit den nächsten Bauarbeiten rechnen wir jederzeit.",
       "gift": null
     },
     {
@@ -240,8 +237,8 @@
       "from": "PRESSESTELLE",
       "subject": "Aufwärts geht es immer",
       "body": [
-        "Die Rolltreppe steht.",
-        "Der Weg nach oben ist jetzt in beiden Richtungen gleich schnell."
+        "Die Rolltreppe nach oben steht. Sie können sie weiterhin als Treppe benutzen.",
+        "Wir haben sie deshalb aus der Liste der gesperrten Aufgänge gestrichen."
       ],
       "ps": null,
       "gift": null
@@ -276,8 +273,8 @@
       "from": "PRESSESTELLE",
       "subject": "Einheitliches Erscheinungsbild",
       "body": [
-        "Der Bauzaun ist frisch gestrichen.",
-        "Hinter dem Zaun ist der Stand vom letzten Anstrich zu sehen."
+        "Der Bauzaun hat einen frischen Anstrich bekommen.",
+        "Beim Stand der Bauarbeiten gab es seit dem letzten Anstrich keine Änderung."
       ],
       "ps": null,
       "gift": null
@@ -288,8 +285,8 @@
       "from": "PRESSESTELLE",
       "subject": "Bahnsteigdach verlängert",
       "body": [
-        "Die trockene Fläche reicht jetzt bis zum letzten Sitzplatz.",
-        "Der Regen hält sich bislang an die alte Grenze."
+        "Das neue Dach reicht jetzt über die ganze Bank.",
+        "Bei Westwind erkennen Sie die Windrichtung weiterhin am letzten Sitzplatz."
       ],
       "ps": null,
       "gift": null
@@ -312,8 +309,8 @@
       "from": "KONZERNLEITUNG",
       "subject": "Die Brücke von morgen",
       "body": [
-        "Wir prüfen den Standort der künftigen Brücke.",
-        "Die Behelfsbrücke erhält für die Dauer der Prüfung einen neuen Namen."
+        "Solange der Standort der neuen Brücke geprüft wird, bleibt die Behelfsbrücke stehen.",
+        "Den Antrag auf Denkmalschutz für die Behelfsbrücke bearbeiten wir getrennt."
       ],
       "ps": null,
       "gift": null
@@ -324,8 +321,8 @@
       "from": "PRESSESTELLE",
       "subject": "Eine Minute gewonnen",
       "body": [
-        "Die Uhr am Bahnsteig hat aufgeholt.",
-        "Zur fahrplanmäßigen Abfahrt fehlen ihr noch zwei Minuten."
+        "Die Bahnhofsuhr geht nur noch zwei Minuten nach. Gestern waren es drei.",
+        "Wir melden den ersten Zeitgewinn dieses Monats."
       ],
       "ps": null,
       "gift": null
@@ -348,8 +345,8 @@
       "from": "PRESSESTELLE",
       "subject": "Gute Nachrichten am Schaukasten",
       "body": [
-        "Der neue Fahrplan hängt.",
-        "Für die passende Verbindung zeigen wir vorerst noch den alten daneben."
+        "Der neue Fahrplan hängt rechts neben dem alten.",
+        "Wer wissen möchte, ab wann der neue gilt, hebt bitte die rechte untere Ecke an."
       ],
       "ps": null,
       "gift": null
@@ -432,8 +429,8 @@
       "from": "PRESSESTELLE",
       "subject": "Neue Bank in Betrieb",
       "body": [
-        "Die Bank am Außenast ist montiert.",
-        "Wir geben den Haltewunsch an das nächste vorbeifahrende Fahrzeug weiter."
+        "Die neue Bank am Außenast ist montiert.",
+        "Den ersten Zug konnten die Fahrgäste bereits im Sitzen vorbeifahren sehen."
       ],
       "ps": null,
       "gift": null
@@ -466,10 +463,10 @@
       "id": "mail-rund-tuer",
       "trigger": "RANDOM_CIRCULAR",
       "from": "PRESSESTELLE",
-      "subject": "Alle Türen am Zug",
+      "subject": "Heute ein kürzerer Zug",
       "body": [
-        "Im kurzen Zug funktionieren heute sämtliche Türen.",
-        "Die Stellen am Bahnsteig, an denen Türen fehlen, sind entsprechend markiert."
+        "Heute fährt nur der vordere Zugteil. Bitte warten Sie in Abschnitt A.",
+        "Die Plätze im fehlenden Zugteil bleiben bis zum Ziel für Sie reserviert."
       ],
       "ps": null,
       "gift": null
@@ -478,10 +475,10 @@
       "id": "mail-rund-nacht",
       "trigger": "RANDOM_CIRCULAR",
       "from": "KONZERNLEITUNG",
-      "subject": "Ausblick auf die Nacht",
+      "subject": "Letzter Zug am Abend",
       "body": [
-        "Wir planen eine spätere letzte Verbindung.",
-        "Für die Zwischenzeit empfehlen wir eine frühere letzte Verbindung."
+        "Zur Besprechung über einen späteren Abendzug laden wir um 21 Uhr ins Rathaus ein.",
+        "Der letzte Zug zurück fährt um 20:48 Uhr."
       ],
       "ps": null,
       "gift": null

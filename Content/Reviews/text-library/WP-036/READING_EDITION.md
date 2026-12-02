@@ -4,123 +4,123 @@ Automatisch aus der kanonischen de-DE.json abgeleitet. Alle Texte sind DRAFT. Di
 
 ## Die 240 Meldungen
 
-### S1-01-01-01 · Abfahrt laut geänderter Tafel
+### S1-01-01-01 · Neue Abfahrtszeit
 
-Status: Die Tafel zeigt fünf Minuten mehr. Damit ist der Zug wieder pünktlich.
+Status: Abfahrt fünf Minuten später. Die Änderung gilt ab sofort, auch für unsere Pünktlichkeitsstatistik.
 
-Ergebnis: Die Tafel meldet Abfahrt. Diesmal bewegt sich auch etwas außerhalb der Anzeige.
+Ergebnis: Die tatsächliche Ankunftszeit tragen wir mit Tinte ein. Bei der Abfahrt nehmen wir weiter Bleistift.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 fordert vier Gleisfelder bei vier Spalten und ist daher vollständig belegt. B an N/0 legt zusätzlich den Nordanschluss der Zelle (0,0) fest.
 
 ### S1-01-01-02 · Kurzzug zur Hauptverkehrszeit
 
-Status: Heute halten nur drei Wagen. Die übrigen stehen im Fahrplan.
+Status: Für den Berufsverkehr ist ein kurzer Zug angekündigt. Am Bahnsteig warten so viele Leute wie immer.
 
-Ergebnis: Die Durchsage meldet einen vollständigen Zug. Alle drei Wagen fahren tatsächlich.
+Ergebnis: Am Ziel steigen die Pendler aus. Endlich wieder Platz für beide Ellbogen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 2 hat Count 4 und ist vollständig belegt. Eine bloße Gerade durch diese Zeile reicht nicht, da Spalten 2 und 3 jeweils zwei Gleisfelder verlangen.
 
-### S1-01-01-03 · Erste Klasse am anderen Zugende
+### S1-01-01-03 · Erste Klasse am falschen Ende
 
-Status: Die erste Klasse hält hinten. Der Aushang bleibt seiner Richtung treu.
+Status: Laut Ansage hält die erste Klasse hinten. Laut Wagenplan vorn.
 
-Ergebnis: Die Wagen stehen richtig. Der Aushang wurde umgedreht, nicht der Zug.
+Ergebnis: Der Wagenplan hängt jetzt richtig herum. Morgen soll der Zug aus der anderen Richtung kommen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 3 hat Count 0; alle vier Zellen dieser Spalte bleiben leer. Die nutzbare Fläche endet damit vor der rechten Rasterkante.
 
-### S1-01-01-04 · Gleiswechsel nach Türschluss
+### S1-01-01-04 · Gleiswechsel in letzter Minute
 
-Status: Ihr Zug steht gegenüber. Die neue Gleisangabe kommt mit dem Türschluss.
+Status: Ihr Zug steht gegenüber. Für den Weg durch die Unterführung ist eine Minute vorgesehen.
 
-Ergebnis: Die Türen öffnen noch einmal. Der Weg über die Treppe zählt diesmal als Umstieg.
+Ergebnis: Alle sind mitgekommen. Beim nächsten Gleiswechsel sagen wir vor dem Türenpiepen Bescheid.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 0 und 1 haben beide Count 0. Die gesamte linke Hälfte des 4×4-Felds ist damit ausgeschlossen.
 
-### S1-01-01-05 · Aufzug mit planmäßiger Pause
+### S1-01-01-05 · Aufzug außer Betrieb
 
 Status: Der Aufzug zum Bahnsteig steht. Die Treppe übernimmt ohne Zuschlag.
 
-Ergebnis: Aufzug und Zug fahren. Laut Aushang besteht darauf kein Anspruch.
+Ergebnis: Die Züge fahren wieder. Der Reparaturdienst für den Aufzug ist noch unterwegs.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 0 und bleibt leer. Deshalb kann keine Zelle in Zeile 1 nach Norden anschließen.
 
-### S1-01-01-06 · Anschluss mit verkürzter Wartezeit
+### S1-01-01-06 · Wartet der Anschluss?
 
-Status: Ihr Anschluss fährt schon. So entfällt die Wartezeit beim Umsteigen.
+Status: Der Anschluss wartet noch auf die Bestätigung, dass er wartet.
 
-Ergebnis: Der Anschluss steht noch da. Die Durchsage muss ihre Entschuldigung abbrechen.
+Ergebnis: Am Ziel steht der Anschluss bereit. Die schriftliche Bestätigung kommt mit der Post.
 
 **INTERN · Einstieg:** Nullbasiert: Die unterste Zeile 3 hat Count 4 bei vier Feldern. Ihre vollständige Belegung ist sicher; die Gleisformen sind damit noch nicht bestimmt.
 
-### S1-01-01-07 · Ersatzbus am gesperrten Ausgang
+### S1-01-01-07 · Ersatzbus hinter dem Bauzaun
 
-Status: Der Bus hält hinter dem Bauzaun. Die Abfahrt gilt als angeboten.
+Status: Der Bus hält hinter dem Bauzaun. Zugang laut Aushang über die gesperrte Ausfahrt.
 
-Ergebnis: Der Zug hält wieder vor dem Ausgang. Der Zaun kann bleiben, wo er ist.
+Ergebnis: Ihre Strecke ist wieder frei. Den Weg zum Ersatzbus können wir uns sparen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 1 ist mit Count 4 vollständig belegt. Sie liefert einen waagerechten Belegungsanker zwischen beiden Rasterseiten.
 
-### S1-01-01-08 · Endstation durch neuen Linienplan
+### S1-01-01-08 · Letzter Halt entfällt
 
-Status: Der Zug endet hier. Ihr Ziel wurde auf dem Linienplan näher herangerückt.
+Status: Der Zug endet einen Halt früher. Für den letzten Bahnhof reicht bisher nur die Linie auf dem Papier.
 
-Ergebnis: Die Ansage kündigt Ihr Ziel an. Diesmal fährt der Zug auch hin.
+Ergebnis: Auch am letzten Bahnhof können die Fahrgäste wieder aussteigen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 ist bei Höhe 4 mit Count 4 voll. Die Zeilen 1, 2 und 3 haben je Count 1, weshalb ihre übrigen Zellen leer bleiben.
 
-### S1-01-01-09 · Tunnelbaustelle mit neuem Enddatum
+### S1-01-01-09 · Neuer Termin für den Tunnel
 
-Status: Im Tunnel wird weiter gebaut. Der Aushang nennt jetzt den 32. Mai.
+Status: Im Tunnel wird weitergebaut. Der Eröffnungstermin ist frisch überklebt.
 
-Ergebnis: Die Pressestelle meldet einen offenen Tunnel. Der 32. Mai wird als Bautag gestrichen.
+Ergebnis: Die erste Fahrt durch den Tunnel ist geschafft. Das Schild mit dem Eröffnungstermin kann weg.
 
 **INTERN · Einstieg:** Nullbasiert: A an W/0 erzwingt die Belegung von (0,0). Da Zeile 0 Count 1 hat, bleiben (1,0), (2,0) und (3,0) leer.
 
-### S1-01-01-10 · Freie Fahrt für die Durchsage
+### S1-01-01-10 · Ansage vor der Freigabe
 
-Status: Die Ansage meldet freie Fahrt. Sie gilt nur für den Lautsprecher.
+Status: „Ihr Zug fährt ein“ kam vom Band. Vom Stellwerk fehlt noch die Freigabe.
 
-Ergebnis: Laut Durchsage fahren wir jetzt. Die Räder übernehmen ab hier den Transport.
+Ergebnis: Jetzt stimmt die Ansage. Der Zug ist tatsächlich da.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 bleibt wegen Count 0 leer. Spalte 3 ist mit Count 4 vollständig belegt; die Ports N/1 und S/1 ersetzen diese Pflichtbelegung nicht.
 
-### S1-01-01-11 · Abfahrt rückwirkend genehmigt
+### S1-01-01-11 · Abfahrtserlaubnis für gestern
 
-Status: Am Bahnsteig wartet Ihr Zug. Seine Abfahrt ist für gestern freigegeben.
+Status: Die Erlaubnis zur Abfahrt kam heute mit der Post. Sie galt bis gestern.
 
-Ergebnis: Die Türen schließen heute. Die Tafel führt das als einen Tag Verspätung.
+Ergebnis: Die neue Freigabe kam telefonisch. Das Original bitte bis zur nächsten Fahrt nachreichen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 3 hat Count 0 und bleibt leer; Zeile 0 ist bei Count 4 vollständig belegt. A an N/3 legt dort den Nordport fest.
 
-### S1-01-01-12 · Warnung vor fahrplanmäßiger Abfahrt
+### S1-01-01-12 · Heute soll ein Zug fahren
 
-Status: Alle Züge fahren pünktlich. Der Aushang warnt vor diesem ungetesteten Zustand.
+Status: Nach mehreren Ausfällen ist heute wieder eine Fahrt vorgesehen.
 
-Ergebnis: Ihr Zug fährt zur angegebenen Zeit. Die Pressestelle spricht von einem Einzelfall.
+Ergebnis: Der Zug ist angekommen. Die Pressestelle bittet um ein Foto fürs Archiv.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 3 hat Count 0 und ist leer; Spalte 1 hat Count 4 und ist voll. Ihr oberes Feld (1,0) trägt A an N/1.
 
 ### S1-01-02-01 · Rotes Signal am Tunnel
 
-Status: Rot vor dem Tunnel. Seit Ihrem letzten Feierabend.
+Status: Das Signal vor dem Tunnel steht seit gestern Abend auf Rot.
 
-Ergebnis: Hinter Ihrem Fenster wird es dunkel. Der Zug ist endlich im Tunnel.
+Ergebnis: Der Zug ist durch den Tunnel. Die Frühschicht hat das Signal zum ersten Mal grün gesehen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 2 hat bei Breite 4 Count 4. Alle vier Zellen sind belegt; die größere Höhe ändert diesen sicheren Schluss nicht.
 
 ### S1-01-02-02 · Zwei Minuten bis zur Einfahrt
 
-Status: Die Tafel meldet zwei Minuten. Die zweite dauert seit halb sechs.
+Status: Noch zwei Minuten. Die zweite dauert seit halb sechs.
 
-Ergebnis: Die Tafel zeigt null Minuten. Der Zug kommt dazu. Beide Angaben stimmen.
+Ergebnis: Der Zug ist da. Die Anzeige mit den zwei Minuten kann jetzt aus.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 1 hat Count 5 bei fünf Zeilen. Alle ihre Zellen sind belegt, die jeweiligen Formen bleiben offen.
 
-### S1-01-02-03 · Halt bei freiem Nachbargleis
+### S1-01-02-03 · Rot vor dem Bahnsteig
 
-Status: Der Zug hält vor Rot. Auf dem Nachbargleis fährt Ihr Anschluss vorbei.
+Status: Ihr Zug wartet vor Rot. Nebenan fährt schon der Zug vorbei, in den die Pendler umsteigen wollten.
 
-Ergebnis: Ihr Zug fährt weiter. Am nächsten Bahnsteig steht sogar noch der Anschluss.
+Ergebnis: Die Strecke ist frei. Am Ziel sagt der Schaffner durch, wann der nächste Anschluss fährt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 2 und 3 haben beide Count 5 und sind vollständig belegt. A an N/2 fixiert den Nordport der Zelle (2,0).
 
@@ -128,247 +128,247 @@ Ergebnis: Ihr Zug fährt weiter. Am nächsten Bahnsteig steht sogar noch der Ans
 
 Status: Die Durchsage bittet um Geduld. Eine Abfahrtszeit wäre zu verbindlich.
 
-Ergebnis: Die Durchsage nennt eine Abfahrt. Der Zug hält sich an das gesprochene Wort.
+Ergebnis: Die Ankunftszeit geben wir gern auf die Minute genau bekannt. Jetzt kennen wir sie ja.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 sind mit Count 4 voll; Zeile 4 hat Count 0 und bleibt leer. Diese Belegungen sind unabhängig von den Formen sicher.
 
-### S1-01-02-05 · Gleiswechsel im Feierabend
+### S1-01-02-05 · Gleiswechsel zum Feierabend
 
-Status: Der Zug kommt auf Gleis 2. Das rote Signal zieht mit.
+Status: Ihr Zug fährt gegenüber ab. Bitte nehmen Sie die Unterführung.
 
-Ergebnis: Die Türen öffnen auf Gleis 2. Sie und der Zug haben denselben Bahnsteig erreicht.
+Ergebnis: Alle haben den Zug erreicht. Nach den beiden Treppen war die Fahrt der erholsame Teil des Heimwegs.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 ist mit Count 4 vollständig belegt. Ihre vier Belegungen lassen sich unabhängig von den noch offenen Kurven festhalten.
 
-### S1-01-02-06 · Tunnelhalt neben der Werbung
+### S1-01-02-06 · Halt vor dem Reiseplakat
 
-Status: Der Zug hält neben einem Reiseplakat. Darauf kommt man weiter.
+Status: Seit zwanzig Minuten steht der Zug vor einem Reiseplakat. Beständiger Meerblick auch im Tunnel.
 
-Ergebnis: Die Werbung zieht am Fenster vorbei. Diesmal liegt es an Ihrem Zug.
+Ergebnis: Endlich ein anderes Bild vorm Fenster. Ihr Zug steht am Zielbahnhof.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 1 verlangt Count 5 und ist damit über die gesamte Höhe belegt. Ihre Belegung ist ein sicherer Anker für die kreuzenden Zeilen.
 
-### S1-01-02-07 · Feierabend am geschlossenen Kiosk
+### S1-01-02-07 · Letzter Kaffee am Bahnsteig
 
-Status: Der Kiosk schließt vor der Abfahrt. Nur Ihr Zug bleibt im Dienst.
+Status: Der Kiosk schließt vor der nächsten Abfahrt. Letzte Gelegenheit für einen Kaffee.
 
-Ergebnis: Der geschlossene Kiosk bleibt zurück. Ihr Abendessen muss nicht mehr bis morgen warten.
+Ergebnis: Zu Hause ist sogar noch ein Schluck Kaffee übrig. Den hat die Wartezeit sonst immer aufgebraucht.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 haben je Count 4 bei vier Spalten und sind voll. Das bestimmt die Belegung, noch nicht die Gleisformen.
 
-### S1-01-02-08 · Freie Fahrt nur auf der Tafel
+### S1-01-02-08 · Zug steht noch, Anzeige ist leer
 
-Status: Die Tafel meldet Abfahrt. Der Zug nimmt die Meldung zur Kenntnis.
+Status: Die Abfahrt ist schon von der Tafel verschwunden. Der Zug steht immer noch am Bahnsteig.
 
-Ergebnis: Ihr Zug rollt vom Gleis. Jetzt darf die Tafel die Zeile umblättern.
+Ergebnis: Jetzt ist auch das Gleis am Startbahnhof frei.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 0 und bleibt leer. So sind alle Fortsetzungen aus Zeile 1 nach Norden ausgeschlossen.
 
-### S1-01-02-09 · Ersatzbus hinter der Ampel
+### S1-01-02-09 · Ersatzbus an der Ampel
 
-Status: Der Ersatzbus steht an der Ampel. Rot bleibt Teil des Angebots.
+Status: Der Ersatzbus steht an der roten Ampel. Die Haltestelle ist immerhin schon in Sicht.
 
-Ergebnis: Der Zug zieht am Fenster des wartenden Busses vorbei. Die Ampel zeigt immer noch Rot.
+Ergebnis: Der Zug fährt wieder. Von der Ampel ist diese Verbindung jetzt unabhängig.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0, 1 und 2 haben Count 0 und sind leer. Übrig bleiben nur Zeilen 3 und 4 für die geforderten Gleisfelder.
 
 ### S1-01-02-10 · Grünes Signal mit Wartezeit
 
-Status: Das Signal ist grün. Die Freigabe wartet noch auf Erlaubnis.
+Status: Das Signal zeigt Grün. Das Stellwerk möchte das vorsichtshalber noch telefonisch bestätigen.
 
-Ergebnis: Grün reicht zur Abfahrt. Ein zweites Grün wurde nicht benötigt.
+Ergebnis: Die Bestätigung ist da, der Zug ist durch. Grün heißt heute tatsächlich Grün.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 1 hat Count 4 und ist voll. B an E/1 fixiert den Ostport der rechten Zelle (3,1) innerhalb dieser Zeile.
 
-### S1-01-02-11 · Abfahrt auf dem neuen Fahrplan
+### S1-01-02-11 · Fahrplanwechsel über Nacht
 
-Status: Am Bahnsteig hängt der neue Fahrplan. Ihr Zug steht jetzt unter gestern.
+Status: Der neue Fahrplan gilt ab heute. Die Abfahrt, auf die alle warten, gab es nur bis gestern.
 
-Ergebnis: Ihr Zugbegleiter begrüßt Sie zur heutigen Fahrt. Gestern bleibt im Fahrplan zurück.
+Ergebnis: Die Verbindung steht wieder im Fahrplan. Diesmal in dem für heute.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 3 hat Count 0 und ist vollständig leer. Keine Zelle der benachbarten Spalte 2 kann dorthin nach Osten fortsetzen.
 
-### S1-01-02-12 · Rotes Signal bis zum Ruhestand
+### S1-01-02-12 · Rotes Signal auf unbestimmte Zeit
 
-Status: Das Signal bleibt rot. Laut Aushang endet die Störung mit dem Berufsleben.
+Status: Die Reparatur ist angemeldet. Für einen Termin ist es laut Auskunft noch zu früh.
 
-Ergebnis: Die Strecke ist frei. Sie erreichen Ihren Feierabend noch ohne Rentenausweis.
+Ergebnis: Das Signal funktioniert wieder. Die Terminanfrage für die Reparatur hat sich damit erledigt.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 1, 2 und 3 haben jeweils Count 4 und sind vollständig belegt. Die große sichere Fläche enthält weiterhin offene Formentscheidungen.
 
-### S1-01-03-01 · Anschluss fährt bei Ihrer Ankunft
+### S1-01-03-01 · Zu knapp zum Umsteigen
 
-Status: Ihr Zug fährt ein. Der Anschluss fährt aus.
+Status: Ihr Zug fährt ein. Der Anschluss fährt aus. Im Fahrplan liegen beide in derselben Minute.
 
-Ergebnis: Sie steigen um. Beide Züge waren kurz am selben Ort.
+Ergebnis: Die Strecke ist wieder offen. Über die Minute zum Umsteigen wird noch verhandelt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 2 hat Count 5 und ist vollständig belegt. A an N/2 bestimmt zusätzlich den Nordport von (2,0).
 
-### S1-01-03-02 · Gleiswechsel kurz vor dem Umstieg
+### S1-01-03-02 · Anschluss am anderen Bahnsteig
 
-Status: Der Anschluss hält gegenüber. Gegenüber liegt jetzt hinter zwei Treppen.
+Status: Der Anschluss soll gegenüber abfahren. Dazwischen liegen zwei Treppen und eine sehr knappe Minute.
 
-Ergebnis: Die Durchsage nennt das richtige Gleis. Sie erreichen es vor dem Zug.
+Ergebnis: Der Zug ist angekommen. Die Auskunft empfiehlt für den Umstieg weiterhin „zügiges Gehen“.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 sind mit Count 4 voll. Zeilen 3 und 4 haben Count 0 und begrenzen die nutzbare Fläche nach unten.
 
 ### S1-01-03-03 · Rolltreppe zum Anschluss steht
 
-Status: Die Rolltreppe steht. Ihre Umstiegszeit läuft weiter.
+Status: Die Rolltreppe steht. Die Umstiegszeit läuft weiter.
 
-Ergebnis: Sie erreichen den Bahnsteig. Die offenen Türen sind tatsächlich für Sie.
+Ergebnis: Die Verbindung steht. Für die Rolltreppe ist schon ein Ersatzteil bestellt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 2 und 3 haben Count 0 und bleiben leer. N/0 und W/3 liegen an verschiedenen Kanten des verbleibenden linken Bereichs.
 
-### S1-01-03-04 · Anschlusstür schließt vor Ihnen
+### S1-01-03-04 · Türschluss beim Umsteigen
 
-Status: Die Tür schließt vor Ihnen. Ihre Ankunft gilt nicht als Einstieg.
+Status: Der Anschluss steht noch am Gleis. Die Türen sind schon verriegelt.
 
-Ergebnis: Die Tür öffnet sich. Diesmal ist das keine Verabschiedung.
+Ergebnis: Diesmal hat der Anschluss die Türen offen gelassen. Alle konnten umsteigen.
 
 **INTERN · Einstieg:** Nullbasiert: A an E/1 belegt (3,1). Zeile 1 fordert nur ein Gleisfeld, daher bleiben ihre anderen drei Zellen leer.
 
-### S1-01-03-05 · Anschluss laut Tafel erreicht
+### S1-01-03-05 · Anschluss nur auf dem Papier
 
-Status: Die Tafel meldet Ihren Umstieg als erfolgt. Sie stehen noch davor.
+Status: Im Fahrplan ist der Anschluss gesichert. Am Bahnsteig weiß noch niemand davon.
 
-Ergebnis: Sie sitzen im Anschlusszug. Die Anzeige muss nichts mehr erfinden.
+Ergebnis: Am Bahnsteig ist der Anschluss jetzt bestätigt. Sogar der Zugbegleiter weiß Bescheid.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 1 ist mit Count 4 vollständig belegt. Ihr linkes Feld (0,1) trägt den Westanschluss A.
 
-### S1-01-03-06 · Kaffee bis zum nächsten Anschluss
+### S1-01-03-06 · Kaffee bis zur Weiterfahrt
 
-Status: Ihr Anschluss ist weg. Am Kiosk kostet die Wartezeit jetzt pro Becher.
+Status: Ihr Anschluss ist weg. Am Kiosk kennen sie Ihre Bestellung inzwischen auswendig.
 
-Ergebnis: Bitte halten Sie den Kaffee fest, wir fahren. Weitere Wartezeit ist nicht im Becherpreis enthalten.
+Ergebnis: Die Pendler sind zu Hause. Den nächsten Kaffee gibt es aus der eigenen Maschine.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 4 und ist vollständig belegt. Dieser Queranker legt noch nicht fest, wie die Kurven verbunden werden.
 
-### S1-01-03-07 · Anschluss hinter der Baustellenwand
+### S1-01-03-07 · Umleitung zum Anschluss
 
-Status: Der Pfeil zum Anschluss zeigt durch die Wand. Dieser Weg spart Zeit.
+Status: Der Wegweiser zeigt auf eine Bauwand. Um den Pfeil für den Umweg zu sehen, muss man schon um die Ecke.
 
-Ergebnis: Der Bauzaun hat eine Lücke. Ihr Anschluss wartet auf der richtigen Seite.
+Ergebnis: Am Anschlussgleis sind alle angekommen. Jemand hat den richtigen Weg mit Kreide markiert.
 
 **INTERN · Einstieg:** Nullbasiert: A an S/2 erzwingt (2,4). Weil Zeile 4 Count 1 hat, bleiben alle übrigen Zellen dieser Zeile leer.
 
 ### S1-01-03-08 · Anschlussdurchsage nach der Abfahrt
 
-Status: Die Durchsage nennt Ihren Anschluss. Sie erreicht als Einzige den Zug.
+Status: Die Durchsage nennt den Anschluss, der gerade abfährt. Zum Abschied reicht es noch.
 
-Ergebnis: Die Ansage kommt vor der Abfahrt. Sie dürfen ihr diesmal folgen.
+Ergebnis: Am Ziel hören die Pendler die Begrüßung. Die passt ausnahmsweise noch zum Anlass.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 1 hat Count 5 und ist voll; Spalte 0 hat Count 0 und ist leer. Untere Einserzeilen können deshalb nur in Spalte 1 belegt sein.
 
-### S1-01-03-09 · Wartebank für den nächsten Anschluss
+### S1-01-03-09 · Letzter Anschluss weg
 
-Status: Der nächste Anschluss kommt morgen. Die Bank zählt als Übernachtung.
+Status: Der nächste Anschluss kommt morgen. Als Aufenthaltsraum nennt die Auskunft die überdachte Bank.
 
-Ergebnis: Der Anschluss fährt noch heute. Die Bank muss kein Bett mehr darstellen.
+Ergebnis: Die Strecke ist wieder frei. Auf der Bank muss heute niemand übernachten.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 3 und 4 haben jeweils Count 4 und sind vollständig belegt. Der dichte untere Bereich ist damit sicher, seine Geometrie bleibt offen.
 
-### S1-01-03-10 · Aushang empfiehlt den gestrigen Anschluss
+### S1-01-03-10 · Anschluss von gestern empfohlen
 
-Status: Der Aushang empfiehlt den Zug von gestern. Heute ist er pünktlich.
+Status: Der Aushang empfiehlt einen Zug von gestern. Für heute empfiehlt die Auskunft einen Blick in den Aushang.
 
-Ergebnis: Sie steigen ein. Auf der Fahrkarte steht heute dasselbe Datum wie auf Ihrer Uhr.
+Ergebnis: Der Zug von heute ist gefahren. Der neue Aushang hängt ab morgen.
 
 **INTERN · Einstieg:** Nullbasiert: B an S/2 belegt (2,4), das einzige geforderte Gleisfeld der untersten Zeile. Ihre anderen Felder bleiben leer.
 
-### S1-01-03-11 · Anschluss wartet mit geschlossenen Türen
+### S1-01-03-11 · Anschluss wartet hinter geschlossenen Türen
 
-Status: Der Anschluss wartet jetzt auf Sie. Dafür bleiben seine Türen geschlossen.
+Status: Der Anschluss wartet am Gleis. Könnte jetzt bitte noch jemand die Türen freigeben?
 
-Ergebnis: Ihr Rollkoffer fährt mit. Die offenen Türen waren diesmal auch zum Einsteigen da.
+Ergebnis: Die Türen waren offen, die Fahrgäste sind mitgekommen. So war das mit dem Warten gemeint.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 1 hat Count 4 und ist voll. Vier sichere Belegungen bilden den Einstieg; gleiche Spaltenwerte bedeuten noch keine gleichen Gleisformen.
 
-### S1-01-03-12 · Pünktliche Abfahrt vor Ihrer Ankunft
+### S1-01-03-12 · Anschluss fährt vor der Ankunft
 
-Status: Der Anschluss fährt vor Ihrer Ankunft. So stört kein Umstieg die Pünktlichkeit.
+Status: Der Anschluss fährt vor der Ankunft des Zubringers. So stört kein Umstieg die Pünktlichkeit.
 
-Ergebnis: Sie sitzen im Anschluss. Die Statistik bittet Sie, das nicht weiterzuerzählen.
+Ergebnis: Die Pendler sind angekommen. Verpasste Anschlüsse werden in einer anderen Statistik erfasst.
 
 **INTERN · Einstieg:** Nullbasiert: B an N/1 belegt (1,0). A an S/3 belegt (3,4) und verbraucht damit den gesamten Count 1 von Spalte 3; deren übrige Felder sind leer.
 
-### S1-01-04-01 · Abfahrt bleibt bei fünf Minuten
+### S1-01-04-01 · Noch fünf Minuten bis zur Abfahrt
 
-Status: Der Zug kommt fünf Minuten später. Die fünf Minuten bleiben stehen.
+Status: „In fünf Minuten“ stand da schon, als die Pendler ihren Kaffee bestellt haben.
 
-Ergebnis: Eine Taube sieht der Abfahrt nach. Sie hatte sich auf weitere fünf Minuten eingerichtet.
+Ergebnis: Die Fahrt ist vorbei. Der Kaffee ist kalt.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 haben Count 0 und bleiben leer. Die Strecke muss innerhalb der drei unteren Zeilen liegen.
 
-### S1-01-04-02 · Neuer Fahrplan am Bahnsteig
+### S1-01-04-02 · Neuer Fahrplan schon überholt
 
-Status: Am Bahnsteig hängt ein neuer Plan. Er ist älter als die Durchsage.
+Status: Der neue Fahrplan hängt seit heute. Die erste Änderung kam gestern mit der Post.
 
-Ergebnis: Zug und Aushang nennen dieselbe Abfahrt. Das Papier darf diesmal hängen bleiben.
+Ergebnis: Die Verbindung steht. Für den nächsten Fahrplan empfiehlt sich ein Bleistift.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 sowie Zeilen 3 und 4 haben jeweils Count 0. A an N/3 liegt im verbleibenden oberen rechten Gebiet.
 
-### S1-01-04-03 · Abfahrt von der Tafel entfernt
+### S1-01-04-03 · Abfahrt von der Tafel verschwunden
 
-Status: Ihr Zug steht nicht mehr auf der Tafel. Sie stehen weiter am Gleis.
+Status: Ihr Zug steht nicht mehr auf der Tafel. Die Fahrgäste stehen weiter am Gleis.
 
-Ergebnis: Die Türen öffnen sich. Diesmal ist der Zug nicht nur eine Zeile auf der Tafel.
+Ergebnis: Die Fahrgäste sind angekommen. Wer nur die Tafel gesehen hat, dürfte darüber staunen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 ist bei Breite 4 und Count 4 vollständig belegt. A an N/0 fixiert den Nordport von (0,0).
 
-### S1-01-04-04 · Neue Abfahrt auf Gleis 2
+### S1-01-04-04 · Abfahrt auf Gleis 2 verlegt
 
-Status: Die Abfahrt wurde auf Gleis 2 verlegt. Ihre Wartezeit fährt mit.
+Status: Bitte wechseln Sie zu Gleis 2. Die Durchsage erreicht jetzt auch die Fahrgäste, die schon dort sind.
 
-Ergebnis: Sie sitzen im Zug. Die Treppe wird für diese Abfahrt nicht mehr benötigt.
+Ergebnis: Von Gleis 2 bis zum Ziel ging es ohne weiteren Bahnsteigwechsel.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 1 ist mit Count 5 voll; Spalten 2 und 3 bleiben wegen Count 0 leer. Die drei unteren Einserzeilen sind damit auf Spalte 1 begrenzt.
 
 ### S1-01-04-05 · Neue Uhrzeit per Durchsage
 
-Status: Die Durchsage nennt die neue Abfahrt. Der Satz beginnt mit „Vorhin“.
+Status: Die neue Abfahrtszeit kam per Durchsage. Sie lag zwei Minuten vor der Durchsage.
 
-Ergebnis: Noch während der Ansage rollen wir los. Die neue Abfahrtszeit wird unterwegs nachgereicht.
+Ergebnis: Die nächste Auskunft betrifft die Ankunft. Dafür sind wir gerade noch rechtzeitig.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0, 1 und 2 haben Count 4 und sind voll. Zeile 3 fordert nur eine Zelle und kann diese Fläche nicht einfach fortsetzen.
 
 ### S1-01-04-06 · Fahrt endet vor Ihrem Ziel
 
-Status: Der Zug endet am nächsten Halt. Ihr Ziel wurde aus dem Plan entfernt.
+Status: Der Zug endet heute einen Halt früher. Für den Rest der Strecke empfiehlt die Auskunft einen Fußweg.
 
-Ergebnis: Die Türen öffnen in Ihrem Ort. Am Fenster wartet schon jemand mit Ihrem Regenschirm.
+Ergebnis: Die Türen öffnen in Ihrem Ort. Der Fußmarsch vom Nachbarbahnhof entfällt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 3 hat Count 0 und bleibt vollständig leer. Der verfügbare Bereich ist auf die drei linken Spalten begrenzt.
 
 ### S1-01-04-07 · Zum Anschluss nur bei Rückenwind
 
-Status: Im Tunnel gibt es Gegenwind. Beim Weg zum Anschluss rechnet der Fahrplan mit Rückenwind.
+Status: Zum Umsteigen sind zwei Minuten vorgesehen. Für den Weg durchs Bahnhofsgebäude empfehlen wir Rückenwind.
 
-Ergebnis: Sie steigen um. Zum ersten Mal hat der Fahrplan Ihre Gehgeschwindigkeit getroffen.
+Ergebnis: Die Pendler sind außer Atem. Ihre Laufzeit durch den Bahnhof erscheint im Fahrplan als Aufenthalt.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 ist leer. A an S/0 belegt (0,4); die beiden vollen Zeilen 2 und 3 liefern zusätzlich sichere Queranker.
 
 ### S1-01-04-08 · Ihr Halt wurde gestrichen
 
-Status: Der Zug fährt an Ihrem Bahnsteig vorbei. Im Plan entfällt nur Ihr Einstieg.
+Status: Ihr Bahnsteig ist wegen Bauarbeiten gesperrt. Die Züge fahren ohne Halt durch.
 
-Ergebnis: An Ihrem Bahnsteig öffnen sich die Türen. Der Fahrplan gestattet wieder Ihre Anwesenheit.
+Ergebnis: Am Heimatbahnhof wird wieder gehalten. Den eigenen Wohnort sieht man jetzt auch von außerhalb des Zuges.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 2 hat Count 4 und ist voll. B an N/2 belegt (2,0), zugleich die einzige geforderte Zelle der oberen Zeile.
 
 ### S1-01-04-09 · Sonntagsfahrplan gilt ab Montag
 
-Status: Am Bahnsteig gilt jetzt der Sonntagsplan. Der Montag wurde mit gestrichen.
+Status: Am Montag gilt der Sonntagsfahrplan. Die Frühschicht beginnt trotzdem zur gewohnten Zeit.
 
-Ergebnis: Sie fahren am Montag nach Montagsplan. Die Pressestelle meldet eine ganze Woche gewonnen.
+Ergebnis: Die Pendler sind bei der Arbeit angekommen. Frei hatte an diesem Montag nur ein Teil der Frühzüge.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 sind mit Count 4 vollständig belegt. Zeile 4 hat Count 0 und bleibt leer.
 
 ### S1-01-04-10 · Ersatzbus fährt einmal pro Stunde
 
-Status: Der Ersatzbus fährt laut Aushang stündlich. Gemeint ist eine Stunde im Jahr.
+Status: Der Bus fährt einmal pro Stunde. Auf dem Aushang fehlt nur noch die Minute.
 
-Ergebnis: Sie sitzen im Zug. Für die Heimfahrt reicht jetzt ein Blick auf die Uhr statt in den Kalender.
+Ergebnis: Die Züge fahren wieder. Den Busfahrplan mit den sechzig möglichen Abfahrtsminuten nehmen wir ab.
 
 **INTERN · Einstieg:** Nullbasiert: A an E/0 belegt (3,0). Zeile 0 hat Count 1, weshalb ihre drei anderen Zellen leer bleiben.
 
@@ -376,23 +376,23 @@ Ergebnis: Sie sitzen im Zug. Für die Heimfahrt reicht jetzt ein Blick auf die U
 
 Status: Das neue Datum klebt auf der Tafel. Die Uhrzeit klebt noch darunter.
 
-Ergebnis: Der Zug fährt ein. Jemand löst vorsichtig den Klebestreifen von der Uhrzeit.
+Ergebnis: Die Fahrgäste sind angekommen. Am Startbahnhof versucht man noch, den Klebestreifen abzulösen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 hat Count 5 und ist vollständig belegt. A an W/4 fixiert dort den Westanschluss des unteren Felds (0,4).
 
-### S1-01-04-12 · Bahnhofsuhr dem Fahrplan angepasst
+### S1-01-04-12 · Pünktlich nach Bahnhofsuhr
 
-Status: Die Bahnhofsuhr bekommt 90 Minuten pro Stunde. Der Zug ist jetzt pünktlich.
+Status: Die Bahnhofsuhr geht nach. Für die nächste Auswertung nehmen wir diese Uhr.
 
-Ergebnis: Die Durchsage meldet pünktliche Abfahrt. Bitte stellen Sie Ihre Uhr auf Bahnzeit.
+Ergebnis: Ankunft bestätigt. Für die Uhrzeit fragen Sie bitte jemanden mit Armbanduhr.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 1 und 2 haben beide Count 4 und sind voll. B an W/4 belegt (0,4), zugleich die einzige Zelle der unteren Zeile.
 
 ### S1-02-01-01 · Bahnsteig wegen Bauarbeiten verkürzt
 
-Status: Bitte gehen Sie bis zur Markierung. Der Zug hält noch am alten Ende.
+Status: Bitte warten Sie am offenen Teil des Bahnsteigs. Der Lageplan zeigt noch die volle Länge.
 
-Ergebnis: Die Türen öffnen sich am Bahnsteig. Ihr Rollkoffer benötigt keinen Bauhelm mehr.
+Ergebnis: Alle sind mitgekommen. Auf dem neuen Lageplan endet der nutzbare Bahnsteig endlich am Bauzaun.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 hat Count 5 und ist voll. Zeilen 2, 3 und 4 haben je Count 1, weshalb sie außerhalb dieser Spalte leer bleiben.
 
@@ -400,7 +400,7 @@ Ergebnis: Die Türen öffnen sich am Bahnsteig. Ihr Rollkoffer benötigt keinen 
 
 Status: Der Eingang ist gesperrt. Bitte betreten Sie den Bahnhof durch den Ausgang.
 
-Ergebnis: Sie sitzen im Zug. Der Ausgang hat seine Aufgabe als Eingang erfüllt.
+Ergebnis: Alle sind mitgekommen. Am Ziel darf der Ausgang wieder Ausgang heißen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 hat Count 5 bei fünf Spalten. Alle fünf unteren Felder sind sicher belegt.
 
@@ -408,7 +408,7 @@ Ergebnis: Sie sitzen im Zug. Der Ausgang hat seine Aufgabe als Eingang erfüllt.
 
 Status: Die Durchsage erklärt den Baulärm. Verständlich bleibt nur der Presslufthammer.
 
-Ergebnis: Sie hören die Türen schließen. Zum ersten Mal heute übertönt etwas den Presslufthammer.
+Ergebnis: Am Ziel war die Durchsage gut zu verstehen. Der Presslufthammer ist am Startbahnhof geblieben.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 0 und 1 haben Count 0 und bleiben leer. Spalte 3 ist mit Count 5 vollständig belegt.
 
@@ -416,7 +416,7 @@ Ergebnis: Sie hören die Türen schließen. Zum ersten Mal heute übertönt etwa
 
 Status: Der Ersatzbus steht im Stau. Der Fahrplan setzt eine freie Straße voraus.
 
-Ergebnis: Am Zugfenster zieht die stehende Autoschlange vorbei. Das letzte Auto war vorhin noch das erste.
+Ergebnis: Die Fahrgäste sind mit der Bahn angekommen. Der leere Ersatzbus steht immer noch im Stau.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 hat Count 0 und ist leer; Zeile 1 hat Count 5 und ist voll. Beide Grenzen sind unmittelbar aus den Randzahlen sicher.
 
@@ -424,23 +424,23 @@ Ergebnis: Am Zugfenster zieht die stehende Autoschlange vorbei. Das letzte Auto 
 
 Status: Am Bauzaun hängt der neue Termin. Ein Radiergummi hängt daneben.
 
-Ergebnis: Auf der Tafel steht eine Abfahrt statt eines Bautermins. Radieren ist nicht mehr nötig.
+Ergebnis: Die erste Fahrt ist geschafft. Den Radiergummi bekommt die nächste Baustelle.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 3 ist mit Count 5 voll; Zeilen 0 und 1 sind bei Count 0 leer. Die sichere Querbelegung liegt somit unter den leeren Reihen.
 
-### S1-02-01-06 · Aufzug hinter dem Bauzaun
+### S1-02-01-06 · Stufenloser Zugang über die Treppe
 
 Status: Der Aufzug ist in Betrieb. Sie erreichen ihn ausschließlich über die Treppe.
 
-Ergebnis: Sie erreichen den Zug ohne Treppe. Der Aufzug zählt wieder als Aufzug.
+Ergebnis: Die Züge fahren. Der versprochene stufenlose Weg zum Aufzug fehlt weiter.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 2 hat Count 5 und ist voll. Sie kreuzt die ebenfalls vollen Spalten 3 und 4; die Formen an den Schnittstellen bleiben offen.
 
-### S1-02-01-07 · Nachtarbeiten bis Montagmittag
+### S1-02-01-07 · Nachtarbeiten bis in den Mittag
 
-Status: Die Arbeiten finden nur nachts statt. Montag bleibt deshalb bis 14 Uhr dunkel.
+Status: „Nächtliche Bauarbeiten“ steht am Zaun. Der Presslufthammer läuft noch in der Mittagspause.
 
-Ergebnis: Tageslicht fällt ins fahrende Abteil. Damit ist auch die dreitägige Nacht abgeschlossen.
+Ergebnis: Die Strecke ist wieder frei. Die Anwohner können den entgangenen Schlaf jetzt auch nachts nachholen.
 
 **INTERN · Einstieg:** Nullbasiert: B an N/1 belegt (1,0). Zeile 0 fordert Count 1, ihre übrigen vier Zellen sind deshalb leer.
 
@@ -448,23 +448,23 @@ Ergebnis: Tageslicht fällt ins fahrende Abteil. Damit ist auch die dreitägige 
 
 Status: Ihr Zug hält am Ersatzbahnsteig. Die Anfahrt dorthin erfordert einen Zug.
 
-Ergebnis: Ihr Zug hält wieder hier. Für die Anreise zum Zug genügt nun ein Bahnhof.
+Ergebnis: Der Zug fährt wieder ab hier. Sie brauchen für die Anreise zum Bahnhof keine eigene Fahrkarte mehr.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 ist bei Count 5 voll, Zeile 1 bei Count 5 ebenfalls. Die beiden sicheren Belegungsachsen kreuzen sich in (0,1).
 
 ### S1-02-01-09 · Bahnsteig hinter neuer Sichtschutzwand
 
-Status: Die Sichtschutzwand ist fertig. Der Zug dahinter gilt als ausgefallen.
+Status: Hinter der neuen Sichtschutzwand liegt der Bahnsteig. Der Wegweiser ist ebenfalls dahinter.
 
-Ergebnis: Die Wand ist weg. Der Zug fährt und wird wieder als vorhanden geführt.
+Ergebnis: Der Zugang ist wieder ausgeschildert. Diesmal hängt der Pfeil auf der Straßenseite.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 1 ist mit Count 5 vollständig belegt. Die sichere senkrechte Achse bleibt trotz A an N/3 und B an W/3 erforderlich.
 
 ### S1-02-01-10 · Umleitung zurück zum Start
 
-Status: Bitte folgen Sie den gelben Pfeilen. Ihr Rundweg ersetzt heute die Abfahrt.
+Status: Die gelben Pfeile führen einmal um den Bahnhof. Der letzte zeigt wieder auf den ersten.
 
-Ergebnis: Sie steigen ein. Der gelbe Pfeil zeigt immer noch zurück zum Eingang.
+Ergebnis: Ein Pendler hat den Weg zum Bahnsteig mit Kreide markiert. Alle haben den Zug erreicht.
 
 **INTERN · Einstieg:** Nullbasiert: B an W/0 erzwingt (0,0). Zeile 0 hat Count 1, daher bleiben ihre anderen vier Felder leer.
 
@@ -472,23 +472,23 @@ Ergebnis: Sie steigen ein. Der gelbe Pfeil zeigt immer noch zurück zum Eingang.
 
 Status: Der Termin steht am Bauzaun. Der Kalender muss sich dem Baufortschritt anpassen.
 
-Ergebnis: Die Pressestelle bestätigt die Abfahrt am 1. März. Der 31. Februar gilt als eingehalten.
+Ergebnis: Die Strecke ist offen. Der 31. Februar bleibt der Bahn als Reservetermin erhalten.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 ist bei Count 5 voll. A an N/0 fixiert den Nordport von (0,0) innerhalb dieser sicheren Querbelegung.
 
-### S1-02-01-12 · 100 Jahre am provisorischen Bahnsteig
+### S1-02-01-12 · Hundert Jahre Behelfsbahnsteig
 
 Status: Der Holzbahnsteig wird 100. Die Festrede kündigt den baldigen Baubeginn an.
 
-Ergebnis: Mit der ersten Abfahrt endet auch der Mietvertrag der Taube. Er lief seit 100 Jahren.
+Ergebnis: Die Festgäste konnten mit dem Zug anreisen. Der Behelfsbahnsteig bleibt vorerst für weitere Jubiläen stehen.
 
 **INTERN · Einstieg:** Nullbasiert: B an N/3 belegt (3,0), die einzige Zelle von Zeile 0. Zeile 1 fordert ebenfalls nur eine Belegung; deren Position folgt erst aus weiteren Schlüssen.
 
 ### S1-02-02-01 · Warten am roten Signal
 
-Status: Ihr Zug wartet am Signal. Die grüne Welle gilt für die Gegenrichtung.
+Status: Ihr Zug wartet vor Rot. Aus der Gegenrichtung kommt schon der dritte Zug vorbei.
 
-Ergebnis: Die Pendler stehen zur Abfahrt auf. Diesmal nicht, um sich die Beine zu vertreten.
+Ergebnis: Auch aus dieser Richtung ist wieder ein Zug angekommen. Am anderen Bahnsteig hatte man schon aufgehört zu zählen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 5 und ist vollständig belegt. Die Formen lassen sich aus dieser Belegung allein noch nicht festlegen.
 
@@ -496,7 +496,7 @@ Ergebnis: Die Pendler stehen zur Abfahrt auf. Diesmal nicht, um sich die Beine z
 
 Status: Gleis 2 endet am Bauzaun. Nur der Fahrplan führt weiter.
 
-Ergebnis: Die Strecke ist frei. Der Fahrplan hat wieder Kontakt zu den Schienen.
+Ergebnis: Die Lücke ist geschlossen. Was bisher nur im Fahrplan stand, fährt jetzt auch.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 1 hat Count 5 und ist voll; Zeile 4 hat Count 0 und ist leer. Beide Aussagen liefern unabhängige sichere Belegungen.
 
@@ -504,7 +504,7 @@ Ergebnis: Die Strecke ist frei. Der Fahrplan hat wieder Kontakt zu den Schienen.
 
 Status: Der Gegenzug wird abgewartet. Ihr Kaffee erreicht zuerst Raumtemperatur.
 
-Ergebnis: Ihr Kaffee schwappt beim Anfahren. Diese Form der Unruhe ist ausdrücklich erwünscht.
+Ergebnis: Der Zug ist am Ziel. Dem Kaffee hat die Wartezeit vor dem Gegenzug weniger gutgetan.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 0; alle fünf oberen Felder bleiben leer. Die Belegung muss in den unteren vier Zeilen liegen.
 
@@ -512,39 +512,39 @@ Ergebnis: Ihr Kaffee schwappt beim Anfahren. Diese Form der Unruhe ist ausdrück
 
 Status: Ihr Zug fährt gegenüber. Der direkte Weg führt über 48 Stufen.
 
-Ergebnis: Sie sitzen im Zug. Die Treppe zählt nicht mehr zur heutigen Strecke.
+Ergebnis: Alle haben den Zug erreicht. Die 48 Stufen wurden unter „kurzer Fußweg“ verbucht.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 2 ist mit Count 5 voll. Sie belegt bereits die einzige geforderte Zelle von Zeile 2; deren übrige Felder sind leer.
 
-### S1-02-02-05 · Bus statt zweitem Gleis
+### S1-02-02-05 · Engpass auf Schiene und Straße
 
-Status: Der Ersatzbus steht im Stau. Auch auf der Straße reicht eine Spur.
+Status: Der Ersatzbus sollte den Engpass umfahren. Jetzt wartet er mit den anderen Autos vor der Baustelle.
 
-Ergebnis: Das zweite Gleis ist frei. Ihr Zug passiert den Engpass vor der nächsten Grünphase.
+Ergebnis: Auf der Schiene ging es wieder weiter. Den Stau überlassen wir dem Verkehrsfunk.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 3 und 4 haben Count 5 und sind voll. A an N/4 fixiert zunächst den Nordport der Zelle (4,0), nicht ohne weitere Schlüsse deren gesamte Form.
 
 ### S1-02-02-06 · Kurzzug am vollen Bahnsteig
 
-Status: Heute fahren nur drei Wagen. Der Bahnsteig bleibt in voller Länge besetzt.
+Status: Für die nächste Fahrt ist ein kurzer Zug angekündigt. Am Bahnsteig wartet die übliche Menschenmenge.
 
-Ergebnis: Der Kurzzug fährt. Die Durchsage bedankt sich für das platzsparende Reisen.
+Ergebnis: Am Ziel wird es wieder geräumig. Heute kam das bequemste Stück der Reise nach dem Aussteigen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 3 und Zeile 0 sind bei Count 5 voll. Die gekreuzten Belegungsanker legen noch keine vollständigen Gleisformen fest.
 
-### S1-02-02-07 · Anschluss fährt ohne Zubringer
+### S1-02-02-07 · Anschluss ohne Wartezeit
 
-Status: Ihr Anschluss fährt pünktlich ab. Ihr Zug wartet noch vor derselben Weiche.
+Status: Der Anschluss soll abfahren, sobald unser Zug zu sehen ist. Bis zum Bahnsteig fehlt dann noch ein Stück.
 
-Ergebnis: Beide Züge stehen am Bahnsteig. Der Anschluss ist diesmal mehr als ein Wort.
+Ergebnis: Der Zug ist angekommen. Für die nächste Fahrt bitten die Pendler um eine Umstiegszeit, in der man auch aussteigen kann.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 1 ist mit Count 5 voll. Spalten 3 und 4 haben Count 0 und bleiben leer; die untere Einserzeile ist damit auf Spalte 1 festgelegt.
 
-### S1-02-02-08 · Rückfahrt nur auf der Anzeige
+### S1-02-02-08 · Rückfahrt schon vor der Hinfahrt
 
-Status: Am Endbahnhof bleibt der Zug stehen. Zurück fährt nur die Anzeige.
+Status: Der Zug steht noch am Ausgangsbahnhof. Die Auskunft bietet schon die Rückfahrt an.
 
-Ergebnis: Die Rückfahrt beginnt. Auch die Räder nehmen daran teil.
+Ergebnis: Jetzt sind die Pendler am Ziel. Zum ersten Mal heute ist die Auskunft über die Rückfahrt für sie brauchbar.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 haben jeweils Count 5. Beide sind vollständig belegt, obwohl ihre konkreten Formen noch bestimmt werden müssen.
 
@@ -552,7 +552,7 @@ Ergebnis: Die Rückfahrt beginnt. Auch die Räder nehmen daran teil.
 
 Status: Am Engpass gibt es keine Verspätung mehr. Die Bahnhofsuhr wurde abgedeckt.
 
-Ergebnis: Zur Abfahrt fällt das Tuch von der Uhr. Die Verspätung bleibt darunter.
+Ergebnis: Der Zug ist angekommen. Für die nächste Befragung zur Wartezeit lassen Sie bitte Ihre Armbanduhren zu Hause.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 4 haben Count 0 und bleiben leer. Die drei mittleren Zeilen enthalten sämtliche Gleisfelder.
 
@@ -560,7 +560,7 @@ Ergebnis: Zur Abfahrt fällt das Tuch von der Uhr. Die Verspätung bleibt darunt
 
 Status: Die Durchsage meldet zwei freie Gleise. Eines davon liegt nur auf dem Bauplan.
 
-Ergebnis: Laut Durchsage fahren Sie jetzt auf echten Schienen. Der Bauplan bleibt unbefahren.
+Ergebnis: Für die Fahrt hat ein Gleis genügt. Das zweite lassen wir vorläufig auf dem Papier.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 5 und ist voll. A an W/0 legt am linken Feld (0,0) den Westport fest.
 
@@ -568,7 +568,7 @@ Ergebnis: Laut Durchsage fahren Sie jetzt auf echten Schienen. Der Bauplan bleib
 
 Status: Der Bauzaun nennt morgen als Bauende. Der Termin wird täglich erneuert.
 
-Ergebnis: Der Bauzaun ist weg. Das Schild mit dem Bauende hat seinen ersten Arbeitstag.
+Ergebnis: Die Strecke ist frei. Das Schild mit der Aufschrift „Morgen“ kann gleich zur nächsten Baustelle.
 
 **INTERN · Einstieg:** Nullbasiert: A an S/4 belegt (4,4). Zeile 4 hat Count 1 und ist damit vollständig erfüllt; die anderen vier unteren Felder sind leer.
 
@@ -576,7 +576,7 @@ Ergebnis: Der Bauzaun ist weg. Das Schild mit dem Bauende hat seinen ersten Arbe
 
 Status: Das zweite Gleis wurde entfernt. So kann dort kein Zug mehr zu spät kommen.
 
-Ergebnis: Die Pressestelle meldet pünktliche Abfahrt. Das entfernte Gleis bleibt Spitzenreiter.
+Ergebnis: Auf dem verbliebenen Gleis ist die erste Verbindung geschafft. Für das abgebaute meldet die Statistik null Verspätungen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 4 hat Count 0 und bleibt leer. Der Nordanschluss B an N/3 liegt direkt links davon; östliche Fortsetzungen aus Spalte 3 sind ausgeschlossen.
 
@@ -584,7 +584,7 @@ Ergebnis: Die Pressestelle meldet pünktliche Abfahrt. Das entfernte Gleis bleib
 
 Status: Der Zug wartet vor der Baustelle. Die Freigabe hat noch keinen Termin.
 
-Ergebnis: Am Fenster sehen Sie die Baustelle vorbeiziehen. Sie hat nun Verspätung, nicht Sie.
+Ergebnis: Die Freigabe ist da. Wer jetzt noch vor der Baustelle steht, hat dort seinen Arbeitsplatz.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 hat Count 0 und bleibt leer. Die vier oberen Zeilen enthalten sämtliche Gleisfelder.
 
@@ -592,23 +592,23 @@ Ergebnis: Am Fenster sehen Sie die Baustelle vorbeiziehen. Sie hat nun Verspätu
 
 Status: Die Türen bleiben geschlossen. Damit gilt die Abfahrt als begonnen.
 
-Ergebnis: Wir rollen tatsächlich. Das Schließen der Türen hatte diesmal einen Zweck.
+Ergebnis: Die Ankunft ist bestätigt. Fürs Aussteigen bitten wir diesmal um offene Türen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 hat Count 5 und ist vollständig belegt. Die Zeile darüber fordert zwei weitere Zellen, deren Lage noch offen ist.
 
-### S1-02-03-03 · Rückruf aus dem Stellwerk ausstehend
+### S1-02-03-03 · Warten auf den Rückruf
 
-Status: Das Stellwerk bittet um Geduld. Ihr Anschluss bittet nicht und fährt.
+Status: Die Freigabe soll telefonisch kommen. Das Stellwerk hat unsere Nummer vorsorglich ein zweites Mal notiert.
 
-Ergebnis: Die Fahrt geht weiter. Am nächsten Bahnsteig wartet tatsächlich noch ein Zug.
+Ergebnis: Der Rückruf kam. Der Zug konnte durch. Das Stellwerk hat unsere Nummer für das nächste Mal behalten.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 4 hat Count 5 und ist voll. Sie ist der einzige öffentliche Vollanker; die übrigen Randzahlen müssen miteinander kombiniert werden.
 
-### S1-02-03-04 · Abfahrt in einer dauerhaften Minute
+### S1-02-03-04 · Abfahrt in einer Minute
 
-Status: Die Tafel zeigt noch eine Minute. Diese Angabe gilt seit einer Stunde.
+Status: Noch eine Minute bis zur Abfahrt. Diese Angabe gilt seit einer Stunde.
 
-Ergebnis: Die Anzeige springt auf null. Der Zug bewegt sich mit. Bitte nicht erschrecken.
+Ergebnis: Die Fahrgäste sind angekommen. Ihre letzte Minute am Bahnsteig war länger als die ganze Fahrt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 4 hat Count 0 und ist leer. B an N/3 belegt (3,0) und erfüllt Count 1 von Spalte 3; deren übrige Felder bleiben leer.
 
@@ -616,55 +616,55 @@ Ergebnis: Die Anzeige springt auf null. Der Zug bewegt sich mit. Bitte nicht ers
 
 Status: Die nächste Durchsage folgt in Kürze. Sie ersetzt die nächste Fahrt.
 
-Ergebnis: Aus dem Lautsprecher kommt nichts mehr. Dafür fährt der Zug. Ein fairer Tausch.
+Ergebnis: Zum ersten Mal seit drei Durchsagen gab es etwas Neues zu melden. Der Zug ist angekommen.
 
 **INTERN · Einstieg:** Nullbasiert: B an N/1 belegt (1,0). Da Zeile 0 nur Count 1 hat, sind ihre anderen vier Felder leer.
 
-### S1-02-03-06 · Freigabe am falschen Bauzaun
+### S1-02-03-06 · Freigabe für ein stillgelegtes Gleis
 
 Status: Die Freigabe hängt am Bauzaun. Sie gilt für das abgerissene Gleis.
 
-Ergebnis: Ihr Zugbegleiter bestätigt die Abfahrt. Die Erlaubnis gilt erstmals für vorhandene Schienen.
+Ergebnis: Die Strecke ist in Betrieb. Diesmal galt die Freigabe einem Gleis, auf dem noch Züge fahren.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 0 und bleibt auch im nun sechs Spalten breiten Raster leer. Die drei Fünferzeilen darunter sind nicht vollständig belegt.
 
 ### S1-02-03-07 · Kaffee kalt vor dem roten Signal
 
-Status: Vor dem roten Signal wird Ihr Kaffee kalt. Das Bordbistro verkauft ihn jetzt als Sommergetränk.
+Status: Vor dem roten Signal wird Ihr Kaffee kalt. Für das nächste Mal empfiehlt der Kiosk eine Thermoskanne.
 
-Ergebnis: Der Zug fährt. Beim nächsten Becher reicht es wieder für warmen Kaffee.
+Ergebnis: Die Fahrgäste sind da. Eine Thermoskanne gilt auf dieser Strecke weiterhin als vernünftige Anschaffung.
 
 **INTERN · Einstieg:** Nullbasiert: B an N/0 erzwingt (0,0). Spalte 0 hat Count 1, weshalb ihre anderen vier Zellen leer bleiben.
 
-### S1-02-03-08 · Ersatzbus wartet auf das Stellwerk
+### S1-02-03-08 · Ersatzbus im Stau
 
-Status: Der Bus steht vor dem Bahnhof. Er übernimmt auch die Wartezeit des Zuges.
+Status: Der Bus steht vor dem Bahnhof im Stau. Er übernimmt auch die Wartezeit des Zuges.
 
-Ergebnis: Die Verbindung steht. Sie fahren wieder auf Schienen. Der Bus hat Feierabend.
+Ergebnis: Die Pendler sind mit dem Zug angekommen. Den Ersatzbus holt der Betrieb ab, sobald sich der Stau auflöst.
 
 **INTERN · Einstieg:** Nullbasiert: B an N/4 belegt (4,0), die einzige Zelle der oberen Zeile. Spalte 5 hat Count 0 und bleibt vollständig leer.
 
 ### S1-02-03-09 · Grüner Zettel am roten Signal
 
-Status: Am Signal hängt ein grüner Zettel. Das Rot ist damit schriftlich behoben.
+Status: Das Signal zeigt Rot. Laut Reparaturbericht leuchtet es grün. Der Bericht hängt seit heute am Mast.
 
-Ergebnis: Auf der Tafel steht freie Fahrt. Die Lampe teilt erstmals die Meinung des Zettels.
+Ergebnis: Die Strecke ist frei. Den grünen Zettel hätten wir gern zurück, für die Akte.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 sind mit Count 6 vollständig belegt. Spalte 5 ist bei Höhe 5 und Count 5 ebenfalls voll.
 
-### S1-02-03-10 · Antwort für einen ausgemusterten Zug
+### S1-02-03-10 · Abfahrtserlaubnis fürs Museum
 
-Status: Die Antwort liegt am Bahnsteig. Der zugehörige Zug steht jetzt im Museum.
+Status: Die Abfahrt ist genehmigt. Der Zug, für den sie beantragt wurde, steht inzwischen im Museum.
 
-Ergebnis: Ein heutiger Zug fährt los. Die Pressestelle spricht von beschleunigter Bearbeitung.
+Ergebnis: Die Strecke ist wieder in Betrieb. Das Museum darf sein Ausstellungsstück behalten.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 ist mit Count 6 vollständig belegt. Dieser Bodenanker ist sicher, obwohl Zeile 3 mit Count 5 eine Lücke enthalten muss.
 
-### S1-02-03-11 · Sofortige Abfahrt ab 2041
+### S1-02-03-11 · Sofortmaßnahme für 2041
 
-Status: Die Freigabe gilt ab 2041. Der Aushang nennt das eine Sofortmaßnahme.
+Status: Für die sofortige Freigabe fehlt eine Unterschrift. Der nächste Sitzungstermin ist 2041.
 
-Ergebnis: Die Fahrt beginnt noch in diesem Jahr. Am Bahnsteig werden die Kalender geprüft.
+Ergebnis: Die erste Fahrt ist geschafft. Bis 2041 bleibt reichlich Zeit für die Eröffnungsfeier.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 1 und 2 haben bei Höhe 5 jeweils Count 5. Beide sind vollständig belegt und liefern sichere senkrechte Anker.
 
@@ -672,15 +672,15 @@ Ergebnis: Die Fahrt beginnt noch in diesem Jahr. Am Bahnsteig werden die Kalende
 
 Status: Der Zug darf weiterfahren. Die Erlaubnis erlischt, sobald er sich bewegt.
 
-Ergebnis: Die Räder rollen. Das grüne Signal hat auch aus dem Rückfenster Bestand.
+Ergebnis: Die neue Freigabe gilt bis zum Ziel. Diesmal hat sie die Abfahrt überstanden.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 ist mit Count 5 voll. A an W/4 fixiert den Westport im unteren Feld (0,4); die weiteren Formen sind noch offen.
 
 ### S1-02-04-01 · Zugang zu Gleis 2 hinter dem Bauzaun
 
-Status: Gleis 2 liegt hinter dem Bauzaun. Der Fahrplan steht noch davor.
+Status: Gleis 2 ist abgesperrt. Davor hängt der Fahrplan, damit wenigstens die Abfahrtszeiten zugänglich sind.
 
-Ergebnis: Sie sind am richtigen Bahnsteig. Der Zug hält tatsächlich dort.
+Ergebnis: Die Strecke ist wieder offen. Die Fahrgäste mussten sich heute nicht mit der Lektüre des Fahrplans begnügen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 4 hat bei Breite 6 Count 6 und ist vollständig belegt. Die zwei Fünferzeilen weiter oben benötigen dagegen je eine freie Zelle.
 
@@ -688,7 +688,7 @@ Ergebnis: Sie sind am richtigen Bahnsteig. Der Zug hält tatsächlich dort.
 
 Status: Bitte folgen Sie der Umleitung. Der erste Pfeil steht am Ziel.
 
-Ergebnis: Der Anschluss ist erreicht. Das Schild bestätigt Ihre Ankunft im Nachhinein.
+Ergebnis: Die Pendler haben den Weg gefunden. Der erste Wegweiser hat ihnen zumindest die Ankunft bestätigt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 5 ist mit Count 5 voll. Die Zeilen 2, 3 und 4 haben Count 1 und bleiben deshalb außerhalb dieser Spalte leer.
 
@@ -696,15 +696,15 @@ Ergebnis: Der Anschluss ist erreicht. Das Schild bestätigt Ihre Ankunft im Nach
 
 Status: Zum Anschluss nehmen Sie die Treppe. Stufenlos ist nur der Lageplan.
 
-Ergebnis: Sie rollen den Koffer in den Wagen. Heute hört man die Rollen bis zur Tür.
+Ergebnis: Am Ziel lässt sich der Koffer wieder rollen. Im Treppenhaus war er vor allem Gepäck.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0, 1 und 2 haben Count 0 und bleiben leer. Sämtliche Gleisfelder müssen in den beiden unteren Zeilen liegen.
 
 ### S1-02-04-04 · Gleiswechsel während der Durchsage
 
-Status: Ihr Zug hält jetzt an Gleis 4. Die Durchsage ist noch auf Gleis 3.
+Status: Die Durchsage nennt Gleis 3. Noch während sie läuft, wird die Abfahrt auf Gleis 4 verlegt.
 
-Ergebnis: Die Türen schließen hinter Ihnen. Die Durchsage darf nun in Ruhe nachkommen.
+Ergebnis: Alle sind mitgekommen. Die berichtigte Ansage können wir uns bis zur nächsten Gleisänderung aufheben.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 3 hat Count 6 und ist vollständig belegt. Sie liefert einen sicheren Queranker über die gesamte Rasterbreite.
 
@@ -712,15 +712,15 @@ Ergebnis: Die Türen schließen hinter Ihnen. Die Durchsage darf nun in Ruhe nac
 
 Status: Der Fußweg dauert zwölf Minuten. Zum Umstieg bleiben Ihnen drei.
 
-Ergebnis: Der Anschluss wurde erreicht. Neun Minuten gelten damit als eingespart.
+Ergebnis: Die Fahrgäste sind da. Die zwölf Minuten Fußweg sollen jetzt auch im Fahrplan zwölf Minuten dauern.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 3 und 4 haben Count 6 und sind beide voll. A an W/4 und B an E/1 liegen über verschiedene Höhen verteilt.
 
-### S1-02-04-06 · Umstieg mit Umweg durch die Bahnhofshalle
+### S1-02-04-06 · Umweg durch die Bahnhofshalle
 
-Status: Der Weg führt erneut am Kiosk vorbei. Ihr Kaffee gilt noch als derselbe.
+Status: Der Umstieg führt zweimal am Kiosk vorbei. Beim zweiten Mal fragt der Verkäufer: „Noch einen Kaffee?“
 
-Ergebnis: Sie sitzen im Anschlusszug. Der Kaffee hat die Hallenrundfahrt ebenfalls beendet.
+Ergebnis: Am Kiosk wurde vorgeschlagen, für Stammkunden auch Umstiege abzustempeln.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 6 und ist voll. Spalte 4 ist bei Höhe 5 mit Count 5 voll; beide sicheren Achsen kreuzen sich in (4,0).
 
@@ -728,7 +728,7 @@ Ergebnis: Sie sitzen im Anschlusszug. Der Kaffee hat die Hallenrundfahrt ebenfal
 
 Status: Die neue Gleisnummer steht auf dem Boden. Bei Regen gilt wieder die alte.
 
-Ergebnis: Am richtigen Gleis fahren Sie ab. Eine Taube übernimmt den Regenschutz für die Kreide.
+Ergebnis: Alle sind mitgekommen. Für die nächste Fahrt hoffen wir auf trockenes Wetter oder wasserfeste Kreide.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 2 hat Count 5 und ist voll. Die sichere senkrechte Belegung umfasst alle fünf Zeilen; die kurvenreiche Verbindung folgt erst aus weiteren Schlüssen.
 
@@ -736,7 +736,7 @@ Ergebnis: Am richtigen Gleis fahren Sie ab. Eine Taube übernimmt den Regenschut
 
 Status: Der Aushang zeigt den Weg zum Anschluss. Gültig ist er ab 2042.
 
-Ergebnis: Sie haben den Zug erreicht. Laut Aushang liegen Sie sechzehn Jahre vor dem Plan.
+Ergebnis: Den Bahnsteig haben die Pendler ohne Lageplan gefunden. Wer 2042 hier umsteigt, hat es leichter.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 0 und 5 haben Count 0 und bleiben leer. Spalten 3 und 4 haben Count 5 und sind vollständig belegt.
 
@@ -744,15 +744,15 @@ Ergebnis: Sie haben den Zug erreicht. Laut Aushang liegen Sie sechzehn Jahre vor
 
 Status: Der Gang ist nur auf halber Länge gesperrt. Diese Hälfte liegt in der Mitte.
 
-Ergebnis: Ihr Rollkoffer rollt in den Wagen. Die Abfahrt erfolgt noch im Jahr des Umwegs.
+Ergebnis: Auf dem Weg zum Zug haben die Pendler beide offenen Enden des gesperrten Gangs kennengelernt.
 
 **INTERN · Einstieg:** Nullbasiert: B an S/2 belegt (2,4). Zeile 4 hat Count 1, deshalb bleiben ihre anderen fünf Felder leer.
 
 ### S1-02-04-10 · Ersatzbus an Gleis 6 angekündigt
 
-Status: Die Tafel kündigt den Bus an Gleis 6 an. Die Straße ist noch nicht bestellt.
+Status: Der Ersatzbus ist an Gleis 6 angekündigt. Die nächste Straße endet am Bahnhofsvorplatz.
 
-Ergebnis: Der Zug steht auf Gleis 6. Für die Straße muss heute niemand den Bahnsteig aufreißen.
+Ergebnis: Auf Gleis 6 fährt wieder ein Zug. Dafür ist der Bahnsteig auch deutlich besser geeignet.
 
 **INTERN · Einstieg:** Nullbasiert: Spalten 0 und 1 sind bei Count 5 voll; Spalte 5 hat Count 0 und bleibt leer. Das begrenzt die große sichere Belegungsfläche.
 
@@ -760,39 +760,39 @@ Ergebnis: Der Zug steht auf Gleis 6. Für die Straße muss heute niemand den Bah
 
 Status: Bitte nutzen Sie den provisorischen Steg. Er wird nächstes Jahr hundert.
 
-Ergebnis: Der Steg hat Sie zum Zug gebracht. Seine befristete Nutzung geht ins zweite Jahrhundert.
+Ergebnis: Für die Anreise zum hundertsten Geburtstag des Behelfsstegs empfiehlt die Auskunft denselben Weg.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 2 hat Count 6 und ist vollständig belegt. Der sichere Queranker verbindet in der weiteren Herleitung die getrennten Randgebiete.
 
 ### S1-02-04-12 · Anschlussbahnsteig hinter neuer Wand
 
-Status: Der Anschluss wartet hinter der Wand. Die Tür folgt im nächsten Bauabschnitt.
+Status: Vor dem Zugang zum Anschlussbahnsteig steht eine neue Wand. Die Tür folgt im nächsten Bauabschnitt.
 
-Ergebnis: Die Tür ist eingebaut, der Zug fährt. Der Umstieg gilt nun auch baulich als vorgesehen.
+Ergebnis: Im Bauzaun daneben ist jetzt ein Durchgang offen. Bis die Tür kommt, erreichen die Pendler so ihr Gleis.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 3 und 4 haben jeweils Count 6 und sind voll. Die breite sichere Fläche bestimmt noch nicht die 19 Kurven des vollständigen Wegs.
 
 ### S1-03-01-01 · Halt am Ortsbahnhof entfällt
 
-Status: Der Zug hält erst im Nachbarort. Ihr Ziel bleibt hier.
+Status: Der Zug hält erst im Nachbarort. Der Fußweg zurück steht im Fahrplan unter „Anschluss“.
 
 Ergebnis: Sie steigen am richtigen Bahnhof aus. Der Rückweg vom Nachbarort entfällt.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 5 haben Count 0 und bleiben leer. Die vier mittleren Zeilen enthalten alle geforderten Gleisfelder.
 
-### S1-03-01-02 · Abfahrt ohne Einstieg
+### S1-03-01-02 · Einsteigen heute nicht vorgesehen
 
-Status: Die Tafel meldet eine Abfahrt. Eine Ankunft war nicht vorgesehen.
+Status: Am Bahnsteig ist nur Ausstieg vorgesehen. Die Wartenden haben vorsorglich alle eine Fahrkarte gekauft.
 
-Ergebnis: Die Tafel zeigt denselben Zug nun mit Halt. Sie dürfen tatsächlich mitfahren.
+Ergebnis: Die Pendler durften mitfahren. Für die Fahrt zurück behalten sie den Aushang vorsichtshalber im Auge.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 ist bei Breite 6 und Count 6 voll. Zeilen 3, 4 und 5 bleiben bei Count 0 leer.
 
 ### S1-03-01-03 · Durchsage nach dem ausgelassenen Halt
 
-Status: Der Lautsprecher kündigt den entfallenen Halt an. Ihr Ort ist schon hinter uns.
+Status: Die Ansage meldet, dass der Zug heute durchfährt. Den betreffenden Bahnhof sehen wir schon durchs Rückfenster.
 
-Ergebnis: Die Ansage nennt Ihren Bahnhof vor der Ankunft. Diesmal bleibt Zeit zum Aussteigen.
+Ergebnis: Auf Ihrer Strecke wird wieder gehalten. Diesmal waren die Türen vor der Abschiedsdurchsage offen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 hat bei Höhe 6 Count 6 und ist voll. A an N/4 liegt rechts davon; seine Lage hebt den linken Vollanker nicht auf.
 
@@ -804,33 +804,33 @@ Ergebnis: Die Türen gehen auf. Der Aufenthalt gilt heute auch für Sie.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 5 hat Count 6 und ist vollständig belegt. Der sichere Queranker liegt unten, während B an N/4 die obere Eintrittszelle (4,0) erzwingt.
 
-### S1-03-01-05 · Ersatzbus ab dem nächsten Bahnhof
+### S1-03-01-05 · Ersatzbus jenseits der Baustelle
 
-Status: Der Aushang nennt einen Ersatzbus. Er startet dort, wo Sie nicht aussteigen konnten.
+Status: Der Ersatzbus für den gesperrten Abschnitt fährt am anderen Ende der Baustelle ab.
 
-Ergebnis: Der Ersatzbus darf leer bleiben. Sie können wieder am eigenen Bahnhof aussteigen.
+Ergebnis: Die Bahn fährt wieder durch. Wie man zur Ersatzhaltestelle hätte kommen sollen, bleibt offen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 5 hat Count 6 und ist voll. Alle sechs Belegungen des unteren Querbands sind sicher, ihre Formen bleiben zunächst offen.
 
 ### S1-03-01-06 · Bahnhof wegen Baustelle ausgelassen
 
-Status: Am Zaun steht „Fertig im Mai“. Der Mai hat keine Jahreszahl.
+Status: Am Zaun steht „Fertig im Mai“. Eine Jahreszahl fehlt.
 
-Ergebnis: Der Bauzaun ist weg, der Zug hält. Die Pressestelle erklärt den Mai für eingetreten.
+Ergebnis: Der Bauzaun ist weg, der Zug hält. Die Jahreszahl muss niemand mehr ergänzen.
 
 **INTERN · Einstieg:** Nullbasiert: B an S/3 belegt (3,5). Zeile 5 fordert nur ein Gleisfeld; ihre übrigen fünf Felder bleiben leer.
 
 ### S1-03-01-07 · Haltwunsch ohne Halt
 
-Status: Die Taste bestätigt Ihren Haltwunsch. Er wird bis zur Endstation gespeichert.
+Status: Der Halt ist angemeldet. In der Auskunft steht er noch unter Sonderwünsche.
 
-Ergebnis: Auf Ihren Tastendruck folgt ein Halt. Die Bestätigung besteht diesmal aus offenen Türen.
+Ergebnis: Die Türen öffnen sich am gewünschten Halt. Eine schriftliche Begründung fürs Aussteigen war überflüssig.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 3 hat Count 6 und ist vollständig belegt. Der sichere Queranker reicht über das gesamte Raster und muss mit den Endpunktgebieten zusammenpassen.
 
 ### S1-03-01-08 · Bahnhof von der Tafel gestrichen
 
-Status: Ihr Bahnhof fehlt auf der Tafel. Damit sind wir an keinem Halt vorbeigefahren.
+Status: Ihr Bahnhof fehlt auf der Tafel. Laut Auskunft kann ein Halt nur ausfallen, wenn er überhaupt im Plan steht.
 
 Ergebnis: Ihr Bahnhof steht wieder auf der Tafel. Der Zug hält sogar am dazugehörigen Bahnsteig.
 
@@ -838,9 +838,9 @@ Ergebnis: Ihr Bahnhof steht wieder auf der Tafel. Der Zug hält sogar am dazugeh
 
 ### S1-03-01-09 · Durchfahrt wegen leerem Bahnsteig
 
-Status: Der Zug hält wegen fehlender Fahrgäste nicht. Gezählt wurde nachts.
+Status: Laut Zählung wartet hier niemand. Gezählt wurde nachts, nach dem letzten Zug.
 
-Ergebnis: Auf dem Bahnsteig werden Sie endlich mitgezählt. Zum Beweis öffnet sich die Tür.
+Ergebnis: Der Zug hat gehalten. Die Fahrgäste bitten für den nächsten Zähltermin um Tageslicht.
 
 **INTERN · Einstieg:** Nullbasiert: B an S/2 belegt (2,5) und erfüllt den gesamten Count 1 der unteren Zeile. Die anderen fünf Felder dieser Zeile bleiben leer.
 
@@ -852,99 +852,99 @@ Ergebnis: Sie sind eingestiegen. Der Halt war damit rückwirkend gerechtfertigt.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 0 hat Count 0 und bleibt leer. Zeilen 0 und 2 mit Count 5 müssen deshalb alle fünf übrigen Spalten belegen.
 
-### S1-03-01-11 · Halt auf die Sitzbank verlegt
+### S1-03-01-11 · Wartebank statt Zugverbindung
 
-Status: Der Aushang bestätigt den Halt. Gemeint ist die Bank am Bahnsteig.
+Status: Die neue Bank am Bahnsteig ist da. Wer zum nächsten Halt möchte, muss vorerst darauf sitzen bleiben.
 
-Ergebnis: Nun steht auch der Zug am Bahnsteig. Die Bank ist nicht mehr das einzige Reiseangebot.
+Ergebnis: Vom Warten haben sich die Pendler heute im Zug erholt. Die Bank kann am Bahnhof bleiben.
 
 **INTERN · Einstieg:** Nullbasiert: B an E/4 belegt (5,4). Spalte 5 hat Count 1 und ist damit erfüllt; ihre übrigen fünf Felder bleiben leer.
 
-### S1-03-01-12 · Halt durch Blick aus dem Fenster
+### S1-03-01-12 · Aussicht auf den eigenen Bahnhof
 
-Status: Ihr Bahnhof gilt als bedient. Das Zugfenster war auf Ihrer Seite.
+Status: Der Zug soll am Bahnhof vorbeifahren. Vom Fenster aus sei der Ort gut zu erkennen, schreibt die Auskunft.
 
-Ergebnis: Die Türen öffnen sich in Ihrem Ort. Die Aussicht lässt sich jetzt betreten.
+Ergebnis: Die Türen öffnen sich in Ihrem Ort. Heute dürfen Sie ihn auch zu Fuß besichtigen.
 
 **INTERN · Einstieg:** Nullbasiert: A an E/0 belegt (5,0). Das erfüllt den gesamten Count 1 von Spalte 5, deren übrige Zellen leer bleiben.
 
-### S1-03-02-01 · Wagenreihung heute rückwärts
+### S1-03-02-01 · Wagenplan von gestern
 
-Status: Die Wagen stehen heute andersherum. Die Tafel kennt nur gestern.
+Status: Die Wagen sollen heute andersherum stehen. Am Bahnsteig hängt noch der Wagenplan von gestern.
 
-Ergebnis: Alle sitzen. Der Zug fährt jetzt ohne Unterstützung der Tafel.
+Ergebnis: Die Pendler sind angekommen. Den alten Wagenplan kennen sie jetzt von beiden Enden des Bahnsteigs.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 0 und bleibt leer. Die übrigen fünf Zeilen bilden den verfügbaren Raum für die drei längeren Belegungsarme.
 
-### S1-03-02-02 · Fahrradabteil laut Durchsage hinten
+### S1-03-02-02 · Fahrradmitnahme erst im nächsten Zug
 
-Status: Das Fahrradabteil finden Sie hinten. Gemeint ist der nächste Zug.
+Status: Die Auskunft verspricht Platz fürs Fahrrad. Auf Nachfrage ergänzt sie: „Im nächsten Zug.“
 
-Ergebnis: Die Fahrräder sind an Bord. Die Durchsage darf nun denselben Zug meinen.
+Ergebnis: Die Radfahrer sind angekommen. Den Hinweis auf den nächsten Zug dürfen die nächsten Radfahrer behalten.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 5 ist bei Höhe 6 mit Count 6 voll. Zeile 5 hat ebenfalls Count 6 und ist voll; beide sicheren Achsen kreuzen sich unten rechts.
 
-### S1-03-02-03 · Kurzzug hält nicht bei Abschnitt D
+### S1-03-02-03 · Kurzzug hält weiter vorn
 
-Status: Bitte steigen Sie in Abschnitt A ein. Abschnitt D bedient heute die Wiese.
+Status: Für den angekündigten Kurzzug sollen alle am Anfang des Bahnsteigs warten. Die Schlange reicht bis ans Ende.
 
-Ergebnis: Die Türen in Abschnitt A schließen. Auch ohne Besuch in D ist der Zug vollständig.
+Ergebnis: Bei der Ankunft verteilen sich die Fahrgäste wieder über den Bahnsteig. Dafür war die ganze Länge gut.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 1 hat Count 6 und ist voll. Sie kreuzt die ebenfalls vollen Spalten 0 und 1; die Gleisformen bleiben trotz sicherer Fläche offen.
 
-### S1-03-02-04 · Reservierung für den fehlenden Wagen 4
+### S1-03-02-04 · Reservierung im fehlenden Wagen
 
-Status: Ihr Platz liegt in Wagen 4. Der Zug endet nach Wagen 3.
+Status: Die Auskunft hat eine Reservierung für Wagen 4 vergeben. Auf ihrem eigenen Wagenplan findet sie ihn nicht.
 
-Ergebnis: Sie haben einen Sitzplatz. Diesmal ist auch ein Wagen darum herum.
+Ergebnis: Am Ziel möchte niemand mehr über Sitzplätze sprechen. Die Auskunft wertet das als erledigte Reklamation.
 
 **INTERN · Einstieg:** Nullbasiert: A an S/0 belegt (0,5). Zeile 5 hat Count 1, weshalb ihre anderen fünf Felder leer bleiben.
 
 ### S1-03-02-05 · Erste Klasse hinter dem Bahnsteigende
 
-Status: Die erste Klasse befindet sich am Zugende. Der Bahnsteig endet früher.
+Status: Laut Wagenplan hält die erste Klasse hinter dem Bahnsteigende. Der Aufpreis ist schon berechnet.
 
-Ergebnis: Die erste Klasse hält an einer Treppe. Der Aufpreis umfasst heute auch den Einstieg.
+Ergebnis: Alle sind angekommen. Für die nächste Fahrt bittet die erste Klasse um einen Platz am Bahnsteig.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 3 hat Count 6 und ist vollständig belegt. Sie liefert einen vertikalen Belegungsanker zwischen den unterschiedlich dichten oberen und unteren Gebieten.
 
-### S1-03-02-06 · Hinterer Zugteil mit verschlossenen Türen
+### S1-03-02-06 · Einstieg nur an der ersten Tür
 
-Status: Die hinteren Türen bleiben zu. Diese Wagen dienen der Längenangabe.
+Status: Zum Einsteigen soll nur die erste Tür öffnen. Für sämtliche Fahrgäste ist dieselbe Minute vorgesehen.
 
-Ergebnis: Auch hinten steigen Sie ein. Der Zug befördert nun mehr als seine eigene Länge.
+Ergebnis: Alle sind mitgekommen. Für den Rückweg bittet der Bahnsteigdienst um eine zweite Tür oder eine zweite Minute.
 
 **INTERN · Einstieg:** Nullbasiert: A an N/1 belegt (1,0), die einzige Zelle von Zeile 0. Alle fünf anderen oberen Felder sind leer.
 
-### S1-03-02-07 · Neuer Wagenstand nach jedem Rollkofferweg
+### S1-03-02-07 · Wagenplan wechselt beim Einsteigen
 
-Status: Bitte folgen Sie dem neuen Wagenplan. Ihr Koffer fährt heute weiter als der Zug.
+Status: Der Wagenplan wurde gerade geändert. Wer ihm gefolgt ist, darf mit dem Koffer zurück ans andere Bahnsteigende.
 
-Ergebnis: Ihr Koffer steht im Wagen. Die übrige Strecke übernimmt tatsächlich der Zug.
+Ergebnis: Am Ziel hat der Rollkoffer Pause. Seinen längsten Einsatz hatte er bei der Suche nach dem Wagen.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 5 hat Count 6 und ist vollständig belegt. Der lange rechte Belegungsanker muss in der weiteren Herleitung mit beiden Endpunktgebieten verbunden werden.
 
-### S1-03-02-08 · Wagen 2 zweimal am Bahnsteig
+### S1-03-02-08 · Derselbe Platz zweimal reserviert
 
-Status: Wagen 2 ist doppelt vorhanden. Damit gilt Wagen 3 als ersetzt.
+Status: Zwei Fahrgäste haben denselben Platz reserviert. Beide Reservierungen sind laut Auskunft gültig.
 
-Ergebnis: Ihr Wagen trägt nur noch eine Zwei. Sie haben auch nur noch einen Sitznachbarn mit Ihrem Platz.
+Ergebnis: Am Ziel geben beide Fahrgäste ihren Anspruch auf den Sitzplatz auf. Die Auskunft meldet eine Einigung.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 ist bei Count 0 leer. B an W/1 belegt (0,1), das einzige geforderte Feld von Zeile 1; ihr Rest bleibt leer.
 
-### S1-03-02-09 · Erste Klasse nur auf der Tafel
+### S1-03-02-09 · Erste Klasse laut Preisliste
 
-Status: An den Türen steht nur zweite Klasse. Der Aufpreis richtet sich nach der Tafel.
+Status: Für die erste Klasse gibt es einen Aufpreis. Auf die Frage nach dem Wagen schickt die Auskunft die Preisliste.
 
-Ergebnis: Die erste Klasse ist im Zug. Sie bezahlen erstmals für etwas, das mitfährt.
+Ergebnis: Die Fahrgäste sind angekommen. Wo die erste Klasse gewesen wäre, ist der Quittung leider nicht zu entnehmen.
 
 **INTERN · Einstieg:** Nullbasiert: Zeilen 0 und 1 sind mit Count 6 voll; Zeilen 4 und 5 haben Count 0 und bleiben leer. Die Belegung ist auf den oberen Bereich konzentriert.
 
-### S1-03-02-10 · Zugteil zum Ziel bleibt am Bahnsteig
+### S1-03-02-10 · Reservierung bis zum Betriebshof
 
-Status: Ihr Zugteil bleibt hier. Der Rest fährt zu Ihrem Ziel.
+Status: Laut Reservierung geht es zum Hauptbahnhof. Laut Zugauskunft fährt der reservierte Wagen zum Betriebshof.
 
-Ergebnis: Alle Wagen fahren zum Außenast. Ihr Ziel und Ihr Sitzplatz bleiben zusammen.
+Ergebnis: Die Fahrgäste sind am Hauptbahnhof. Auf den reservierten Abstecher zum Betriebshof haben sie verzichtet.
 
 **INTERN · Einstieg:** Nullbasiert: Spalte 2 hat bei Höhe 6 Count 6 und ist vollständig belegt. Der sichere senkrechte Anker koppelt später den Kopfbereich mit dem unteren Bogen.
 
@@ -952,31 +952,31 @@ Ergebnis: Alle Wagen fahren zum Außenast. Ihr Ziel und Ihr Sitzplatz bleiben zu
 
 Status: Der Aushang zeigt die Wagenfolge von 2041. Bis dahin läuft der Testbetrieb.
 
-Ergebnis: Die Wagen stehen richtig, und Sie fahren mit. Für 2041 sind Sie damit deutlich zu früh.
+Ergebnis: Alle haben ihren Wagen gefunden. Der Plan für 2041 bleibt für Leute hängen, die sehr früh reservieren.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 5 hat Count 0 und bleibt leer. Die fünf oberen Zeilen enthalten alle Gleisfelder; ihre längeren Arme müssen über Restzahlen verbunden werden.
 
-### S1-03-02-12 · Wagen richtig Bahnsteig falsch
+### S1-03-02-12 · Wagenplan am falschen Bahnsteig
 
-Status: Die Wagen stehen genau wie auf der Tafel. Nun gilt der Bahnsteig als falsch.
+Status: Der Wagenplan stimmt bis ins Detail. Er gehört nur zum Gleis gegenüber.
 
-Ergebnis: Die Pendler fahren im richtigen Wagen ab. Der Bahnsteig wurde per Durchsage berichtigt.
+Ergebnis: Die Pendler sind angekommen. Der Wagenplan zieht bei der nächsten Gelegenheit an das Gleis um, für das er gilt.
 
 **INTERN · Einstieg:** Nullbasiert: Zeile 0 hat Count 6 und ist vollständig belegt. Der vertraute obere Belegungsanker bestimmt noch nicht die kurvenreiche Verbindung zum Westanschluss unten.
 
 ### S1-03-03-01 · Nur der vordere Zugteil fährt weiter
 
-Status: Der hintere Zugteil bleibt am Bahnsteig. Ihr Sitzplatz fährt nicht mit.
+Status: Laut Ansage fährt nur der vordere Zugteil weiter. Die Reservierung für die ganze Strecke liegt hinten.
 
-Ergebnis: Beide Teile setzen sich in Bewegung. Sie dürfen tatsächlich sitzen bleiben.
+Ergebnis: Am Ziel gibt es einen Vorschlag für die Rückfahrt: Bitte einen Sitzplatz bis zum Ziel verkaufen und nicht bloß bis zur Zugteilung.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 fordert 6 Gleisfelder bei Breite 6. Alle Felder (0,0) bis (5,0) sind deshalb belegt; die Gleisformen bleiben zunächst offen.
 
 ### S1-03-03-02 · Zwei Ziele an einem Zug
 
-Status: Vorn steht Ihr Ziel, hinten das Depot. Zusammen fährt man nur bis hier.
+Status: Im Wagenplan steht vorn der Zielbahnhof, hinten das Depot. Bei der Buchung gab es nur ein Reiseziel.
 
-Ergebnis: An beiden Wagen steht nun Ihr Ziel. Diesmal fahren sie auch dorthin.
+Ergebnis: Alle sind am richtigen Bahnhof ausgestiegen. Zum Betriebshof wollte bei der Buchung tatsächlich niemand.
 
 **INTERN · Einstieg:** 0-basiert: A an N/1 erzwingt (1,0). Zeile 0 hat Count 1; ihre übrigen fünf Felder sind leer.
 
@@ -984,79 +984,79 @@ Ergebnis: An beiden Wagen steht nun Ihr Ziel. Diesmal fahren sie auch dorthin.
 
 Status: Die Türen sind zu. Nun erfahren Sie, in welchem Zugteil Sie sitzen müssten.
 
-Ergebnis: Die Türen öffnen noch einmal. Die Durchsage ist erstmals praktisch nutzbar.
+Ergebnis: Die Pendler sind am Ziel. Für die Rückfahrt wünschen sie die Auskunft über die Zugteile vor dem Türenpiepen.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 3 hat Count 6 bei Höhe 6. (3,0) bis (3,5) sind belegt, einschließlich des A-Eintritts an N/3.
 
-### S1-03-03-04 · Weiterfahrt am anderen Bahnsteigende
+### S1-03-03-04 · Umsteigen innerhalb desselben Zuges
 
-Status: Bitte gehen Sie zum vorderen Wagen. Ihr Anschluss steht im selben Zug.
+Status: Wer hinten sitzt, muss für die Weiterfahrt vorn einsteigen. Im Fahrplan steht „ohne Umstieg“.
 
-Ergebnis: Vorn geht die Tür auf. Sie schaffen den Umstieg in denselben Zug.
+Ergebnis: Alle sind am Ziel. Für die nächste Fahrt bitten die Pendler darum, auch den Wechsel zwischen Zugteilen als Umstieg zu zählen.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 fordert bei Höhe 6 alle sechs Felder. (0,0) bis (0,5) sind sichere Belegung, ohne bereits ihre Formen festzulegen.
 
 ### S1-03-03-05 · Durchgang zum vorderen Zugteil fehlt
 
-Status: Zwischen den Wagen gibt es keine Tür. Der kurze Weg führt durch den Regen.
+Status: Nur der vordere Zugteil fährt weiter. Aus dem hinteren führt der Weg dorthin über den Bahnsteig. Es regnet.
 
-Ergebnis: Sie sitzen wieder im Trockenen. Der Zug fährt, bevor ein weiterer Umzug nötig wird.
+Ergebnis: Die Pendler sind angekommen. Den Regenschirm packen sie beim nächsten Umstieg erst im Zug wieder ein.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). Damit ist Count 1 in Zeile 0 erfüllt; (1,0) bis (5,0) bleiben leer.
 
-### S1-03-03-06 · Ihr Halt liegt hinter der Zugtrennung
+### S1-03-03-06 · Zugteilung vor Ihrem Bahnhof
 
-Status: Ihr Bahnhof liegt am richtigen Ast. Ihr Wagen leider nicht.
+Status: Die Auskunft weiß, wo der Zug geteilt wird. Welche Hälfte zu Ihrem Bahnhof fährt, wird noch geklärt.
 
-Ergebnis: Vor dem Fenster erscheint Ihr Bahnhof. Der Zug hält sogar.
+Ergebnis: Vor dem Fenster erscheint der richtige Bahnhof. Das wäre auch für die Auskunft interessant gewesen.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 7 bei Breite 7. Sämtliche Felder (0,0) bis (6,0) sind belegt, darunter A an E/0.
 
-### S1-03-03-07 · Hinterer Zugteil endet im Depot
+### S1-03-03-07 · Zielort oder Betriebshof
 
-Status: Am Fenster zieht Ihr Bahnhof vorbei. Der Wagen hat Feierabend, Sie nicht.
+Status: Laut Wagenplan liegt Ihr Sitzplatz im Zugteil zum Betriebshof. Auf der Fahrkarte steht „Hauptbahnhof“.
 
-Ergebnis: Der Wagen erreicht den Bahnsteig statt der Halle. Feierabend ist nun auch für Sie möglich.
+Ergebnis: Alle sind am Hauptbahnhof ausgestiegen. Eine Besichtigung des Betriebshofs war im Fahrpreis wohl doch nicht enthalten.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 0 und bleibt leer. Zeile 5 fordert 6 der dann noch sechs verfügbaren Felder; (1,5) bis (6,5) sind belegt.
 
-### S1-03-03-08 · Gleiswechsel nur für die vordere Hälfte
+### S1-03-03-08 · Ein Zug, zwei Abfahrtsgleise
 
-Status: Die Tafel schickt Sie zu Gleis 2. Ihr Wagen bleibt zur besseren Übersicht auf Gleis 1.
+Status: Laut Ansage fährt der Zug auf Gleis 2 ab. Wer hinten reserviert hat, wird weiter zu Gleis 1 geschickt.
 
-Ergebnis: Beide Hälften rollen auf Gleis 2 ein. Die hintere kommt diesmal bis zu Ihrem Koffer.
+Ergebnis: Die Pendler haben den Zug gefunden. Eine einheitliche Gleisangabe hätte ihnen die Treppen erspart.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 erzwingt (0,0). Da Zeile 0 Count 1 hat, sind (1,0) bis (6,0) leer.
 
 ### S1-03-03-09 · Ersatzbus zwischen den Zugteilen
 
-Status: Der Bus verbindet die beiden Wagen. Für einen ganzen Zug ist Umsteigen nötig.
+Status: Zum anderen Teil desselben Zuges soll ein Ersatzbus fahren. Die Auskunft zählt die Fahrt als Direktverbindung.
 
-Ergebnis: Die Wagen fahren gemeinsam weiter. Der Bus muss heute keinen Zug zusammenhalten.
+Ergebnis: Die Verbindung steht. Für eine Fahrt mit ein und demselben Zug braucht niemand mehr einen Busfahrplan.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0, 1 und 2 haben jeweils Count 0. Alle 21 Felder dieser drei Zeilen bleiben leer; der nutzbare Bereich liegt darunter.
 
-### S1-03-03-10 · Wiedervereinigung laut Fahrplan gestern
+### S1-03-03-10 · Warten auf den zweiten Zugteil
 
-Status: Am Bahnsteig hängt der Plan zur Weiterfahrt. Beide Teile trafen sich gestern.
+Status: Der zweite Zugteil ist noch nicht da. Laut Wagenplan hängen beide schon zusammen.
 
-Ergebnis: Vorn ruckt es kurz. Hinten wackelt Ihr Kaffee. Die Kupplung hält.
+Ergebnis: Die Verbindung ist wieder frei. Die Werkstatt gibt die nächste Wagenreihung erst bekannt, wenn sie beide Zugteile gesehen hat.
 
 **INTERN · Einstieg:** 0-basiert: B an N/0 erzwingt (0,0). Spalte 0 hat Count 1; (0,1) bis (0,5) sind daher leer.
 
-### S1-03-03-11 · Ein Zug auf zwei Bahnsteigen
+### S1-03-03-11 · Ein Zug an zwei Bahnhöfen
 
-Status: Die Tafel zählt beide Hälften als einen Zug. Dazwischen liegen drei Stationen.
+Status: Beide Zugteile haben dieselbe Zugnummer. Ihre Abfahrtsbahnhöfe liegen drei Stationen auseinander.
 
-Ergebnis: Beide Hälften verlassen denselben Bahnsteig. Die Pressestelle nennt es räumlichen Fortschritt.
+Ergebnis: Die Pendler sind angekommen. Bei der nächsten Buchung fragen sie neben der Zugnummer auch nach dem Abfahrtsort.
 
 **INTERN · Einstieg:** 0-basiert: A an S/0 belegt (0,5). Zeile 5 fordert nur ein Gleisfeld; (1,5) bis (6,5) bleiben leer.
 
-### S1-03-03-12 · Stehender Zugteil bereits auf Rückfahrt
+### S1-03-03-12 · Rückfahrt vor der Hinfahrt
 
-Status: Ihr Wagen steht noch am Bahnsteig. Laut App bringt er Sie bereits zurück.
+Status: Laut App ist der Zug schon auf der Rückfahrt. Am Bahnsteig warten alle noch auf die Hinfahrt.
 
-Ergebnis: Der ganze Zug erreicht Ihr Ziel. Die Rückfahrt muss erstmals auf die Hinfahrt warten.
+Ergebnis: Jetzt sind die Pendler am Ziel. Ab hier dürfen sie die Angaben für die Rückfahrt ernst nehmen.
 
 **INTERN · Einstieg:** 0-basiert: Die sieben Felder der Zeile 0 müssen bei Count 7 sämtlich belegt sein: (0,0) bis (6,0). Ihre Formen sind noch nicht bestimmt.
 
@@ -1064,31 +1064,31 @@ Ergebnis: Der ganze Zug erreicht Ihr Ziel. Die Rückfahrt muss erstmals auf die 
 
 Status: Ihr Anschluss hat den Bahnsteig verlassen. Der Fahrplan nennt das Umsteigen.
 
-Ergebnis: Sie sitzen im Anschlusszug. Die Weiterfahrt findet diesmal mit Ihnen statt.
+Ergebnis: Alle sind angekommen. Für die Rückfahrt bitten die Pendler um eine Verbindung, bei der man auch umsteigen kann.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 7 bei Breite 7. (0,0) bis (6,0) sind belegt; die Einserzeilen 1, 3 und 5 bestimmen davon unabhängig je nur ein Gleisfeld.
 
 ### S1-03-04-02 · Anschluss nur noch auf der Tafel
 
-Status: Die Tafel zeigt Ihren Anschluss. Am Gleis steht nur seine Abfahrtszeit.
+Status: Die Anzeige verspricht einen Anschluss. Am Bahnsteig suchen die Pendler noch nach dem passenden Zug.
 
-Ergebnis: Der Anschluss steht am Gleis. Seine Abfahrtszeit hat jetzt auch einen Türgriff.
+Ergebnis: Diesmal stand der Anschluss auch am Gleis. Die Pendler konnten tatsächlich umsteigen.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 2 bis 6 haben jeweils Count 0. Ihre 30 Felder bleiben leer; die beiden aktiven Spalten 0 und 1 haben jeweils Count 5.
 
 ### S1-03-04-03 · Anschluss schließt die Türen
 
-Status: Die Türen schließen bei Ihrer Ankunft. Ihr Zug war der Startschuss.
+Status: Der Anschluss soll warten. Beim Einfahren unseres Zuges hört man schon das Piepen der Türen nebenan.
 
-Ergebnis: Die Türen waren lange genug offen. Sie sind drin. Das zählt als gelungener Übergang.
+Ergebnis: Alle sind angekommen. Das Türenpiepen klingt von innen deutlich freundlicher.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 5 fordert bei Breite 7 sämtliche sieben Gleisfelder. (0,5) bis (6,5) sind deshalb belegt; ihre Formen folgen erst später.
 
-### S1-03-04-04 · Anschluss nach Gleiswechsel weg
+### S1-03-04-04 · Treppenlauf zum Anschluss
 
-Status: Ihr Anschluss fährt am anderen Gleis. Die Treppe dauert länger als der Halt.
+Status: Zum Umsteigen sind zwei Minuten angesetzt. Wer die Treppe mitrechnet, braucht vier.
 
-Ergebnis: Sie haben den Zug erreicht. Die Treppe wurde nicht als Zwischenaufenthalt berechnet.
+Ergebnis: Alle sind angekommen. Die Treppe soll bei der nächsten Fahrplanauskunft mitgerechnet werden.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 0. In Zeile 1 bleiben damit sechs mögliche Felder für Count 6; (1,1) bis (6,1) sind belegt.
 
@@ -1096,31 +1096,31 @@ Ergebnis: Sie haben den Zug erreicht. Die Treppe wurde nicht als Zwischenaufenth
 
 Status: Der nächste Zug kommt in einer Stunde. Ihr Kaffee ist schneller kalt.
 
-Ergebnis: Die Stunde ist um. Ihr Zug kommt gerade rechtzeitig für den letzten kalten Schluck.
+Ergebnis: Die Fahrgäste sind zu Hause. Für die nächste Fahrt empfehlen sie Kaffee aus der Thermoskanne.
 
 **INTERN · Einstieg:** 0-basiert: A an N/3 belegt (3,0). Count 1 in Zeile 0 schließt (0,0), (1,0), (2,0), (4,0), (5,0) und (6,0) aus.
 
-### S1-03-04-06 · Anschluss fährt ohne Halt durch
+### S1-03-04-06 · Anschlusszug ohne Halt
 
-Status: Ihr Anschluss fährt durch den Bahnhof. Der Halt besteht nur auf der Karte.
+Status: Laut Fahrplan gibt es hier Anschluss. Laut Ansage fährt der Anschlusszug an diesem Bahnhof durch.
 
-Ergebnis: Laut Durchsage dürfen Sie einsteigen. Der Halt findet diesmal außerhalb der Karte statt.
+Ergebnis: Der Anschluss hat gehalten. Das erleichtert das Umsteigen erheblich.
 
 **INTERN · Einstieg:** 0-basiert: A an N/0 erzwingt (0,0). Spalte 0 fordert nur dieses eine Gleisfeld; (0,1) bis (0,5) bleiben leer.
 
-### S1-03-04-07 · Ersatzbus endet vor dem Bahnhof
+### S1-03-04-07 · Ersatzbus bis zum Ortseingang
 
-Status: Der Ersatzbus endet vor dem Bahnhof. Das letzte Stück ersetzt Ihr Fußweg.
+Status: Der Ersatzbus fährt bis zum Ortseingang. Bis zum Bahnhof folgen Sie der Straße noch drei Kilometer zu Fuß.
 
-Ergebnis: Der Zug hält wieder im Ort. Ihre Schuhe bekommen den versprochenen Sitzplatz unter der Bank.
+Ergebnis: Der Zug fährt bis zum Bahnhof. Die letzten drei Kilometer gelten wieder als Teil der Fahrt.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 2 hat Count 6 bei Höhe 6. Alle Felder (2,0) bis (2,5) sind belegt; dieser Vollanker verbindet die Zeileninformationen.
 
-### S1-03-04-08 · Letzter Zug vor der Durchsage weg
+### S1-03-04-08 · Letzte Verbindung ohne Ansage
 
-Status: Der letzte Zug ist weg. Die Durchsage wünscht eine gute Weiterfahrt.
+Status: Die Auskunft will den letzten Zug rechtzeitig ankündigen. Der Lautsprecher wird nach Dienstschluss abgestellt.
 
-Ergebnis: Sie fahren im letzten Zug weiter. Die guten Wünsche durften am Bahnsteig bleiben.
+Ergebnis: Die Pendler sind am Ziel. Eine gute Nacht wünscht die Ansage morgen zu Dienstbeginn.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 fordert alle sechs Felder (0,0) bis (0,5). Der A-Eintritt an W/0 gehört damit zum sicheren linken Belegungsarm.
 
@@ -1136,23 +1136,23 @@ Ergebnis: Die Verbindung steht. Sie fahren weiter. Der Fußweg bleibt dem Marath
 
 Status: Ihr Anschluss wartet im nächsten Bahnhof. Ihr Zug hält dort seit 1998 nicht mehr.
 
-Ergebnis: Am Umstieg rollen wieder Koffer. Die Pause seit 1998 ist beendet.
+Ergebnis: Am Umsteigebahnhof wurde wieder gehalten. Für den Anschluss war das die erste gute Nachricht seit 1998.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 3 fordert 7 Gleisfelder bei Breite 7. (0,3) bis (6,3) sind sämtlich belegt, darunter der B-Eintritt an W/3.
 
-### S1-03-04-11 · Anschluss am selben Gleis nächste Woche
+### S1-03-04-11 · Anschluss erst in einer Woche
 
 Status: Die Tafel verspricht Anschluss am selben Gleis. Gemeint ist nächste Woche.
 
-Ergebnis: Sie fahren noch heute weiter. Die Tafel bittet um Verständnis für den Zeitgewinn.
+Ergebnis: Die Reise ist geschafft. Für den Umstieg musste diesmal niemand eine Urlaubswoche einreichen.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 4 hat Count 6 bei Höhe 6. (4,0) bis (4,5) sind belegt; B an N/4 liegt in diesem Vollanker.
 
-### S1-03-04-12 · Umstieg in den Fahrplanaushang
+### S1-03-04-12 · Anschluss laut Aushang möglich
 
-Status: Ihr Anschluss ist im Fahrplan erreichbar. Bitte steigen Sie in den Aushang.
+Status: Laut Aushang reicht die Zeit zum Umsteigen. Für den Weg zum anderen Bahnsteig ist keine Minute vorgesehen.
 
-Ergebnis: Sie nehmen am Fenster Platz. Der Aushang fährt draußen vorbei.
+Ergebnis: Die Fahrgäste sind da. Zur nächsten Fahrplanbesprechung laden sie in die Unterführung zwischen den Gleisen ein.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). Der Einsercount in Spalte 0 lässt (0,1) bis (0,5) leer; die Fortsetzung muss innerhalb der oberen Zeile liegen.
 
@@ -1168,15 +1168,15 @@ Ergebnis: Die Türen öffnen sich an Ihrem Ziel. Sie müssen diesmal nicht daran
 
 Status: Die Tafel meldet Gleis 8. Der Weg dorthin zählt nicht zur Reisezeit.
 
-Ergebnis: Sie sitzen im Zug. Der längste Abschnitt wurde zu Fuß erledigt.
+Ergebnis: Ab Gleis 8 ging es mit dem Zug weiter. Der Schrittzähler hat die Anreise zum Bahnsteig trotzdem mitgezählt.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0 bis 4 haben jeweils Count 0. Alle 35 Felder dieser Zeilen bleiben leer; nur Zeilen 5 und 6 können Gleisfelder enthalten.
 
 ### S1-04-01-03 · Ersatzhaltestelle hinter dem Parkhaus
 
-Status: Der Ersatzbus hält hinter dem Parkhaus. Ab hier fährt nur Ihr Rollkoffer.
+Status: Der Ersatzbus hält hinter dem Parkhaus. Für den Fußweg dorthin empfiehlt sich ein Koffer mit Rollen.
 
-Ergebnis: Sie sehen das Parkhaus durchs Zugfenster. Den Weg um die Rückseite übernimmt heute das Gleis.
+Ergebnis: Die Bahn fährt wieder. Den Fußweg rund ums Parkhaus überlassen die Fahrgäste gern den Leuten, die dort parken.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0 und 6 haben Count 0. In Zeilen 0, 2, 4 und 6 verbleiben jeweils fünf mögliche Felder für Count 5; diese Felder in Spalten 1 bis 5 sind belegt.
 
@@ -1184,15 +1184,15 @@ Ergebnis: Sie sehen das Parkhaus durchs Zugfenster. Den Weg um die Rückseite ü
 
 Status: Der Bus fährt zum nächsten Bahnhof. Unterwegs bedient er den ganzen Landkreis.
 
-Ergebnis: Der Zug erreicht den Nachbarbahnhof, bevor die Ortsnamen auf der alten Liste zu Ende sind.
+Ergebnis: Die Bahn hat den Nachbarbahnhof erreicht. Für die Rundreise durch den Landkreis hätte man den Bus nehmen müssen.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0 und 1 haben jeweils Count 7 bei Höhe 7 und sind vollständig belegt. Spalten 5 und 6 haben Count 0 und bleiben leer.
 
 ### S1-04-01-05 · Zusätzlicher Halt am Startbahnhof
 
-Status: Der Zug hält wieder am Start. Laut Tafel sind Sie jetzt weitergereist.
+Status: Die Umleitung führt zum Ausgangsbahnhof zurück. Im Fahrplan steht er jetzt als Zwischenhalt.
 
-Ergebnis: Die Taube am Startbahnsteig sieht Sie abfahren. Eine vierte Begrüßung entfällt.
+Ergebnis: Diesmal öffnen sich die Türen am Ziel. Am Startbahnhof kannten die Pendler inzwischen jede Bank.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 6 hat Count 7. Alle Felder (6,0) bis (6,6) sind belegt; B an E/6 gehört zu dieser sicheren Belegung.
 
@@ -1200,7 +1200,7 @@ Ergebnis: Die Taube am Startbahnsteig sieht Sie abfahren. Eine vierte Begrüßun
 
 Status: Der Bus kommt um 10.12 Uhr an. Der Anschluss wartet bis 10.11 Uhr.
 
-Ergebnis: Sie erreichen den wartenden Zug. Die verlorene Minute wurde tatsächlich gefunden.
+Ergebnis: Die Fahrgäste sind angekommen. Für den nächsten Umstieg hätten sie die Ankunft gern wieder vor der Abfahrt.
 
 **INTERN · Einstieg:** 0-basiert: B an W/3 erzwingt (0,3). Spalte 0 hat Count 1; alle anderen Felder dieser Spalte bleiben leer.
 
@@ -1208,15 +1208,15 @@ Ergebnis: Sie erreichen den wartenden Zug. Die verlorene Minute wurde tatsächli
 
 Status: Ihr Bus endet am Bahnhof. Der nächste Zug hält hier seit 2006 nicht mehr.
 
-Ergebnis: Ein Zug hält und nimmt Sie mit. Der Bahnhof hat wieder einen Zweck.
+Ergebnis: Am Bahnhof hält wieder ein Zug. Die Bezeichnung „Bahnhof“ trifft damit auch für Bahnreisende zu.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 2 ist mit Count 7 über die Höhe 7 voll. (2,0) bis (2,6) sind belegt, darunter B an N/2.
 
-### S1-04-01-08 · Ersatzhaltestelle laut Aushang
+### S1-04-01-08 · Lageplan ohne Ersatzhaltestelle
 
-Status: Der Aushang führt Sie zur Ersatzhaltestelle. Dort hängt derselbe Aushang.
+Status: Der Lageplan zeigt beide Bahnhofsausgänge. Die Haltestelle für den Ersatzbus liegt außerhalb des Bildrands.
 
-Ergebnis: Der letzte Pfeil zeigt aufs Gleis. Hinter der offenen Tür wartet ein Zugabteil.
+Ergebnis: Die Pendler sind mit dem Zug angekommen. Auf der nächsten Karte soll auch Platz für die Ersatzhaltestelle sein.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 6 hat Count 7 bei Breite 7. Ihre Felder (0,6) bis (6,6) sind sicher belegt; die Form der Queranbindung bleibt offen.
 
@@ -1224,19 +1224,19 @@ Ergebnis: Der letzte Pfeil zeigt aufs Gleis. Hinter der offenen Tür wartet ein 
 
 Status: Die Tafel meldet Ankunft um 08.03 Uhr. Gemeint ist übermorgen.
 
-Ergebnis: Sie kommen noch heute an. Die Tafel verzichtet auf die zusätzlichen Tage.
+Ergebnis: Sie sind angekommen. Das Datum darf die Auskunft jetzt zur Uhrzeit dazuschreiben.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0, 2 und 4 haben jeweils Count 7 bei Höhe 7. Alle Felder dieser drei Spalten sind belegt; ihre Gleisformen sind noch offen.
 
-### S1-04-01-10 · Umleitung auf der Rückseite des Globus
+### S1-04-01-10 · Umleitung laut Übersichtskarte
 
-Status: Die Umleitung steht auf der Karte. Bitte drehen Sie den Globus weiter.
+Status: Die Umleitung passt nicht auf den Streckenplan. Am Schalter hat man schon den Schulatlas aufgeschlagen.
 
-Ergebnis: Der Zug hält am Ziel. Sie können den Globus wieder ins Regal stellen.
+Ergebnis: Ihr Zug steht am Ziel. Der Schulatlas kann wieder zugeklappt werden.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 0. Die Felder (0,0) bis (6,0) bleiben leer; sämtliche mögliche Belegung liegt in Zeilen 1 bis 6.
 
-### S1-04-01-11 · Begrüßung aus dem entfernten Zielbahnhof
+### S1-04-01-11 · Willkommen zwei Bundesländer zu früh
 
 Status: Die Durchsage begrüßt Sie am Ziel. Der Zug ist noch zwei Bundesländer entfernt.
 
@@ -1248,13 +1248,13 @@ Ergebnis: Die Türen öffnen sich am richtigen Ort. Die Begrüßung passt erstma
 
 Status: Der Aushang empfiehlt den Zug von gestern. Nur der war noch direkt.
 
-Ergebnis: Sie kommen heute an. Das gilt hier bereits als Abkürzung.
+Ergebnis: Das Ziel ist erreicht. Für morgen wünschen sich die Pendler wieder den Fahrplan von gestern.
 
 **INTERN · Einstieg:** 0-basiert: A an E/0 erzwingt (6,0). Der Einsercount in Spalte 6 schließt (6,1) bis (6,6) aus.
 
-### S1-04-02-01 · Umleitung mit zusätzlichem Halt
+### S1-04-02-01 · Nächster Halt hinter Ihrem Ziel
 
-Status: Der Zug hält zusätzlich im Nachbarort. Ihr Ziel liegt vor dem Nachbarort.
+Status: Ihr Bahnhof wird ausgelassen. Zur Weiterreise empfiehlt die Ansage am nächsten Halt die Rückfahrt.
 
 Ergebnis: Sie sind am Ziel. Der Nachbarort muss heute ohne Sie auskommen.
 
@@ -1262,25 +1262,25 @@ Ergebnis: Sie sind am Ziel. Der Nachbarort muss heute ohne Sie auskommen.
 
 ### S1-04-02-02 · Durchs Tal zum Bahnsteig
 
-Status: Gleis und Eingang liegen auf derselben Höhe. Dazwischen hat der Plan ein ganzes Tal vorgesehen.
+Status: Der Bahnhofseingang liegt auf derselben Höhe wie der Bahnsteig. Auf dem Fußweg dazwischen geht es durchs Tal.
 
-Ergebnis: Sie steigen oben in den Zug. Ihre Wanderschuhe bleiben im Gepäck.
+Ergebnis: Die Fahrt ist geschafft. Als anstrengendsten Teil der Anreise nennen die Pendler den Weg vom Eingang zum Gleis.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0 und 2 haben jeweils Count 7 bei Höhe 7. (0,0) bis (0,6) und (2,0) bis (2,6) sind belegt.
 
 ### S1-04-02-03 · Ankunft eine Minute hinter dem Anschluss
 
-Status: Der Anschluss fährt um 10 Uhr. Ihre Ankunft wurde auf 10.01 Uhr verbessert.
+Status: Der Bus soll eine Minute nach Abfahrt des Anschlusses ankommen. An beiden Zeiten hält die Auskunft fest.
 
-Ergebnis: Um 10.01 Uhr steigen Sie um. Der Anschluss wartet ohne Eingriff in die Bahnhofsuhr.
+Ergebnis: Die Fahrgäste sind da. Für morgen wünschen sie sich einen Bus, der vor dem Anschluss ankommt.
 
 **INTERN · Einstieg:** 0-basiert: A an N/0 belegt (0,0). Spalte 0 hat Count 1 und schließt deshalb (0,1) bis (0,6) aus.
 
 ### S1-04-02-04 · Ersatzbus am Ortsrand
 
-Status: Der Ersatzbus hält am Ortsrand. Der Fußweg ersetzt die erste Zugfahrt.
+Status: Der Ersatzbus fährt am Ortsrand ab. Der Weg dorthin ist länger als die eigentliche Busfahrt.
 
-Ergebnis: Sie kommen mitten im Ort an. Der Fußweg beginnt heute erst nach der Zugfahrt.
+Ergebnis: Heute ging die Fahrt direkt vom Bahnhof aus. Der Spaziergang zum Ortsrand ist wieder freiwillig.
 
 **INTERN · Einstieg:** 0-basiert: B an S/3 erzwingt (3,6). Zeile 6 fordert ein einziges Gleisfeld; ihre anderen sechs Felder bleiben leer.
 
@@ -1288,13 +1288,13 @@ Ergebnis: Sie kommen mitten im Ort an. Der Fußweg beginnt heute erst nach der Z
 
 Status: Der Zug wartet neben einer Wiese. Der Fahrplan nennt das Durchfahrt.
 
-Ergebnis: Es geht weiter. Die Wiese bleibt stehen, wie es für Wiesen vorgesehen ist.
+Ergebnis: Die Pendler sind am Ziel. Die Wiese unterwegs kennen sie jetzt besser als den Zielbahnhof.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). In Spalte 0 ist Count 1 damit erfüllt; (0,1) bis (0,6) sind leer.
 
 ### S1-04-02-06 · Umweg zurück zum Startbahnhof
 
-Status: Der Zug erreicht wieder Ihren Startbahnhof. Die Rückkehr gilt als Fortschritt.
+Status: Der Zug kommt wieder am Ausgangsbahnhof an. Laut Reiseauskunft liegt die erste Etappe hinter Ihnen.
 
 Ergebnis: Die Türen öffnen sich am Ziel. Diesmal ist es nicht Ihr Startbahnhof.
 
@@ -1302,9 +1302,9 @@ Ergebnis: Die Türen öffnen sich am Ziel. Diesmal ist es nicht Ihr Startbahnhof
 
 ### S1-04-02-07 · Ankunft nach Ladenschluss
 
-Status: Der Zug kommt nach Ladenschluss an. Der Umweg war länger als der Einkauf.
+Status: Wer den letzten Zug zum Einkaufen nimmt, kommt laut Auskunft rechtzeitig zum Abschließen an.
 
-Ergebnis: Bei Ihrer Ankunft ist die Ladentür noch offen. Der Einkauf muss nicht online nachreisen.
+Ergebnis: Die Pendler sind angekommen. Am Laden hängt ein Zettel mit den Öffnungszeiten für morgen.
 
 **INTERN · Einstieg:** 0-basiert: A an S/0 erzwingt (0,6). Zeile 6 hat Count 1, daher bleiben (1,6) bis (6,6) leer.
 
@@ -1312,7 +1312,7 @@ Ergebnis: Bei Ihrer Ankunft ist die Ladentür noch offen. Der Einkauf muss nicht
 
 Status: Die Tafel zeigt Ihre Ankunft um 00.10 Uhr. Ein Datum würde Platz kosten.
 
-Ergebnis: Sie steigen am Ziel aus. Auf Ihrem Handy steht noch derselbe Tag.
+Ergebnis: Die Fahrgäste sind da. Fürs Abholen am Bahnhof empfehlen sie der Auskunft künftig Uhrzeit und Wochentag.
 
 **INTERN · Einstieg:** 0-basiert: A an N/4 belegt (4,0). Count 1 der Zeile 0 schließt (0,0) bis (3,0) und (5,0) bis (6,0) aus.
 
@@ -1320,31 +1320,31 @@ Ergebnis: Sie steigen am Ziel aus. Auf Ihrem Handy steht noch derselbe Tag.
 
 Status: Der Zug umrundet den Zielbahnhof. Der Halt ist erst nach Runde drei vorgesehen.
 
-Ergebnis: Am Zielbahnsteig dürfen Sie aussteigen. Für die eingesparte Runde gibt es keine Erstattung.
+Ergebnis: Am Ziel durften alle aussteigen. Eine weitere Runde um den Bahnhof hat niemand verlangt.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0 bis 3 sind mit Count 0 leer. Zeile 5 fordert bei Breite 7 alle Felder (0,5) bis (6,5) als belegt.
 
-### S1-04-02-10 · Monatskarte endet vor der Umleitung
+### S1-04-02-10 · Monatskarte für die Umleitung
 
-Status: Ihre Monatskarte läuft im Zug ab. Für den restlichen Umweg beginnt ein neuer Monat.
+Status: Die Auskunft empfiehlt für den Umweg eine Monatskarte. Auf Nachfrage rät sie zum Kauf am Monatsersten.
 
-Ergebnis: Sie sind da, Ihre Karte gilt noch. Die Pressestelle meldet eine verkürzte Monatsreise.
+Ergebnis: Die Fahrgäste sind da. Für die nächste Fahrt erkundigen sie sich erst nach der Dauer und dann nach dem Fahrpreis.
 
 **INTERN · Einstieg:** 0-basiert: B an N/2 erzwingt (2,0). Zeile 0 hat Count 1, alle anderen Felder dieser Zeile sind leer.
 
 ### S1-04-02-11 · Weihnachtsmarkt erst im Januar erreichbar
 
-Status: Die Tafel zeigt den 2. Januar. Sie sind für den Weihnachtsmarkt eingestiegen.
+Status: Die Verbindungsauskunft empfiehlt eine Fahrt zum Weihnachtsmarkt. Ankunft wäre am 2. Januar.
 
-Ergebnis: Am Weihnachtsmarkt empfängt Sie Glühweinduft statt einer Abbaukolonne.
+Ergebnis: Die Verbindung steht. Für nächstes Weihnachten ist jetzt immerhin die Anreise geklärt.
 
 **INTERN · Einstieg:** 0-basiert: B an N/0 belegt (0,0), allein in Zeile 0 mit Count 1. Da (1,0) leer ist und B nach Norden anschließt, muss die Strecke nach (0,1) fortsetzen; Zeile 1 mit Count 1 ist damit ebenfalls bestimmt.
 
-### S1-04-02-12 · Rückfahrt gestern Hinfahrt morgen
+### S1-04-02-12 · Rückfahrt vor der Hinfahrt empfohlen
 
-Status: Die Tafel zeigt Ihre Rückfahrt gestern. Die Hinfahrt dauert noch bis morgen.
+Status: Die Auskunft empfiehlt zu dieser Hinfahrt eine Rückfahrt vom Vortag. Der Preis für beide Fahrten stimmt.
 
-Ergebnis: Ihre Ankunft steht jetzt auf der Tafel. Die Rückfahrt darf zeitlich dahinter bleiben.
+Ergebnis: Jetzt sind die Pendler am Ziel. Ab hier kommt eine Rückfahrt für sie grundsätzlich infrage.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). Zeile 0 fordert ein Gleisfeld; (1,0) bis (6,0) sind deshalb leer.
 
@@ -1352,15 +1352,15 @@ Ergebnis: Ihre Ankunft steht jetzt auf der Tafel. Die Rückfahrt darf zeitlich d
 
 Status: Ihr Zug fährt von Gleis 4. Die Änderung steht nur an Gleis 2.
 
-Ergebnis: Sie fahren von Gleis 4 ab. Die exklusive Meldung an Gleis 2 ist nicht mitgekommen.
+Ergebnis: Alle sind mitgekommen. Die Pendler von Gleis 2 haben die Nachricht auf dem Weg zum Zug persönlich weitergegeben.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 6 fordert bei Höhe 7 alle sieben Felder (6,0) bis (6,6). Spalten 0 bis 4 haben Count 0 und bleiben leer.
 
 ### S1-04-03-02 · Zum Bahnsteig bitte durch den Ausgang
 
-Status: Der Weg zum Zug führt durch den Ausgang. Bitte kommen Sie wieder herein.
+Status: Der Bahnhofseingang ist gesperrt. Bitte benutzen Sie zum Einsteigen den Ausgang.
 
-Ergebnis: Sie sind zurück im Bahnhof. Diesmal dürfen Sie mit dem Zug hinaus.
+Ergebnis: Alle haben den Zug erreicht. Vom Zielbahnhof geht es ganz regulär durch den Ausgang.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0 und 2 haben Count 7 bei Höhe 7. Beide Spalten sind vollständig belegt; über die Formen ist damit noch nichts entschieden.
 
@@ -1368,7 +1368,7 @@ Ergebnis: Sie sind zurück im Bahnhof. Diesmal dürfen Sie mit dem Zug hinaus.
 
 Status: Der Ersatzbus hält hinter dem Bahnhof. Der Lageplan endet davor.
 
-Ergebnis: Der Zug hält wieder im eingezeichneten Teil der Karte. Sie können die Rückseite zusammenfalten.
+Ergebnis: Die Bahn fährt wieder vom Bahnhof ab. Zum Glück ist wenigstens der auf dem Lageplan eingezeichnet.
 
 **INTERN · Einstieg:** 0-basiert: A an S/1 belegt (1,6). Zeile 6 fordert nur ein Gleisfeld; (0,6) und (2,6) bis (6,6) bleiben leer.
 
@@ -1376,7 +1376,7 @@ Ergebnis: Der Zug hält wieder im eingezeichneten Teil der Karte. Sie können di
 
 Status: Ihr Gleis wurde erneut geändert. Sie können auf der Treppe wenden.
 
-Ergebnis: Die Tafel bleibt bei Gleis 3. Der Zug fährt, bevor sie es sich anders überlegt.
+Ergebnis: Alle sind mitgekommen. Beim nächsten Gleiswechsel warten die Stammgäste erst auf die zweite Durchsage.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 0. In den Zeilen 0, 2, 4 und 6 verbleiben je sechs verfügbare Felder für Count 6; Spalten 1 bis 6 sind in diesen Zeilen belegt.
 
@@ -1384,7 +1384,7 @@ Ergebnis: Die Tafel bleibt bei Gleis 3. Der Zug fährt, bevor sie es sich anders
 
 Status: Der Durchgang ist zugemauert. Der Pfeil gilt weiterhin.
 
-Ergebnis: Die Tür zum Bahnsteig ist offen. Ihr Zug fährt. Die Wand erhält keine Entschuldigung.
+Ergebnis: Unter dem Pfeil steht jetzt „über den Hof“. Zum ersten Mal seit dem Umbau haben alle den Zug gefunden.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0 und 1 haben Count 0. Die Felder (0,0) bis (6,0) und (0,1) bis (6,1) bleiben leer.
 
@@ -1392,23 +1392,23 @@ Ergebnis: Die Tür zum Bahnsteig ist offen. Ihr Zug fährt. Die Wand erhält kei
 
 Status: Ihr Zug fährt ohne Halt durch Ihr Ziel. Bitte steigen Sie danach um.
 
-Ergebnis: Am Ziel steigen die Pendler aus. Für die Rückfahrt fehlt nun der Grund.
+Ergebnis: Am eigenen Bahnhof auszusteigen spart die Rückfahrt vom nächsten. Dafür danken wir allen Beteiligten.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 7 hat Count 0. Alle Felder (0,7) bis (7,7) bleiben leer; das begrenzt die mögliche Belegung auf Zeilen 0 bis 6.
 
-### S1-04-03-07 · Drei Tafeln drei Abfahrtsgleise
+### S1-04-03-07 · Drei Tafeln, drei Abfahrtsgleise
 
-Status: Die Tafeln nennen drei verschiedene Gleise. Ihr Zug hat nur eines gebucht.
+Status: Die Tafeln nennen drei verschiedene Gleise. Es fährt aber nur ein Zug.
 
-Ergebnis: Alle Tafeln zeigen denselben Bahnsteig. Die Pressestelle meldet zwei Gleise eingespart.
+Ergebnis: Nach der Ankunft zeigen alle drei Tafeln dasselbe Gleis. Für die nächste Fahrt wäre man gern früher so weit.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0, 2 und 4 haben jeweils Count 8. Sämtliche Felder dieser drei Spalten sind bei Höhe 8 belegt.
 
-### S1-04-03-08 · Die Brücke für eine Richtung
+### S1-04-03-08 · Brücke gesperrt, Fahrplan gültig
 
-Status: Die Brücke ist vorläufig nur stadtauswärts frei. Stadteinwärts geht es über dieselbe Brücke zurück.
+Status: Die Brücke ist gesperrt. Der Aushang empfiehlt, die Fahrt am anderen Ufer zu beginnen.
 
-Ergebnis: Ihr Zug erreicht das andere Ufer. Der Fluss muss heute nur einmal unter Ihnen durch.
+Ergebnis: Die Verbindung steht. Fahrgäste brauchen für die Zugfahrt keinen eigenen Weg über den Fluss mehr zu suchen.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 6 hat Count 8 und ist vollständig belegt. In den Zeilen 4 und 5 mit Count 1 liegen damit nur (6,4) und (6,5); ihre anderen Felder sind leer.
 
@@ -1416,7 +1416,7 @@ Ergebnis: Ihr Zug erreicht das andere Ufer. Der Fluss muss heute nur einmal unte
 
 Status: Die Tafel nennt den Anschluss um 8 Uhr. Das Datum gehört zum Vorjahr.
 
-Ergebnis: Der Anschluss fährt heute. Das Datum auf der Tafel hält mit.
+Ergebnis: Der Anschluss ist heute gefahren. Auf dem Aushang stimmt jetzt auch die Jahreszahl.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 3 hat Count 8 bei Breite 8 und ist vollständig belegt. Zeilen 0, 1 und 2 haben Count 0 und bleiben leer.
 
@@ -1424,7 +1424,7 @@ Ergebnis: Der Anschluss fährt heute. Das Datum auf der Tafel hält mit.
 
 Status: Ein Pfeil führt zum nächsten. Der letzte zeigt zurück zum ersten.
 
-Ergebnis: Sie erreichen den Zug ohne zweite Runde. Er fährt sogar weiter.
+Ergebnis: Ein Pendler hat den Ausgang zum Gleis markiert. Alle haben den Zug in der ersten Runde erreicht.
 
 **INTERN · Einstieg:** 0-basiert: A an E/1 erzwingt (7,1). Zeile 1 hat Count 1; (0,1) bis (6,1) bleiben leer.
 
@@ -1432,7 +1432,7 @@ Ergebnis: Sie erreichen den Zug ohne zweite Runde. Er fährt sogar weiter.
 
 Status: Der QR-Code zeigt den Weg zum Zug. Zum Scannen müssen Sie im Zug sitzen.
 
-Ergebnis: Der Weg ist ohne QR-Code begehbar. Ihr Zug fährt auch ohne Anmeldung.
+Ergebnis: Alle haben den Zug gefunden. Den QR-Code mit dem Weg zum Einstieg konnten sie dann unterwegs in Ruhe lesen.
 
 **INTERN · Einstieg:** 0-basiert: B an S/0 belegt (0,7). Zeile 7 hat Count 1; (1,7) bis (7,7) bleiben leer.
 
@@ -1440,15 +1440,15 @@ Ergebnis: Der Weg ist ohne QR-Code begehbar. Ihr Zug fährt auch ohne Anmeldung.
 
 Status: Laut Plan fährt Ihr Zug über die Brücke. Die Brücke steht nur im Plan.
 
-Ergebnis: Die Verbindung steht jetzt auch außerhalb der Karte. Der Zug fährt.
+Ergebnis: Die Lücke ist geschlossen. Über den Fluss kommt man jetzt auch mit dem Zug.
 
 **INTERN · Einstieg:** 0-basiert: A an E/0 belegt (7,0). Spalte 7 hat Count 1; (7,1) bis (7,7) sind leer.
 
 ### S1-04-04-01 · Abfahrt vom anderen Bahnsteig
 
-Status: Ihr Zug fährt gegenüber. Der direkte Weg führt über die Straße.
+Status: Der Übergang zwischen den Bahnsteigen ist gesperrt. Der Umweg führt über die Ampel am Bahnhofsvorplatz.
 
-Ergebnis: Sie sitzen im Zug. Die andere Straßenseite war tatsächlich der richtige Bahnsteig.
+Ergebnis: Alle sind mitgekommen. Die Grünphase an der Bahnhofsampel war heute der knappste Anschluss.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 8 bei Breite 8 und ist vollständig belegt. Zeilen 2 bis 7 haben jeweils Count 0 und bleiben vollständig leer.
 
@@ -1456,7 +1456,7 @@ Ergebnis: Sie sitzen im Zug. Die andere Straßenseite war tatsächlich der richt
 
 Status: Der Ersatzbus hält hinter dem Bahnhof. Die Abkürzung endet am Bauzaun.
 
-Ergebnis: Hinter Ihnen verschwindet der Bauzaun. Vor Ihnen fährt der Kaffeewagen durch den Zug.
+Ergebnis: Die Fahrt ging wieder auf der Schiene. Den Weg um den Bauzaun spart man sich besonders gern mit Gepäck.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 fordert alle acht Felder (0,0) bis (7,0). Spalte 6 fordert alle acht Felder (6,0) bis (6,7); beide Vollanker kreuzen sich in (6,0).
 
@@ -1464,23 +1464,23 @@ Ergebnis: Hinter Ihnen verschwindet der Bauzaun. Vor Ihnen fährt der Kaffeewage
 
 Status: Die Treppe zum Bus ist gesperrt. Der Umweg führt zum ausgefallenen Zug.
 
-Ergebnis: Die Bahn fährt vom Hausgleis ab. Das Schild mit der Umleitung darf unten an der Treppe bleiben.
+Ergebnis: Die Züge halten wieder. Für die gesperrte Treppe zum Bus wird kein weiterer Umweg ausgeschildert.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 0. Zeilen 0, 2, 4 und 6 fordern jeweils 7 bei sieben verbleibenden Feldern; Spalten 1 bis 7 sind dort belegt.
 
 ### S1-04-04-04 · Umweg am Blumenstand
 
-Status: Der Ausgang zum Gleis ist gesperrt. Auf dem Umweg durch die Halle blüht inzwischen der Flieder.
+Status: Der Weg zum Gleis führt am Blumenstand vorbei. Beim zweiten Umweg gibt es schon Stammkundenrabatt.
 
-Ergebnis: Sie erreichen den Zug mit einem Strauß. Für die Blumen hat der Umweg gereicht.
+Ergebnis: Die Pendler sind mit Blumen angekommen. Für die unfreiwillige Bahnhofsrunde gab es tatsächlich Rabatt.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 7 hat Count 8 und ist vollständig belegt. Zeilen 0 und 1 haben Count 0 und schließen ihre 16 Felder aus.
 
 ### S1-04-04-05 · Ersatzbus fährt am Ersatzhalt vorbei
 
-Status: Der Bus fährt zum Ersatzhalt. Ein Halt ist dort nicht vorgesehen.
+Status: Der Ersatzbus fährt an der Ersatzhaltestelle vorbei. Im Dienstplan ist dort kein Halt eingetragen.
 
-Ergebnis: Der Zug hält am richtigen Bahnsteig. Sie steigen aus, während Ihr Koffer noch neben Ihnen steht.
+Ergebnis: Die Pendler konnten am Ziel aussteigen. Für eine Haltestelle ist das offenbar eine erwähnenswerte Eigenschaft.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 1 hat Count 8 bei Höhe 8. Alle Felder (1,0) bis (1,7) sind belegt; die konkrete Gleisgeometrie ist noch offen.
 
@@ -1488,7 +1488,7 @@ Ergebnis: Der Zug hält am richtigen Bahnsteig. Sie steigen aus, während Ihr Ko
 
 Status: Der Weg zu Gleis 4 ist frei. Ihr Zug fährt inzwischen von Gleis 1.
 
-Ergebnis: Bitte bleiben Sie stehen. Ihr Gleis stimmt jetzt mit der Abfahrt überein.
+Ergebnis: Die Fahrgäste sind da. An Gleis 1 und Gleis 4 kennen sie sich inzwischen gleich gut aus.
 
 **INTERN · Einstieg:** 0-basiert: A an E/5 belegt (7,5). Der Einsercount in Spalte 7 lässt alle anderen Felder dieser Spalte leer.
 
@@ -1496,15 +1496,15 @@ Ergebnis: Bitte bleiben Sie stehen. Ihr Gleis stimmt jetzt mit der Abfahrt über
 
 Status: Der Aushang empfiehlt den Nachbarbahnhof. Zu Fuß überholen Sie den Ersatzbus.
 
-Ergebnis: Der Zug hält wieder hier. Ihre Schuhe sind trocken geblieben.
+Ergebnis: Der Zug hält wieder hier. Der Spaziergang zum Nachbarbahnhof ist ab sofort ein Freizeitangebot.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0 und 1 haben Count 0. Ihre 16 Felder bleiben leer; die mögliche Belegung liegt in Spalten 2 bis 7.
 
 ### S1-04-04-08 · Rückfahrt zum Anschluss
 
-Status: Ihr Anschluss fährt am vorigen Bahnhof. Zurück fährt nur Ihr Anschluss.
+Status: Die Auskunft empfiehlt zum Umsteigen den Bahnhof, durch den Sie gerade ohne Halt gefahren sind.
 
-Ergebnis: Der Anschluss ist erreicht. Der Zug fährt weiter, ohne Sie zurückzuverweisen.
+Ergebnis: Sie sind am Ziel. Die Rückfahrt zum Umsteigen ist für diese Reise vom Tisch.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 8 und ist vollständig belegt: (0,0) bis (0,7). Dieser Anker legt noch keine Gleisform fest.
 
@@ -1512,7 +1512,7 @@ Ergebnis: Der Anschluss ist erreicht. Der Zug fährt weiter, ohne Sie zurückzuv
 
 Status: Die Umleitung passt nicht mehr auf den Aushang. Der Rest hängt am Fahrkartenautomaten.
 
-Ergebnis: Die Tafel zeigt wieder Ihr Ziel. Eine zweite Landkarte ist für die Fahrt nicht nötig.
+Ergebnis: Die Bahn fährt wieder. Den zweiten Teil der Wegbeschreibung können wir vom Fahrkartenautomaten abnehmen.
 
 **INTERN · Einstieg:** 0-basiert: B an W/3 erzwingt (0,3). Count 1 der Spalte 0 schließt (0,0) bis (0,2) und (0,4) bis (0,7) aus.
 
@@ -1528,15 +1528,15 @@ Ergebnis: Die Strecke ist frei. Der Zug hält an einem Bahnhof, der noch steht.
 
 Status: Das Gleis wird im Zug angesagt. Zum Einsteigen benötigen Sie diese Angabe.
 
-Ergebnis: Die Durchsage nennt das Gleis vor der Abfahrt. Der Zug fährt trotzdem.
+Ergebnis: Alle haben den Zug gefunden. Die Ansage im Zug konnte ihnen danach immerhin die Gleisnummer bestätigen.
 
 **INTERN · Einstieg:** 0-basiert: A an W/7 belegt (0,7). Zeile 7 fordert ein Gleisfeld; (1,7) bis (7,7) bleiben leer.
 
-### S1-04-04-12 · Ersatzbus zurück zum Startbahnsteig
+### S1-04-04-12 · Ersatzbus zurück zum Startbahnhof
 
-Status: Der Bus bringt Sie zum Startbahnsteig zurück. Die Rundfahrt gilt als Anreise.
+Status: Der Bus bringt Sie zum Bahnhof zurück, an dem Sie eingestiegen sind. Die Rundfahrt gilt als Anreise.
 
-Ergebnis: Die Bahn fährt jetzt auf direktem Weg. Der Startbahnsteig ist zur Abwechslung nur einmal zu sehen.
+Ergebnis: Der Zug hat den Zielbahnhof erreicht. Damit ist er dem Ersatzbus um einen Bahnhof voraus.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 fordert bei Höhe 8 alle acht Felder (0,0) bis (0,7). Die volle linke Belegung verbindet die Zeileninformationen, ohne die Formen vorwegzunehmen.
 
@@ -1544,7 +1544,7 @@ Ergebnis: Die Bahn fährt jetzt auf direktem Weg. Der Startbahnsteig ist zur Abw
 
 Status: Der Bus hält laut Tafel am Parkplatz. Ihr Ticket gilt auch für den Fußweg.
 
-Ergebnis: Die Gleise sind wieder frei. Ihr Zug passiert den Parkplatz ohne Zwischenhalt.
+Ergebnis: Mit dem Zug sind alle angekommen. Den Fußweg zum Parkplatz kann die Auskunft aus dem Reiseplan streichen.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0 bis 5 haben jeweils Count 0. Alle 48 Felder dieser Zeilen bleiben leer; nur die beiden unteren Zeilen können Gleisfelder enthalten.
 
@@ -1552,15 +1552,15 @@ Ergebnis: Die Gleise sind wieder frei. Ihr Zug passiert den Parkplatz ohne Zwisc
 
 Status: Der Weg zum Bus ist ausgeschildert. Das erste Schild steht am Ziel.
 
-Ergebnis: Vom Zugfenster aus sehen Sie das Schild am Ziel. Von hier ist es tatsächlich gut zu finden.
+Ergebnis: Die Bahn ist durchgefahren. Wer das Schild an der Bushaltestelle sucht, darf sich den Fußweg diesmal sparen.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0 und 2 haben Count 8 bei Höhe 8. Beide Spalten sind vollständig belegt: (0,0) bis (0,7) und (2,0) bis (2,7).
 
 ### S1-05-01-03 · Fünf Minuten Fußweg laut Aushang
 
-Status: Laut Aushang sind es fünf Minuten zum Bus. Gemessen wurde ohne Ampeln.
+Status: Laut Aushang sind es fünf Minuten zum Bus. Bei der Messung waren alle vier Ampeln grün.
 
-Ergebnis: Die Schranke geht zu. Diesmal sitzen Sie im Zug auf der anderen Seite der Ampel.
+Ergebnis: Heute ging es auf der Schiene bis ans Ziel. Die fünf Minuten zum Ersatzbus kann die Auskunft ganz streichen.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 8 und ist vollständig belegt, einschließlich A an N/0. Ihre acht Felder sind (0,0) bis (7,0).
 
@@ -1568,31 +1568,31 @@ Ergebnis: Die Schranke geht zu. Diesmal sitzen Sie im Zug auf der anderen Seite 
 
 Status: Der Bus hält direkt hinter der Glastür. Die Tür öffnet erst morgen.
 
-Ergebnis: Ihr Zug fährt am Hausgleis ab. Hinter der verschlossenen Glastür kann morgen jemand lüften.
+Ergebnis: Den Ersatzbus hinter der Glastür braucht heute niemand. Der Zugang zur Bahn war offen.
 
 **INTERN · Einstieg:** 0-basiert: A an E/0 belegt (7,0). Zeile 0 hat Count 1; alle anderen Felder (0,0) bis (6,0) bleiben leer.
 
-### S1-05-01-05 · Ersatzbus hinter dem Bauzaun
+### S1-05-01-05 · Zehn Meter zum Bus, ein Kilometer zum Durchgang
 
 Status: Der Bus hält zehn Meter hinter dem Zaun. Der Durchgang liegt einen Kilometer weiter.
 
-Ergebnis: Der Zug hält auf Ihrer Seite des Zauns. Für die letzten zehn Meter reicht nun ein Türknopf.
+Ergebnis: Die Züge fahren wieder. Den Kilometer bis zur Lücke im Bauzaun können die Pendler sich sparen.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 1 fordert bei Breite 8 alle acht Felder. (0,1) bis (7,1) sind deshalb belegt; ihre Formen sind noch nicht bestimmt.
 
-### S1-05-01-06 · Haltestelle verlegt Schild bleibt stehen
+### S1-05-01-06 · Haltestelle verlegt, Schild bleibt
 
-Status: Die Haltestelle wurde verlegt. Am alten Schild steht: Sie sind hier.
+Status: Die Haltestelle wurde verlegt. Am alten Schild steht weiterhin „Sie sind hier“.
 
-Ergebnis: Ihr Zug fährt am neuen Schild vorbei. Auf dem alten steht weiterhin völlig richtig „Sie sind hier“.
+Ergebnis: Die Bahn fährt wieder. Den Weg zum Ersatzhalt verrät das alte Schild auch für die nächste Fahrt nicht.
 
 **INTERN · Einstieg:** 0-basiert: B an N/1 erzwingt (1,0). Der Einsercount der Zeile 0 schließt (0,0) und (2,0) bis (7,0) aus.
 
 ### S1-05-01-07 · Ersatzbus gleich nebenan auf dem Plan
 
-Status: Auf dem Plan steht der Bus gleich nebenan. Ein Zentimeter sind zwei Kilometer.
+Status: Die Ersatzhaltestelle liegt auf dem Plan direkt neben dem Bahnhof. Ein Zentimeter entspricht zwei Kilometern.
 
-Ergebnis: Die Räder rollen. Auf der Karte liegen Sie schon einen ganzen Zentimeter weiter.
+Ergebnis: Die Fahrgäste sind mit der Bahn angekommen. Den Zentimeter Fußweg auf dem Plan haben sie sich gern gespart.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 3 hat Count 8 und ist vollständig belegt. Zeilen 0 und 1 haben Count 0; ihre 16 Felder bleiben leer.
 
@@ -1600,7 +1600,7 @@ Ergebnis: Die Räder rollen. Auf der Karte liegen Sie schon einen ganzen Zentime
 
 Status: Bitte folgen Sie den gelben Pfeilen. Sie führen zum ausgefallenen Zug.
 
-Ergebnis: Die gelben Pfeile führen wieder zum Zug. Heute muss niemand einen davon umdrehen.
+Ergebnis: Die Bahn fährt wieder. Wer den falschen Pfeilen gefolgt ist, kam heute trotzdem am richtigen Gleis an.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 6 und 7 haben jeweils Count 0. (6,0) bis (6,7) und (7,0) bis (7,7) bleiben leer.
 
@@ -1608,7 +1608,7 @@ Ergebnis: Die gelben Pfeile führen wieder zum Zug. Heute muss niemand einen dav
 
 Status: Laut Ansage dauert der Fußweg zwölf Minuten. Der Bus wartet drei.
 
-Ergebnis: Sie sitzen im Zug. Für den Weg von der Bank zum Sitzplatz reichen die drei Minuten gut.
+Ergebnis: Die Bahn fährt wieder durch. Die fehlenden neun Minuten Fußweg muss jetzt niemand mehr aufholen.
 
 **INTERN · Einstieg:** 0-basiert: B an S/1 belegt (1,7). Zeile 7 hat Count 1; (0,7) und (2,7) bis (7,7) bleiben leer.
 
@@ -1616,23 +1616,23 @@ Ergebnis: Sie sitzen im Zug. Für den Weg von der Bank zum Sitzplatz reichen die
 
 Status: Der Zettel nennt den Bahnhof als Bushalt. Gemeint ist der im nächsten Ort.
 
-Ergebnis: Der Zug hält an Ihrem Bahnhof. Der gleichnamige Bushalt im Nachbarort bleibt ein Geheimtipp.
+Ergebnis: Die Bahn ist wieder am eigenen Bahnhof zu erreichen. Eine Ortsangabe wie „am Bahnhof“ genügt ausnahmsweise.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 6 und 7 haben Count 0. Ihre 16 Felder bleiben leer; Kopf- und Mittelgebiet liegen oberhalb dieser Grenze.
 
-### S1-05-01-11 · Fußweg zählt als erste Busfahrt
+### S1-05-01-11 · Zwölf Minuten Fahrt zu Fuß
 
-Status: Der Aushang zählt den Fußweg als Fahrt. Der erste Bus sind Ihre Schuhe.
+Status: „Zwölf Minuten Fahrt“ steht beim Fußweg zum Bus. Als Verkehrsmittel dienen Ihre Schuhe.
 
-Ergebnis: Ihre Schuhe stehen unter dem Sitz. Für den Rest der Fahrt sind die Räder zuständig.
+Ergebnis: Die Pendler sind mit dem Zug angekommen. Für die eigenen Schuhe muss niemand einen Fahrschein vorzeigen.
 
 **INTERN · Einstieg:** 0-basiert: A an S/7 erzwingt (7,7). Zeile 7 fordert nur ein Gleisfeld; (0,7) bis (6,7) bleiben leer.
 
 ### S1-05-01-12 · Haltestellenschild fährt im Bus
 
-Status: Das Haltestellenschild fährt im Bus mit. Bitte folgen Sie ihm zu Fuß.
+Status: Für die neue Haltestelle wird noch ein Schild gesucht. Es liegt laut Auskunft seit Montag im Ersatzbus.
 
-Ergebnis: Das Haltestellenschild bewegt sich am Fenster vorbei. Diesmal fährt Ihr Zug.
+Ergebnis: Die Bahn fährt wieder. Das Haltestellenschild kann der Bus jetzt in Ruhe an der Haltestelle ausladen.
 
 **INTERN · Einstieg:** 0-basiert: A an E/0 belegt (7,0). Der Einsercount der Zeile 0 lässt alle Felder (0,0) bis (6,0) leer.
 
@@ -1640,39 +1640,39 @@ Ergebnis: Das Haltestellenschild bewegt sich am Fenster vorbei. Diesmal fährt I
 
 Status: Am Bussteig fehlt der Bus. Der Fahrplan ist schon da.
 
-Ergebnis: Ihr Kaffee ist bei der Abfahrt noch warm. Bitte sichern Sie den Becher als Nachweis.
+Ergebnis: Die Bahn hat die Fahrgäste ans Ziel gebracht. Für den Bus gibt es bisher nur einen Fahrplan vorzuweisen.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 4 hat Count 8 und ist vollständig belegt. Zeilen 0, 6 und 7 haben Count 0 und bleiben leer.
 
 ### S1-05-02-02 · Ersatzhalt hinter dem Bahnhof
 
-Status: Der Aushang schickt Sie hinter den Bahnhof. Dort hängt derselbe Aushang.
+Status: Am Haupteingang steht „Bus hinter dem Bahnhof“. Hinter dem Bahnhof steht „Auskunft am Haupteingang“.
 
-Ergebnis: Ihr Rollkoffer rollt zum abfahrbereiten Zug. Die Ortsbesichtigung ist abgeschlossen.
+Ergebnis: Die Pendler sind mit der Bahn gefahren. Beide Aushänge hatten sie da schon auswendig gelernt.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 0. Alle acht Felder (0,0) bis (7,0) bleiben leer; der obere Rand ist damit für weitere Belegung ausgeschlossen.
 
 ### S1-05-02-03 · Busankunft nur per Durchsage
 
-Status: Die Durchsage kündigt den Bus an. Lautsprecher können nicht fahren.
+Status: Seit halb acht kündigt die Ansage den Bus an. Die Ansage kommt alle zwei Minuten. Der Bus noch nicht.
 
 Ergebnis: Am Gleis öffnen sich Zugtüren. Dieses Geräusch braucht keine Durchsage.
 
 **INTERN · Einstieg:** 0-basiert: A an E/7 belegt (7,7). Zeile 7 hat Count 1 und schließt (0,7) bis (6,7) aus; die Fortsetzung nach (7,6) ist erzwungen. Die weiteren Schritte benötigen die übrigen Zeilen- und Spaltenreste.
 
-### S1-05-02-04 · Kleinbus ersetzt vier Wagen
+### S1-05-02-04 · Kleinbus für den Berufsverkehr
 
-Status: Ein Kleinbus steht für den Zug bereit. Vier Wagen passen laut Plan hinein.
+Status: Für alle vom Bahnsteig ist ein Kleinbus bestellt. Die Auskunft bittet darum, beim Warten enger aufzurücken.
 
-Ergebnis: Die Zugbegleitung meldet Platz für alle. Vier Wagen wurden durch vier Wagen ersetzt.
+Ergebnis: Die Pendler haben das Ziel per Bahn erreicht. Die Frage, wer in den Kleinbus gedurft hätte, bleibt der Auskunft erspart.
 
 **INTERN · Einstieg:** 0-basiert: B an N/7 belegt (7,0). Spalte 7 hat Count 1; (7,1) bis (7,7) bleiben leer. Dieser lokale Anker klärt nur den Eintritt, danach sind mehrere mittlere Restcounts zu kombinieren.
 
-### S1-05-02-05 · Anschluss fährt vor dem Ersatzbus
+### S1-05-02-05 · Anschlusszug fährt vor Busankunft
 
-Status: Der Anschluss fährt vor dem Bus ab. So bleibt er pünktlich.
+Status: Der Anschlusszug fährt drei Minuten vor Ankunft des Ersatzbusses. Beide gelten als aufeinander abgestimmt.
 
-Ergebnis: Ihr Zug fährt erst nach Ihrer Ankunft ab. Wir melden keinen Rechenfehler.
+Ergebnis: Die Pendler sind mit der Bahn angekommen. Am Busfahrplan kann die Auskunft in Ruhe weiterrechnen.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). Spalte 0 hat Count 1 und schließt (0,1) bis (0,7) aus. Der Eintritt ist damit lokal geklärt; die Belegung der übrigen Gebiete folgt erst aus kombinierten Restzahlen.
 
@@ -1680,15 +1680,15 @@ Ergebnis: Ihr Zug fährt erst nach Ihrer Ankunft ab. Wir melden keinen Rechenfeh
 
 Status: Ihr Ersatzbus steht vor der roten Ampel. Die Schienen daneben sind frei.
 
-Ergebnis: Sie fahren wieder auf Schienen. Die rote Ampel darf ohne Sie weiterleuchten.
+Ergebnis: Die Züge fahren wieder. Zum ersten Mal heute war die rote Ampel allein Sache des Busfahrers.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). Count 1 in Zeile 0 macht (1,0) bis (8,0) leer. Dies ist ein sicherer lokaler Anker des 9×9-Felds.
 
 ### S1-05-02-07 · Zwei Minuten bis zum Ersatzbus
 
-Status: Die Tafel meldet zwei Minuten Wartezeit. Die Stunde zählt nicht mit.
+Status: Laut Auskunft kommt der Bus in zwei Minuten. Seit einer Stunde bekommt jeder, der fragt, dieselbe Antwort.
 
-Ergebnis: Die Tafel zeigt die Abfahrt an. Diesmal bewegt sich auch der Zug.
+Ergebnis: Die Pendler sind mit dem Zug angekommen. Auf Nachfrage soll der Bus jetzt in zwei Minuten kommen.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 hat Count 9 bei Breite 9. Alle neun Felder (0,0) bis (8,0) sind belegt; dazu gehört A an N/0.
 
@@ -1696,15 +1696,15 @@ Ergebnis: Die Tafel zeigt die Abfahrt an. Diesmal bewegt sich auch der Zug.
 
 Status: Der Ersatzhalt wurde verlegt. Der Bus hält noch am alten Pfeil.
 
-Ergebnis: Die Taube bleibt auf dem alten Pfeil sitzen. Alle anderen fahren vom richtigen Gleis ab.
+Ergebnis: Die Züge fahren wieder. Der Busfahrer nutzt die nächste Leerfahrt zur Suche nach der neuen Haltestelle.
 
 **INTERN · Einstieg:** 0-basiert: A an S/8 belegt (8,8). Zeile 8 hat Count 1, daher sind (0,8) bis (7,8) leer.
 
-### S1-05-02-09 · Sonntagsfahrplan am Montag
+### S1-05-02-09 · Nur an Schultagen
 
-Status: Am Ersatzhalt hängt der Sonntagsfahrplan. Montag ist nicht vorgesehen.
+Status: Der Ersatzbus fährt laut Aushang nur an Schultagen. Die Sperrung der Bahnstrecke gilt auch in den Ferien.
 
-Ergebnis: Für Montag steht eine Abfahrt auf der Tafel. Der Tag wurde in die Woche aufgenommen.
+Ergebnis: Der Zug fährt wieder. Das Abfahrtsdatum lässt sich ohne Schulkalender bestimmen.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 0, 2 und 4 haben jeweils Count 9 bei Höhe 9. Alle Felder dieser drei Spalten sind sicher belegt.
 
@@ -1712,23 +1712,23 @@ Ergebnis: Für Montag steht eine Abfahrt auf der Tafel. Der Tag wurde in die Woc
 
 Status: Der Bus fährt im Kreis um den Bahnhof. Jede Runde gilt als neue Verbindung.
 
-Ergebnis: Vom nächsten Bahnsteig ist der Startbahnhof nicht zu sehen. Das gilt als Fortschritt.
+Ergebnis: Der Zug hat die Fahrgäste zum Ziel gebracht. Eine weitere Runde um den Startbahnhof hat niemand gebucht.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 8 hat Count 0. Zeilen 4, 6 und 8 fordern jeweils 8 Gleisfelder; die verbleibenden acht Felder in Spalten 0 bis 7 sind dort sämtlich belegt.
 
 ### S1-05-02-11 · Bus laut Anzeige bereits angekommen
 
-Status: Ihr Bus ist laut Tafel angekommen. Bitte steigen Sie in die Anzeige ein.
+Status: Die Anzeige meldet die Ankunft des Busses. An der Haltestelle winken die Wartenden in beide Richtungen.
 
-Ergebnis: Ein echter Zug fährt ab. Die Tafel verzichtet auf eine Gegendarstellung.
+Ergebnis: Am Zug waren sich Anzeige und Fahrgäste einig: Er ist tatsächlich angekommen.
 
 **INTERN · Einstieg:** 0-basiert: B an N/3 belegt (3,0). Zeile 0 fordert nur ein Gleisfeld; (0,0) bis (2,0) und (4,0) bis (8,0) bleiben leer.
 
 ### S1-05-02-12 · Ersatzbus bekommt einen Ersatzbus
 
-Status: Am Bus hängt ein Zettel: Ersatzbus folgt. Der hat denselben Zettel.
+Status: Am Bus hängt ein Zettel mit der Aufschrift „Ersatzbus folgt“. Am nächsten Bus hängt derselbe Zettel.
 
-Ergebnis: Ein Bus bleibt übrig, die Bahn fährt. Sein Zettel wird nicht mehr als Fahrzeug gezählt.
+Ergebnis: Zum Glück fährt die Bahn wieder. Wie der Ersatz für den Ersatzbus heißt, muss heute niemand mehr durchsagen.
 
 **INTERN · Einstieg:** 0-basiert: A an S/8 belegt (8,8). Der Einsercount in Spalte 8 lässt (8,0) bis (8,7) leer.
 
@@ -1736,15 +1736,15 @@ Ergebnis: Ein Bus bleibt übrig, die Bahn fährt. Sein Zettel wird nicht mehr al
 
 Status: Ihr Zug fährt ein. Der Bus ist pünktlich ohne Sie abgefahren.
 
-Ergebnis: Die Schienen führen wieder bis ans Ziel. Sie bleiben sitzen, während der Bus abfährt.
+Ergebnis: Die Bahn fährt wieder bis ans Ziel. Der Umstieg auf den längst abgefahrenen Bus entfällt.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 0 fordert 9 bei Breite 9 und ist vollständig belegt. Spalte 8 fordert ebenfalls 9 bei Höhe 9 und ist vollständig belegt; beide treffen sich in (8,0).
 
-### S1-05-03-02 · Ersatzhalt am falschen Ausgang
+### S1-05-03-02 · Ersatzbus hinter dem Bahnhofsgebäude
 
-Status: Der Bus hält hinter dem Bahnhof. Der einzige Ausgang liegt vorne.
+Status: Der Bus hält hinter dem Bahnhof. Einen Ausgang gibt es nur vorn. Die Auskunft nennt das einen kurzen Umstieg.
 
-Ergebnis: Die Türen öffnen sich vorn am Bahnhof. Ihr Zug hat Ihnen die Runde ums Gebäude erspart.
+Ergebnis: Die Pendler sind mit der Bahn angekommen. Die Runde ums Bahnhofsgebäude bleibt ihnen erspart.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 0. Zeilen 0, 6 und 8 haben jeweils Count 8; ihre acht Felder in Spalten 1 bis 8 sind belegt.
 
@@ -1752,63 +1752,63 @@ Ergebnis: Die Türen öffnen sich vorn am Bahnhof. Ihr Zug hat Ihnen die Runde u
 
 Status: Der Aufzug zum Bus ist gesperrt. Die Treppe gilt als gleichwertiger Ersatz.
 
-Ergebnis: Der Aufzug fährt wieder. Ihr Rollkoffer bleibt heute ein Rollkoffer.
+Ergebnis: Die Bahn fährt wieder durch. Zum Ersatzbus muss heute niemand den Koffer die Treppe hochtragen.
 
 **INTERN · Einstieg:** 0-basiert: A an W/0 belegt (0,0). Count 1 der Zeile 0 schließt (1,0) bis (8,0) aus.
 
-### S1-05-03-04 · Anschlussbus bleibt verschlossen
+### S1-05-03-04 · Anschlussbus ohne Einstieg
 
-Status: Der Bus steht mit geschlossenen Türen da. Laut Anzeige sind Sie angekommen.
+Status: Am Bus steht „Einstieg vorn“. An der Vordertür steht „Außer Betrieb“.
 
-Ergebnis: Ihr Zug hält und die Türen gehen auf. Sie dürfen der Anzeige jetzt tatsächlich glauben.
+Ergebnis: Die Fahrgäste sind mit der Bahn angekommen. Für den Einstieg reichte diesmal eine offene Tür.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 8 hat Count 9 bei Breite 9. (0,8) bis (8,8) sind sämtlich belegt, darunter A an W/8.
 
 ### S1-05-03-05 · Anschlusszug auf ein anderes Gleis verlegt
 
-Status: Ihr Zug fährt jetzt an Gleis 8. Der Wegweiser vom Bus kennt nur Gleis 1.
+Status: Der Anschlusszug wurde auf Gleis 8 verlegt. Am Bussteig weist der einzige Pfeil immer noch zu Gleis 1.
 
-Ergebnis: Die Durchsage nennt das richtige Gleis. Ihr Zug steht freundlicherweise dort.
+Ergebnis: Der Weg zur Bahn hat sich herumgesprochen. Die Pendler bitten für morgen trotzdem um ein Schild.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 0. Alle neun Felder (0,0) bis (0,8) bleiben leer; die Querarme liegen in den verbleibenden Spalten.
 
 ### S1-05-03-06 · Keine Gehzeit zwischen Bus und Zug
 
-Status: Der Bus kommt um 8.10 Uhr. Ihr Zug fährt um 8.10 Uhr hinter dem Parkhaus.
+Status: Der Bus kommt um 8.10 Uhr. Der Anschlusszug fährt um 8.10 Uhr. Zwischen Bus und Gleis liegt das Parkhaus.
 
-Ergebnis: Drei Minuten bis zur Abfahrt bleiben frei. Gehen ist wieder Teil des Fahrplans.
+Ergebnis: Die Bahn fährt durch. Für den Weg ums Parkhaus fehlt im Busfahrplan weiterhin jede Minute.
 
 **INTERN · Einstieg:** 0-basiert: B an E/7 belegt (8,7). Zeile 7 hat Count 1; (0,7) bis (7,7) bleiben leer.
 
-### S1-05-03-07 · Direktbus mit zwölf Zwischenhalten
+### S1-05-03-07 · Zwölf Halte bis zum Bahnhof
 
-Status: Der Bus fährt direkt zum Anschlusszug. Die zwölf Zwischenhalte zählen nicht.
+Status: Der Ersatzbus fährt zum Nachbarbahnhof. Die Auskunft empfiehlt einen Fensterplatz für die zwölf Zwischenhalte.
 
-Ergebnis: Ihr Anschluss fährt mit Ihnen ab. Für die entfallene Stadtrundfahrt gibt es keinen Ersatz.
+Ergebnis: Der Zug hat den Nachbarbahnhof erreicht. Für die entfallene Stadtrundfahrt gibt es keinen Ersatz.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 8 hat Count 9 bei Breite 9. Alle Felder (0,8) bis (8,8) sind belegt, einschließlich B an S/8.
 
-### S1-05-03-08 · Bahnhofsuhr meldet Anschluss verpasst
+### S1-05-03-08 · Anschluss nach Bahnhofsuhr verpasst
 
-Status: Die Bahnhofsuhr geht zehn Minuten vor. Laut Tafel sind Sie schon zu spät.
+Status: Die Bahnhofsuhr geht zehn Minuten vor. Wer nach dem Anschluss fragt, den verweist die Auskunft auf diese Uhr.
 
-Ergebnis: Die Uhren stimmen überein. Der Zug ist noch da. Beides wird dokumentiert.
+Ergebnis: Der Zug hat sein Ziel erreicht. Die genaue Zeit liefert heute eine Armbanduhr.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 8 hat Count 0. Zeilen 2 und 4 fordern jeweils 8 bei acht verbleibenden Feldern; (0,2) bis (7,2) und (0,4) bis (7,4) sind belegt.
 
 ### S1-05-03-09 · Wegweiser zum Ersatzbus führen im Kreis
 
-Status: Die Pfeile führen zum Ersatzbus. Am Ende steht wieder der erste Pfeil.
+Status: Der letzte Wegweiser zum Ersatzbus steht neben dem ersten. Von einer Bushaltestelle ist nichts zu sehen.
 
-Ergebnis: Vom Fenster aus sehen die Pfeile fast wie ein Kreis aus. Ihr Zug fährt geradeaus.
+Ergebnis: Die Pendler sind mit dem Zug angekommen. Den Rundweg zum Ersatzbus buchen wir heute als freiwilligen Spaziergang.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 1 hat Count 9 bei Breite 9. Alle neun Felder (0,1) bis (8,1) sind belegt; ihre Formen sind noch offen.
 
 ### S1-05-03-10 · Anschlussbus wartet nur auf der Tafel
 
-Status: Die Tafel meldet einen wartenden Bus. Er wartet jetzt am nächsten Bahnhof.
+Status: Laut Tafel wartet der Ersatzbus auf die Fahrgäste. Laut Fahrer wartet er am nächsten Bahnhof.
 
-Ergebnis: Die Bahn fährt den Anschluss selbst. Auf der Tafel ist wieder Platz für eine Gleisnummer.
+Ergebnis: Die Fahrgäste konnten mit der Bahn durchfahren. Ob der angekündigte Bus wartet, darf jemand anderes nachsehen.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0 bis 2 und Spalten 6 bis 8 haben jeweils Count 0. Alle betroffenen Felder bleiben leer; aktiv ist der Bereich Spalten 0 bis 5, Zeilen 3 bis 8.
 
@@ -1816,39 +1816,39 @@ Ergebnis: Die Bahn fährt den Anschluss selbst. Auf der Tafel ist wieder Platz f
 
 Status: Der Aushang nennt den Bus um 9 Uhr. Gemeint ist der 4. Mai 1987.
 
-Ergebnis: Das Datum auf Ihrer Fahrkarte stimmt. Ihr Zug ist noch am selben Tag angekommen.
+Ergebnis: Die Bahn hat alle ans Ziel gebracht. Den Aushang vom Mai 1987 kann das Archiv zurückhaben.
 
 **INTERN · Einstieg:** 0-basiert: B an W/1 belegt (0,1). Spalte 0 hat Count 1 und schließt ihre übrigen acht Felder aus.
 
-### S1-05-03-12 · Zug und Ersatzbus warten aufeinander
+### S1-05-03-12 · Bus wartet auf die Freigabe
 
-Status: Der Bus wartet auf den Zug. Der Zug kommt erst, wenn der Bus da ist.
+Status: Der Ersatzbus darf los, sobald der Zug abgesagt ist. Der Zug wird erst abgesagt, wenn der Ersatzbus losfährt.
 
-Ergebnis: Bus und Zug sind da. Die Durchsage bittet darum, dieses Verfahren nicht zu erwarten.
+Ergebnis: Die Bahn fährt wieder. Damit war heute wenigstens klar, wer zuerst abfahren darf.
 
 **INTERN · Einstieg:** 0-basiert: A an E/8 belegt (8,8). Spalte 8 fordert nur dieses Gleisfeld; (8,0) bis (8,7) bleiben leer.
 
 ### S1-05-04-01 · Ersatzbus am anderen Ausgang
 
-Status: Der Bus hält am anderen Ausgang. Ihr Zugticket enthält keinen Kompass.
+Status: „Bus am anderen Ausgang“ steht an beiden Ausgängen. Der Fahrer wartet auf dem Bahnhofsvorplatz.
 
-Ergebnis: Die Bahn fährt wieder. Zur Abfahrt genügt jetzt der Weg bis zur Zugtür.
+Ergebnis: Heute sind alle mit dem Zug angekommen. Die beiden Schilder können einander weiter den Weg weisen.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0 bis 2 und Spalten 4 bis 8 haben Count 0. Alle betroffenen Felder bleiben leer; mögliche Gleisfelder liegen in Spalten 0 bis 3 und Zeilen 3 bis 8.
 
 ### S1-05-04-02 · Abfahrtszeit fehlt am Bussteig
 
-Status: Am Bussteig hängt der Zugfahrplan. Die Buszeiten bleiben Privatsache.
+Status: Am Bussteig hängt der Zugfahrplan. Die Abfahrtszeit des Busses kennt bisher nur der Fahrer.
 
-Ergebnis: Auf der Tafel steht eine Abfahrt. Am Gleis steht sogar das passende Fahrzeug.
+Ergebnis: Die Bahn fährt wieder. Für die Züge stimmt der Fahrplan, der am Bussteig hängt.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 5 hat Count 9 bei Höhe 9 und ist vollständig belegt. In den Zeilen 2, 3 und 4 mit Count 1 sind deshalb nur (5,2), (5,3) und (5,4) belegt; die anderen Felder dieser Zeilen sind leer.
 
-### S1-05-04-03 · Ersatzbus mit begrenztem Platz
+### S1-05-04-03 · Zwei Warteschlangen für einen Bus
 
-Status: Der Bus ist voll. Acht Wagen wurden durch einen Mittelgang ersetzt.
+Status: Am Ersatzhalt gibt es zwei Warteschlangen. Ein zweiter Bus ist dafür nicht vorgesehen.
 
-Ergebnis: Alle Wagen rollen. Die versprochene Kapazität hat wieder Türen.
+Ergebnis: Die Fahrgäste sind per Bahn angekommen. Wer an welchem Ende der Haltestelle zuerst da war, spielt keine Rolle mehr.
 
 **INTERN · Einstieg:** 0-basiert: Zeile 8 hat Count 0 und bleibt leer. Spalten 0, 2 und 4 fordern jeweils 8; bei nur acht verbleibenden Zeilen sind ihre Felder in Zeilen 0 bis 7 vollständig belegt.
 
@@ -1856,15 +1856,15 @@ Ergebnis: Alle Wagen rollen. Die versprochene Kapazität hat wieder Türen.
 
 Status: Der Automat steht am gesperrten Gleis. Der Fahrkartenverkauf läuft stabil.
 
-Ergebnis: Ihre Fahrkarte gilt, der Zug fährt. Der Weg zum Automaten ist kein Reiseabschnitt mehr.
+Ergebnis: Die Fahrkarten gab es schließlich am Schalter. Der Automat am gesperrten Gleis hatte einen ruhigen Tag.
 
 **INTERN · Einstieg:** 0-basiert: A an E/2 erzwingt (8,2). Spalte 8 hat Count 2; nach diesem sicheren Eintritt bleibt dort genau ein weiteres Gleisfeld zu bestimmen.
 
 ### S1-05-04-05 · Ersatzbus nur über Stufen erreichbar
 
-Status: Der Aushang verspricht einen kurzen Weg zum Bus. Die drei Treppen zeichnet er als gerade Linie.
+Status: Der Weg zum Ersatzbus gilt auf dem Aushang als stufenlos. Die drei Treppen fehlen auf der Zeichnung.
 
-Ergebnis: Ihr Koffer rollt bis in den Zug. Die Rollen haben den ganzen Weg Bodenkontakt.
+Ergebnis: Die Bahn fährt wieder durch. Der Koffer ist am Ziel und musste zu keiner Bushaltestelle getragen werden.
 
 **INTERN · Einstieg:** 0-basiert: B an S/5 belegt (5,8). Zeile 8 hat Count 1 und schließt (0,8) bis (4,8) sowie (6,8) bis (8,8) aus.
 
@@ -1872,15 +1872,15 @@ Ergebnis: Ihr Koffer rollt bis in den Zug. Die Rollen haben den ganzen Weg Boden
 
 Status: Der Anschlussbus ist weg. Ihr Umstieg bleibt im Fahrplan möglich.
 
-Ergebnis: Die Durchsage nennt den Anschluss. Diesmal steht er noch am Bahnsteig.
+Ergebnis: Die Bahn fährt wieder bis ans Ziel. Den verpassten Anschluss können wir aus der Wegbeschreibung streichen.
 
 **INTERN · Einstieg:** 0-basiert: B an S/6 belegt (6,9). Zeile 9 hat Count 1; alle anderen Felder dieser untersten Zeile im 10×10-Raster bleiben leer.
 
 ### S1-05-04-07 · Ersatzhalt ohne Halt
 
-Status: Der Bus passiert die Ersatzhaltestelle. Das Schild ersetzt nur das Schild.
+Status: Am Ersatzhalt steht schon das neue Schild. Dass der Bus hier halten soll, fehlt noch in seinem Fahrplan.
 
-Ergebnis: Die Zugbegleitung bestätigt: Sie können hier aussteigen. Das Schild ist wieder ein Hinweis, kein Denkmal.
+Ergebnis: Die Züge halten wieder am Bahnhof. Auf diesem Fahrplan steht der Halt schon länger.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 8 und 9 haben jeweils Count 0. Die 20 Felder (0,8) bis (9,8) und (0,9) bis (9,9) bleiben leer.
 
@@ -1888,15 +1888,15 @@ Ergebnis: Die Zugbegleitung bestätigt: Sie können hier aussteigen. Das Schild 
 
 Status: Der Bus fährt im Kreis. Die Verbindung zum Ausgangspunkt ist gesichert.
 
-Ergebnis: Laut Pressestelle wurde ein weiterer Bahnhof erreicht. Es ist nicht wieder derselbe.
+Ergebnis: Der Zug hat den Zielbahnhof erreicht. Damit ist er weiter gekommen als der Bus bei seiner Rundfahrt.
 
 **INTERN · Einstieg:** 0-basiert: Spalten 8 und 9 haben Count 0. Ihre zwanzig Felder bleiben leer; die mögliche Kopfbelegung liegt in Spalten 0 bis 7.
 
-### S1-05-04-09 · Keine Verspätung auf leerer Tafel
+### S1-05-04-09 · Keine Verspätung eingetragen
 
-Status: Die Tafel meldet keine Verspätung. Busse sind dort nicht eingetragen.
+Status: Im Bericht zum Ersatzverkehr steht keine Verspätung. Das Feld für die durchgeführten Fahrten ist auch leer.
 
-Ergebnis: Auf der Tafel steht die Abfahrt, am Gleis fährt die Bahn. Beide meinen heute dasselbe.
+Ergebnis: Die Pendler sind mit dem Zug angekommen. Der Bericht zum Ersatzverkehr kann geschlossen werden. Beide Felder bleiben leer.
 
 **INTERN · Einstieg:** 0-basiert: Zeilen 0, 1 und 2 haben Count 0. Alle dreißig Felder dieser oberen Zeilen bleiben leer; die mögliche Belegung beginnt in Zeile 3.
 
@@ -1904,7 +1904,7 @@ Ergebnis: Auf der Tafel steht die Abfahrt, am Gleis fährt die Bahn. Beide meine
 
 Status: Der Ersatzhalt wurde verlegt. Am neuen Standort hängt der Fahrplan von 1998.
 
-Ergebnis: Abfahrt am Gleis. Die drei Ersatzhaltestellen dürfen unter sich bleiben.
+Ergebnis: Die Bahn fährt wieder durch. Wo der Ersatz für die Ersatzhaltestelle liegt, muss jetzt niemand mehr herausfinden.
 
 **INTERN · Einstieg:** 0-basiert: Spalte 0 hat Count 10 bei Höhe 10 und ist vollständig belegt. Zeilen 0 bis 5 haben Count 1; ihre einzigen Gleisfelder liegen damit in Spalte 0, alle übrigen Felder dieser sechs Zeilen sind leer.
 
@@ -1912,7 +1912,7 @@ Ergebnis: Abfahrt am Gleis. Die drei Ersatzhaltestellen dürfen unter sich bleib
 
 Status: Der Bus bleibt stehen. Die Lage ist seit Dienstag stabil.
 
-Ergebnis: Beim Anfahren schwappt der Kaffee über. Die Bewegung ist damit amtlich bestätigt.
+Ergebnis: Der Zug ist angekommen. Die Pressestelle hat „stabiler Betrieb“ im Bericht stehen lassen. Diesmal passt es.
 
 **INTERN · Einstieg:** 0-basiert: A an S/0 erzwingt (0,9). Die unterste Zeile 9 hat Count 1; (1,9) bis (9,9) sind leer.
 
@@ -1920,7 +1920,7 @@ Ergebnis: Beim Anfahren schwappt der Kaffee über. Die Bewegung ist damit amtlic
 
 Status: Der letzte Bus entfällt. Das Warten gilt jetzt als durchgehende Verbindung.
 
-Ergebnis: Der letzte Zug erreicht B. Alle Störungen behoben. Vorerst.
+Ergebnis: Der Zug ist am Ziel. Auf dieser Strecke ist der Ersatzverkehr damit erledigt. Vorerst.
 
 **INTERN · Einstieg:** 0-basiert: A an E/0 belegt (9,0). Zeile 0 hat Count 1; (0,0) bis (8,0) bleiben leer. Von (9,0) kann die Strecke wegen dieses Ausschlusses nur nach (9,1) fortsetzen.
 

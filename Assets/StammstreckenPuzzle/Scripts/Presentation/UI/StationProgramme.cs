@@ -14,7 +14,7 @@ namespace STP.Presentation.UI
         [Serializable] internal sealed class Jubilee { public string condition="",text=""; }
         [Serializable] internal sealed class Tutorial { public int step=0;public string text=""; }
         [Serializable] internal sealed class Sign { public string title="",line="",endless="",note=""; }
-        [Serializable] internal sealed class Proof { public string statement="";public string[] remarks=Array.Empty<string>(); }
+        [Serializable] internal sealed class Proof { public string[] statements=Array.Empty<string>(); }
         [Serializable] internal sealed class Season { public string greyedNext="",endless="",revision=""; }
         [Serializable] internal sealed class Lines
         {

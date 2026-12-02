@@ -267,7 +267,7 @@ namespace STP.Bootstrap
                 return texts!.Resolve(index,string.Empty,string.Empty);
             }
             return new ProductionPuzzleDisplay(string.Empty,string.Empty,"Neue Gleise, neuer Fahrplan",
-                "Verbinde die beiden Anschlüsse. Die Zahlen zeigen die belegten Felder.","Dein Zug ist angekommen.");
+                "Verbinden Sie A und B. Die Randzahlen geben an, wie viele Gleisfelder in jede Zeile und Spalte gehören.","Ihr Zug ist in B angekommen.");
         }
         private async Task ExportAsync()
         {

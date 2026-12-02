@@ -302,8 +302,8 @@ Button:active { background-color: #FFE7A0; }
 .puzzle-subheader { background-color: #0F4BA0; border-bottom-color: #122E54; border-bottom-width: 6px; }
 .puzzle-phase { color: white; font-size: 23px; -unity-font-definition: url("../Art/Fonts/IBMPlexSansCondensed-SemiBold.ttf"); }
 .puzzle-time { color: white; }
-.delay { color: #FF964D; font-size: 12px; -unity-text-align: middle-right; }
-.target-times { color: white; font-size: 10px; flex-shrink: 1; }
+.delay { white-space: normal; color: #FF964D; font-size: 12px; -unity-text-align: middle-right; }
+.target-times { white-space: normal; color: white; font-size: 10px; flex-shrink: 1; }
 .service-banner, .station-alert { color: #283547; background-color: #FFF6DF; border-left-width: 8px; border-left-color: #FF6A13; padding: 6px 10px; white-space: normal; font-size: 13px; }
 .puzzle-count { border-radius: 6px; border-width: 1px; border-color: #9D896B; background-color: #F3E9CE; }
 .puzzle-count--exact { color: #706F69; background-color: #CEC9B9; }
@@ -358,6 +358,8 @@ Button:active { background-color: #FFE7A0; }
 .native-station .puzzle-heading { flex-basis: 0; }
 .native-station .board-clock { width: 58px; flex-shrink: 0; }
 .puzzle-heading { overflow: hidden; }
+.station-still .puzzle-header { height: auto; min-height: 78px; }
+.station-still .puzzle-title { white-space: normal; max-height: none; }
 .filing-cabinet { background-color: #749391; border-color: #475F5E; }
 .filing-cabinet .map-node { border-radius: 4px; border-color: #876841; background-color: #EFDFB9; color: #594936; }
 #result-video { margin-top: 18px; border-top-width: 3px; border-color: #887B62; font-size: 12px; }
@@ -374,7 +376,8 @@ Button:active { background-color: #FFE7A0; }
 .concourse .object-control { width: 46%; max-width: 46%; min-width: 0; }
 .native-station .nav-button.object-control { min-width: 0; padding: 25px 2px 2px; -unity-text-align: middle-center; white-space: nowrap; font-size: 12px; }
 .native-station .nav-button .station-icon { top: 2px; left: 50%; width: 22px; height: 22px; translate: -50% 0; }
-.proof-statement { display: none; }
+.proof-journey, .proof-statement { display: none; }
+.native-station .proof-journey { display: flex; }
 .native-station .proof-statement { display: flex; white-space: normal; color: #554E41; font-size: 13px; margin: 5px 0 9px; }
 
 .native-station .text-button, .native-station .small-button, .native-station .settings-volume {

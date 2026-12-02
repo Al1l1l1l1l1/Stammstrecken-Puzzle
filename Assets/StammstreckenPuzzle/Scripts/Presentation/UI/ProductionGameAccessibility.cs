@@ -83,7 +83,8 @@ namespace STP.Presentation.UI
             if(element is Button button)
             {
                 var label=string.IsNullOrWhiteSpace(button.text)?button.tooltip:button.text;
-                if(!string.IsNullOrWhiteSpace(button.tooltip)&&(button.ClassListContains("puzzle-cell")||button.ClassListContains("tool-button")||button.text=="‹"))label=button.tooltip;
+                if(!string.IsNullOrWhiteSpace(button.tooltip)&&(button.ClassListContains("puzzle-cell")||button.ClassListContains("tool-button")||button.text=="‹"||button.text=="›"))label=button.tooltip;
+                if(button.ClassListContains("map-node")&&!string.IsNullOrWhiteSpace(button.tooltip))label+=". "+button.tooltip;
                 if(!string.IsNullOrWhiteSpace(label))Update(element,label,AccessibilityRole.Button,parent,visited,ref changed);
                 return;
             }

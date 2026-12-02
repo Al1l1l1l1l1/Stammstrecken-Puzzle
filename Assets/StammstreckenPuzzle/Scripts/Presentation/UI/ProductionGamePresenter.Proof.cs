@@ -37,6 +37,15 @@ namespace STP.Presentation.UI
                 if(t>=1||resultAttempt!=proof)coin.RemoveFromHierarchy();
             });tick.Every(16);
         }
+        private (string title,string route,string grid,string time,string rating,string statement,string shareTitle) ReadProof()
+        {
+            int stars=StarsForThisRide();
+            string route=Require<Label>("proof-journey").text;
+            var rating=(stars==0?"":new string('★',stars)+"  ")+W("stamp-"+stars);
+            return (W("certificate"),route,view!.Width+"×"+view.Height,Require<Label>("result-time").text,
+                rating,Require<Label>("proof-statement").text,W("share-title"));
+        }
+
         private void ShareProof()
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -45,10 +54,8 @@ namespace STP.Presentation.UI
             using var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer");
             using var activity=player.GetStatic<AndroidJavaObject>("currentActivity");
             using var sharing=new AndroidJavaClass("com.stp.railway.PunctualityProof");
-            var stars=Mathf.Clamp(model?.State.Progress?.SelectedStars??0,0,3);
-            sharing.CallStatic("share",activity,W("certificate"),Require<Label>("puzzle-context").text,
-                view.Width+"×"+view.Height,Require<Label>("result-time").text,new string('★',stars)+"  "+W("stamp-"+stars),
-                programme.Voice.proofOfPunctuality.statement,W("share-title"));
+            var proof=ReadProof();
+            sharing.CallStatic("share",activity,proof.title,proof.route,proof.grid,proof.time,proof.rating,proof.statement,proof.shareTitle);
 #endif
         }
     }

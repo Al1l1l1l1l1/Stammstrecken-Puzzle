@@ -15,6 +15,7 @@ namespace STP.Bootstrap
         private bool generatingEndless;
         private readonly Func<string> nextEndlessSeed;
         private string? activeEndlessTextId,activeEndlessProfile;
+        private EndlessStarCalibration? activeEndlessCalibration;
         private void BindEndless()
         {
             if(composition.EndlessPolicy==null||composition.EndlessProfileIds.Count==0)return;
@@ -27,7 +28,7 @@ namespace STP.Bootstrap
         {
             var item=State?.Endless.OpenEndless.SingleOrDefault(e=>e.Id==id);
             if(item?.Descriptor.Parameters is SearchGeneratorParameters parameters)
-            {activeEndlessTextId=id;activeEndlessProfile=parameters.ProfileId;}
+            {activeEndlessTextId=id;activeEndlessProfile=parameters.ProfileId;activeEndlessCalibration=parameters.StarCalibration;}
             return id==activeEndlessTextId&&activeEndlessProfile!=null?presenter.ResolveEndlessDisplay(activeEndlessProfile):null;
         }
         private bool EndlessUnlocked

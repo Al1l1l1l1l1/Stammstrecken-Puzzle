@@ -1019,7 +1019,7 @@ jobs:
       !cancelled() && needs.changes-preflight.result == 'success' &&
       ((needs.changes-preflight.outputs.unity_status == 'DEVICE_RECHECK' && github.ref_name == 'rework/wp-049-abschluss') ||
        (needs.unity-playmode-bootstrap-smoke.result == 'success' && needs.unity-android-development-il2cpp.result == 'success' &&
-        (github.ref_name == 'main' || github.ref_name == 'rework/wp-049-abschluss' || github.head_ref == 'rework/wp-049-abschluss')))
+        (github.ref_name == 'main' || github.ref_name == 'rework/wp-049-abschluss' || github.head_ref == 'rework/wp-049-abschluss' || github.ref_name == 'rework/wp-050-redaktion' || github.head_ref == 'rework/wp-050-redaktion')))
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 75
     permissions:
@@ -1055,3 +1055,55 @@ jobs:
           path: apk/MobilePreview/Android/stp-mobile-preview.apk
           archive: false
           if-no-files-found: error
+
+  editorial-frames:
+    name: Bildschirmprüfung (${{ matrix.group }})
+    needs: [android-device]
+    if: >-
+      !cancelled() && needs.android-device.result == 'success' &&
+      (github.ref_name == 'rework/wp-050-redaktion' || github.head_ref == 'rework/wp-050-redaktion')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    strategy:
+      matrix:
+        group: [einstieg, betrieb, ergebnis, stellwerk]
+    steps:
+      - name: Originalansichten aus diesem Prüflauf laden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          artifact=android-device-results
+          if [[ "$GROUP" == "stellwerk" ]]; then artifact=playmode-results; fi
+          gh run download "$GITHUB_RUN_ID" --name "$artifact" --dir frames
+      - name: Lesbare Ansichten für die redaktionelle Fernprüfung ausgeben
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -y -qq install python3-pil
+          /usr/bin/python3 - <<'PY'
+          import base64, hashlib, io, os
+          from pathlib import Path
+          from PIL import Image
+          groups = {
+              "stellwerk": ["stellwerk", "dienstpostfach", "puzzle-10x10"],
+              "einstieg": ["entry", "auftrag-board", "platform"],
+              "betrieb": ["betriebshof", "dauerbaustelle-1-board", "fahrt-mit-u-bahn"],
+              "ergebnis": ["auftrag-result", "saisonfinale-result", "betriebsrevision-result"],
+          }
+          for name in groups[os.environ["GROUP"]]:
+              [path] = Path("frames").rglob(name + ".png")
+              with Image.open(path) as original:
+                  frame = original.convert("RGB")
+                  frame.thumbnail((540, 1200), Image.Resampling.LANCZOS)
+              preview = io.BytesIO()
+              frame.save(preview, format="WEBP", quality=83, method=5)
+              print("STP_FRAME", name, hashlib.sha256(path.read_bytes()).hexdigest(), len(preview.getvalue()))
+              data = base64.b64encode(preview.getvalue()).decode("ascii")
+              for offset in range(0, len(data), 2048):
+                  print("STP_PIXELS", name, offset, data[offset:offset+2048])
+          PY

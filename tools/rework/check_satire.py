@@ -109,10 +109,11 @@ def check_voices():
     for key in ("title", "line", "note", "endless"):
         prose(sign[key], key, 110)
     proof = v["proofOfPunctuality"]
-    prose(proof["statement"], "proof", 130)
-    require(3 <= len(proof["remarks"]) <= 5, "remarks")
-    for remark in proof["remarks"]:
-        prose(remark, "remark", 130)
+    statements = proof["statements"]
+    require(len(statements) == 4, "one proof for practice and each star rating")
+    distinct(statements, "rating proof")
+    for statement in statements:
+        prose(statement, "rating proof", 130)
     for key in ("greyedNext", "endless", "revision"):
         prose(v["seasonEnd"][key], key, 90)
 

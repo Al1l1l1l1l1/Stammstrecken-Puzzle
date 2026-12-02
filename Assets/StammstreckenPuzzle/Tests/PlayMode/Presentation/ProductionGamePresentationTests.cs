@@ -45,12 +45,24 @@ namespace STP.Tests.Presentation.PlayMode
             finally{UnityEngine.Object.Destroy(go);UnityEngine.Object.Destroy(panel);}
         }
 
+        [TestCase("FIRST_RUN", 60000L, 3)]
+        [TestCase("REVISION", 60001L, 2)]
+        [TestCase("REVISION", 120000L, 2)]
+        [TestCase("REVISION", 120001L, 1)]
+        [TestCase("PRACTICE", 1000L, 0)]
+        public void ResultRatingUsesTheCurrentRide(string mode,long elapsed,int expectedStars)
+        {
+            var method=typeof(ProductionGamePresenter).GetMethod("RideStars",BindingFlags.Static|BindingFlags.NonPublic);
+            Assert.That(method,Is.Not.Null);
+            Assert.That(method!.Invoke(null,new object[]{mode,elapsed,(120000L,60000L)}),Is.EqualTo(expectedStars));
+        }
+
         [Test]
         public void HintPresentation_UsesTypedSingleFact_AndDoesNotExposeRuleCodesOrSolutionText()
         {
             using var locale=new ProductionGameLocalization(Locale());
-            Assert.That(locale.Resolve("hint.fact",3,4,locale.Resolve("tool.empty")),Is.EqualTo("*krrrz* Spalte 3, Zeile 4 · Sprühdose · hier bleibt es frei."));
-            Assert.That(locale.Resolve("hint.unspent"),Does.Contain("erst, wenn sie angezeigt wird"));
+            Assert.That(locale.Resolve("hint.fact",3,4,locale.Resolve("hint.content.empty")),Is.EqualTo("Spalte 3, Zeile 4: Feld als frei markieren."));
+            Assert.That(locale.Resolve("hint.unspent"),Does.Contain("wenn Sie den Hinweis sehen"));
             Assert.That(locale.Resolve("hint.save.failed"),Does.Contain("noch nicht gespeichert"));
             var frame=Frame();using var presenter=new ProductionGamePresenter(frame,Locale(),()=>0,_=>Task.CompletedTask);
             Assert.That(presenter.IsHelpOpen,Is.False);Assert.That(frame.Q<VisualElement>("hint-overlay").ClassListContains("hidden"),Is.True);
@@ -90,7 +102,7 @@ namespace STP.Tests.Presentation.PlayMode
                 var button=frame.Q<Button>("tool-"+i);Assert.That(button,Is.Not.Null);Assert.That(button.text,Is.Empty);
                 Assert.That(button.tooltip,Is.Not.Empty);Assert.That(button.childCount,Is.GreaterThanOrEqualTo(1));
             }
-            Assert.That(frame.Q<Label>("startup-message").text,Does.Contain("Verbindung wird gesucht"));
+            Assert.That(frame.Q<Label>("startup-message").text,Is.EqualTo("Gleisverbindung wird gesucht …"));
             Assert.That(frame.Q<VisualElement>("tool-dock").parent,Is.SameAs(frame.Q<VisualElement>("puzzle-screen")));
         }
 
@@ -218,9 +230,9 @@ namespace STP.Tests.Presentation.PlayMode
                 Submit(frame.Q<Button>("daily-free"));Submit(frame.Q<Button>("daily-free"));Assert.That(calls,Is.EqualTo(1));
                 Assert.That(frame.Q<Button>("daily-close").enabledSelf,Is.False);Assert.That(frame.Q<Button>("daily-video").enabledSelf,Is.False);
                 completion.SetResult(true);panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo(locale.Resolve("daily.ready")),"An operation completing is not proof of a durable grant.");
-                state=new DailyView("21.10.2026",false,true,15,false);panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Heutige Betriebslage: 15 GP"));
+                state=new DailyView("21.10.2026",false,true,15,false);panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Heute gutgeschrieben: 15 GP"));
                 panels.BindDaily(()=>state,_=>Task.FromException(new InvalidOperationException("provider unavailable")));
-                Submit(frame.Q<Button>("daily-video"));panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Heutige Betriebslage: 15 GP"));
+                Submit(frame.Q<Button>("daily-video"));panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Heute gutgeschrieben: 15 GP"));
                 Assert.That(frame.Q<Label>("daily-state").text,Is.EqualTo(locale.Resolve("daily.failed")));Assert.That(frame.Q<Button>("daily-close").enabledSelf,Is.True);
                 Submit(frame.Q<Button>("daily-close"));Assert.That(panels.IsModalOpen,Is.False);
             }
@@ -274,12 +286,12 @@ namespace STP.Tests.Presentation.PlayMode
         {
             var source=AssetDatabase.LoadAssetAtPath<TextAsset>(Ui+"ProductionCampaignText.json");Assert.That(source,Is.Not.Null);
             Assert.Throws<ArgumentException>(()=>new ProductionCampaignText(source));using var text=new ProductionCampaignText(source,true);
-            Assert.That(text.Resolve(0,"Tunnel","Route").Title,Is.EqualTo("Abfahrt laut geänderter Tafel"));
+            Assert.That(text.Resolve(0,"Tunnel","Route").Title,Is.EqualTo("Neue Abfahrtszeit"));
             for(var i=0;i<240;i++){var value=text.Resolve(i,"Abschnitt","Route");Assert.That(value.Title,Is.Not.Empty);Assert.That(value.Status,Is.Not.Empty);Assert.That(value.Result,Is.Not.Empty);}
             var relabelled = text.Resolve(0, "Neuer Abschnitt", "Neue Strecke");
             Assert.That(relabelled.Section, Is.EqualTo("Neuer Abschnitt"));
             Assert.That(relabelled.Route, Is.EqualTo("Neue Strecke"));
-            Assert.That(relabelled.Title, Is.EqualTo("Abfahrt laut geänderter Tafel"));
+            Assert.That(relabelled.Title, Is.EqualTo("Neue Abfahrtszeit"));
             Assert.Throws<ArgumentOutOfRangeException>(()=>text.Resolve(240,"a","b"));
             var duplicate=new TextAsset(source.text.Replace("S1-01-01-02","S1-01-01-01"));try{Assert.Throws<ArgumentException>(()=>new ProductionCampaignText(duplicate,true));}finally{UnityEngine.Object.DestroyImmediate(duplicate);}
         }
@@ -423,9 +435,9 @@ namespace STP.Tests.Presentation.PlayMode
             try
             {
                 yield return null;var livery=frame.Q<Button>("cosmetic-action-livery-baustellengelb");var prop=frame.Q<Button>("cosmetic-action-obj-wartebank-ohne-anschluss");
-                Assert.That(livery.enabledSelf,Is.True);Assert.That(livery.text,Is.EqualTo("Ablegen"));Assert.That(prop.enabledSelf,Is.True);Assert.That(frame.Q<Button>("cosmetic-action-train-stammrot-default").enabledSelf,Is.False);
+                Assert.That(livery.enabledSelf,Is.True);Assert.That(livery.text,Is.EqualTo("Außer Dienst nehmen"));Assert.That(prop.enabledSelf,Is.True);Assert.That(frame.Q<Button>("cosmetic-action-train-stammrot-default").enabledSelf,Is.False);
                 Submit(livery);render.Invoke(presenter,new object[]{true});Assert.That(calls,Is.EqualTo(1));Assert.That(selected.Contains("livery-baustellengelb"),Is.False);Assert.That(selected.Contains("obj-wartebank-ohne-anschluss"),Is.True);
-                Assert.That(frame.Q<Label>("depot-current-livery").text,Is.EqualTo("Lack ab Werk"));Assert.That(prop.text,Is.EqualTo("Ablegen"));
+                Assert.That(frame.Q<Label>("depot-current-livery").text,Is.EqualTo("Lack ab Werk"));Assert.That(prop.text,Is.EqualTo("Außer Dienst nehmen"));
             }
             finally{UnityEngine.Object.Destroy(go);UnityEngine.Object.Destroy(panel);}
         }

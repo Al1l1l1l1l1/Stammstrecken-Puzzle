@@ -168,6 +168,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             Assert.That(level.FirstRunBestElapsedMs, Is.Not.Null);
             int expectedStars = SyntheticStars(level.FirstRunBestElapsedMs!.Value);
             Assert.That(level.StarsHighWater, Is.EqualTo(expectedStars));
+            AssertDisplayedProof(expectedStars);
             Assert.That(Model.State.Progress!.SelectedStars, Is.EqualTo(expectedStars));
             Assert.That(Model.State.Progress.BalancePatience - before, Is.EqualTo(15 + (expectedStars >= 2 ? 5 : 0) + (expectedStars >= 3 ? 10 : 0)));
             Assert.That(Model.CanEnterPuzzle(1), Is.True);
@@ -181,6 +182,13 @@ namespace STP.Tests.Bootstrap.PlayMode
             yield return Request(SavedReviewUiRequestKind.Reload);
             Assert.That(Model.State.Progress!.FirstClearCount, Is.EqualTo(1));
             Assert.That(Model.ConfirmedSnapshot!.Payload.Levels.Single(l => l.Identity.Equals(identity)).StarsHighWater, Is.EqualTo(expectedStars));
+            yield return OpenFirstPuzzleAgain();
+            Assert.That(Model.CurrentModeName,Is.EqualTo("PRACTICE"));
+            Assert.That(Find<Label>("puzzle-targets").text,Is.Empty);
+            yield return SolveCurrentThroughUi();
+            AssertDisplayedProof(0);
+            Assert.That(Find<Label>("result-record").text,Is.Empty);
+            Assert.That(Model.ConfirmedSnapshot!.Payload.Levels.Single(l=>l.Identity.Equals(identity)).StarsHighWater,Is.EqualTo(expectedStars));
         }
 
         [UnityTest]
@@ -215,6 +223,15 @@ namespace STP.Tests.Bootstrap.PlayMode
             yield return CreateProfile(); TraceRuntimePhase("profile.complete");
             yield return CompleteFixtureSeasonThroughActualDomain(); TraceRuntimePhase("season.complete");
             Assert.That(Model.State.Progress!.FirstClearCount, Is.EqualTo(240));
+            yield return OpenFirstPuzzleAgain();
+            Assert.That(Model.State.Progress!.SelectedStars,Is.EqualTo(3));
+            Assert.That(Model.CurrentModeName,Is.EqualTo("REVISION"));
+            Assert.That(Find<Label>("puzzle-targets").text,Does.Contain("0:01").And.Contain("0:02"));
+            yield return SolveCurrentThroughUi(true);
+            Assert.That(Model.State.Progress!.SelectedStars,Is.EqualTo(3),"The permanent high score must survive a slower revision.");
+            AssertDisplayedProof(1);
+            Assert.That(Find<Label>("result-record").text,Is.Empty);
+            Submit("result-home");yield return Idle();Submit("map-back");yield return Idle();
             TraceRuntimePhase("depot.begin");
             Submit("nav-depot"); yield return Idle(); long balance = Model.State.Progress.BalancePatience;
             Submit("depot-group"); yield return Idle();
@@ -253,6 +270,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             Assert.That(done.RecordVersion, Is.EqualTo(2));
             Assert.That(done.Result, Is.Not.Null); Assert.That(done.Result!.AttemptId, Is.EqualTo(Model.PuzzleView!.AttemptId));
             Assert.That(done.Result.Stars, Is.EqualTo(parameters.StarCalibration!.Stars(done.Result.ActiveElapsedMs)));
+            AssertDisplayedProof(done.Result.Stars);
             Assert.That(Model.State.Progress!.SelectedStars, Is.EqualTo(done.Result.Stars));
             Assert.That(Model.State.Progress.BalancePatience - before, Is.EqualTo(15 + (done.Result.Stars >= 2 ? 5 : 0) + (done.Result.Stars >= 3 ? 10 : 0)));
             Assert.That(Model.ConfirmedSnapshot.Payload.Levels.Any(l => l.Identity.Equals(identity)), Is.False);
@@ -338,7 +356,32 @@ namespace STP.Tests.Bootstrap.PlayMode
             yield return Request(SavedReviewUiRequestKind.Reload);
             TraceRuntimePhase("season.reload.complete");
         }
-        private IEnumerator SolveCurrentThroughUi()
+        private IEnumerator OpenFirstPuzzleAgain()
+        {
+            yield return Await(installer.RunRequestAsync(SavedReviewUiRequest.Puzzle(SavedReviewUiRequestKind.OpenPuzzle,Model.State.Version,0)));
+            yield return Idle();
+            installer.Presenter.ShowCurrentPuzzle();
+        }
+
+        private void AssertDisplayedProof(int expectedStars)
+        {
+            var stamps=Find<VisualElement>("result-stamps").Query<Label>().ToList();
+            Assert.That(stamps.Count,Is.EqualTo(expectedStars));
+            if(expectedStars>0)Assert.That(stamps.Last().text.Split('\n')[0],Is.EqualTo(new string('★',expectedStars)));
+            var export=typeof(ProductionGamePresenter).GetMethod("ReadProof",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var proof=((string title,string route,string grid,string time,string rating,string statement,string shareTitle))export!.Invoke(installer.Presenter,null)!;
+            Assert.That(proof.title,Is.EqualTo(Find<Label>("proof-heading").text));
+            Assert.That(proof.route,Is.EqualTo(Find<Label>("proof-journey").text).And.Not.Empty);
+            Assert.That(proof.statement,Is.EqualTo(Find<Label>("proof-statement").text));
+            Assert.That(proof.time,Is.EqualTo(Find<Label>("result-time").text));
+            Assert.That(proof.rating.Count(c=>c=='★'),Is.EqualTo(expectedStars));
+            Assert.That(proof.statement,Is.Not.Empty);
+            if(expectedStars<3)Assert.That(proof.statement,Does.Not.Contain("pünktlich"));
+            if(expectedStars==3)Assert.That(proof.statement,Does.Contain("pünktlich"));
+            if(expectedStars==0)Assert.That(proof.rating,Is.EqualTo("Übungsfahrt"));
+        }
+
+        private IEnumerator SolveCurrentThroughUi(bool exceedTwoStarLimit=false)
         {
             var view = Model.PuzzleView!;
             var solved = PuzzleSolver.Solve(view.Puzzle.ToDomainDefinition(), new SolverLimits(1000000, 10000));
@@ -351,6 +394,7 @@ namespace STP.Tests.Bootstrap.PlayMode
                 Submit("tool-" + (int)tool); long revision = view.Revision;
                 Submit(ProductionPuzzleGrid.CellName(cell.X, cell.Y));
                 Assert.That(view.Revision, Is.EqualTo(revision + 1), "Each real UI tap must synchronously apply exactly one domain command.");
+                if(i==0&&exceedTwoStarLimit)yield return new WaitForSecondsRealtime(2.2f);
                 Assert.That(view.CellAt(cell.X, cell.Y), Is.EqualTo(tool), "Each real UI tap must accept the intended track shape before the next frame.");
                 yield return null;
             }

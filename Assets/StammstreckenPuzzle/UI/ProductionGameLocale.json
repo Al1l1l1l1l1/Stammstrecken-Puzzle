@@ -33,12 +33,12 @@
     },
     {
       "key": "product.play",
-      "value": "Strecke freigeben",
+      "value": "Strecke bauen",
       "argumentTypes": []
     },
     {
       "key": "product.resume",
-      "value": "Dienst fortsetzen",
+      "value": "Bau fortsetzen",
       "argumentTypes": []
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "key": "product.undo",
-      "value": "↶ Zurück",
+      "value": "Rückgängig",
       "argumentTypes": []
     },
     {
@@ -63,12 +63,12 @@
     },
     {
       "key": "product.zoom",
-      "value": "Detail +",
+      "value": "Vergrößern",
       "argumentTypes": []
     },
     {
       "key": "product.zoom.close",
-      "value": "Gesamt",
+      "value": "Gesamtansicht",
       "argumentTypes": []
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "key": "product.map.cleared",
-      "value": "Strecke frei · Übungsfahrt",
+      "value": "Strecke freigegeben",
       "argumentTypes": []
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "key": "product.puzzle.instruction",
-      "value": "Verbinden Sie A mit B und beachten Sie die Zahlen am Rand.",
+      "value": "Verbinden Sie A und B mit einem durchgehenden Gleis. Die Randzahlen geben die Zahl der Gleisfelder vor.",
       "argumentTypes": []
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "key": "product.tools.toggle",
-      "value": "Gleiches Werkzeug noch einmal aufs Feld tippen, um es zu leeren.",
+      "value": "Liegt das gewählte Gleisstück oder Zeichen schon auf dem Feld? Antippen entfernt es wieder.",
       "argumentTypes": []
     },
     {
@@ -138,12 +138,12 @@
     },
     {
       "key": "product.tool.empty",
-      "value": "Sprühdose · hier bleibt es frei",
+      "value": "Feld frei lassen (rotes X)",
       "argumentTypes": []
     },
     {
       "key": "product.tool.occupied",
-      "value": "Graue Schwellen · hier kommt Gleis hin",
+      "value": "Gleis vormerken (graue Schwellen)",
       "argumentTypes": []
     },
     {
@@ -188,7 +188,7 @@
     },
     {
       "key": "product.result.title",
-      "value": "Pünktlichkeitsnachweis",
+      "value": "Fahrtnachweis",
       "argumentTypes": []
     },
     {
@@ -213,7 +213,7 @@
     },
     {
       "key": "product.result.stars.2",
-      "value": "★★ Anschluss erwischt",
+      "value": "★★ Anschluss erreicht",
       "argumentTypes": []
     },
     {
@@ -228,7 +228,7 @@
     },
     {
       "key": "product.depot.subtitle",
-      "value": "Ich bin der Betriebshof. Ganz wörtlich.",
+      "value": "Gerd vom Betriebshof",
       "argumentTypes": []
     },
     {
@@ -243,7 +243,7 @@
     },
     {
       "key": "product.depot.body",
-      "value": "Den roten kennen Sie. Man sieht ihm vom Bahnsteig oft lange nach.",
+      "value": "Unser roter Zug. Den erkennen Sie auch vom Nachbargleis.",
       "argumentTypes": []
     },
     {
@@ -263,7 +263,7 @@
     },
     {
       "key": "product.startup.loading",
-      "value": "Verbindung wird gesucht …",
+      "value": "Gleisverbindung wird gesucht …",
       "argumentTypes": []
     },
     {
@@ -318,7 +318,7 @@
     },
     {
       "key": "product.error.storage",
-      "value": "Speichern fehlgeschlagen. Prüfen Sie den freien Speicher und versuchen Sie es erneut.",
+      "value": "Der Spielstand ist gerade nicht verfügbar. Prüfen Sie den freien Speicher und versuchen Sie es erneut.",
       "argumentTypes": []
     },
     {
@@ -343,7 +343,7 @@
     },
     {
       "key": "product.hint.body",
-      "value": "Die Durchsage nennt ein Feld und das passende Gleis oder Zeichen.",
+      "value": "Die Durchsage nennt ein Feld und zeigt, welches Gleis oder welche Markierung dort passt.",
       "argumentTypes": []
     },
     {
@@ -363,7 +363,7 @@
     },
     {
       "key": "product.recovery.kind.Main",
-      "value": "Hauptstand",
+      "value": "Aktueller Spielstand",
       "argumentTypes": []
     },
     {
@@ -378,14 +378,14 @@
     },
     {
       "key": "product.balance",
-      "value": "{0:N0} GP",
+      "value": "Geduldspunkte: {0:N0}",
       "argumentTypes": [
         "integer"
       ]
     },
     {
       "key": "product.progress",
-      "value": "{0} / {1} Verbindungen",
+      "value": "Verbindungen: {0} von {1}",
       "argumentTypes": [
         "integer",
         "integer"
@@ -393,14 +393,14 @@
     },
     {
       "key": "product.profile.clears",
-      "value": "{0} Strecken freigegeben",
+      "value": "Strecken freigegeben: {0}",
       "argumentTypes": [
         "integer"
       ]
     },
     {
       "key": "product.profile.balance",
-      "value": "{0:N0} Geduldspunkte",
+      "value": "Geduldspunkte: {0:N0}",
       "argumentTypes": [
         "integer"
       ]
@@ -423,7 +423,7 @@
     },
     {
       "key": "product.result.balance",
-      "value": "Geduldskonto: {0:N0} GP",
+      "value": "Geduldspunkte: {0:N0}",
       "argumentTypes": [
         "integer"
       ]
@@ -437,7 +437,7 @@
     },
     {
       "key": "product.puzzle.context",
-      "value": "{0} · Meldung {1:00}",
+      "value": "{0} · Auftrag {1:00}",
       "argumentTypes": [
         "string",
         "integer"
@@ -454,7 +454,7 @@
     },
     {
       "key": "product.count",
-      "value": "{0} von {1} Gleisfeldern belegt",
+      "value": "Gleisfelder: {0} belegt, {1} benötigt",
       "argumentTypes": [
         "integer",
         "integer"
@@ -504,7 +504,7 @@
     },
     {
       "key": "product.route.2",
-      "value": "Anschluss fährt planmäßig ohne Sie",
+      "value": "Anschluss fährt ohne Anschlussreisende",
       "argumentTypes": []
     },
     {
@@ -529,7 +529,7 @@
     },
     {
       "key": "product.route.7",
-      "value": "Umstieg auf Gleis gegenüber",
+      "value": "Umstieg am gegenüberliegenden Gleis",
       "argumentTypes": []
     },
     {
@@ -569,7 +569,7 @@
     },
     {
       "key": "product.route.15",
-      "value": "Die Alternative zur Alternative",
+      "value": "Auch die Umleitung ist gesperrt",
       "argumentTypes": []
     },
     {
@@ -604,17 +604,17 @@
     },
     {
       "key": "product.cosmetic.obj-wegweiser-vielleicht.title",
-      "value": "Wegweiser: Vielleicht",
+      "value": "Wegweiser mit drehbarem Pfeil",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.obj-absperrung-laufzeit-offen.title",
-      "value": "Absperrung mit offenem Ablaufdatum",
+      "value": "Bauzaun auf unbestimmte Zeit",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.obj-anzeiger-in-pruefung.title",
-      "value": "Anzeiger: In Prüfung",
+      "value": "Abfahrtstafel im Probebetrieb",
       "argumentTypes": []
     },
     {
@@ -629,17 +629,17 @@
     },
     {
       "key": "product.cosmetic.obj-bahnsteig-provisorisch.title",
-      "value": "Bahnsteig provisorisch",
+      "value": "Behelfsbahnsteig",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.obj-tunnelportal-wartung.title",
-      "value": "Tunnelportal mit Wartungsfenster",
+      "value": "Tunnelportal mit Wartungstor",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.obj-sev-bucht-geplant.title",
-      "value": "SEV-Bucht planmäßig ungeplant",
+      "value": "Haltebucht für den Ersatzbus",
       "argumentTypes": []
     },
     {
@@ -654,32 +654,32 @@
     },
     {
       "key": "product.cosmetic.obj-signal-freigegeben.title",
-      "value": "Signal: theoretisch frei",
+      "value": "Ausfahrsignal",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.obj-tafel-trotzdem-weiter.title",
-      "value": "Meldetafel: Trotzdem weiter",
+      "value": "Verspätungsanzeige",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.train-u-bahn-muenchen.title",
-      "value": "U-Bahn München – Stammstrecke untendurch",
+      "value": "Münchner U-Bahn",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.train-doppelstock-pendler.title",
-      "value": "Doppelstock-Pendler – Wagen 3 fällt aus",
+      "value": "Doppelstockzug für Pendler",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.train-dampflok-sonderfahrt.title",
-      "value": "Dampflok Sonderfahrt – Heizer fehlt",
+      "value": "Dampflok auf Sonderfahrt",
       "argumentTypes": []
     },
     {
       "key": "product.cosmetic.train-rangierlok-notbetrieb.title",
-      "value": "Rangierlok Notbetrieb",
+      "value": "Rangierlok für den Notbetrieb",
       "argumentTypes": []
     },
     {
@@ -754,7 +754,7 @@
     },
     {
       "key": "product.cosmetic.available",
-      "value": "Für Ihre Sammlung",
+      "value": "Erhältlich",
       "argumentTypes": []
     },
     {
@@ -769,7 +769,7 @@
     },
     {
       "key": "product.cosmetic.claim",
-      "value": "In die Halle holen",
+      "value": "Kostenlos abholen",
       "argumentTypes": []
     },
     {
@@ -796,12 +796,12 @@
     },
     {
       "key": "product.hint.failed",
-      "value": "Die Durchsage fällt aus. Ihr Kontingent bleibt erhalten.",
+      "value": "Die Durchsage ist ausgefallen. Sie haben keinen Hinweis verbraucht.",
       "argumentTypes": []
     },
     {
       "key": "product.hint.no-safe-conclusion",
-      "value": "Gerade gibt es nichts Sicheres durchzusagen. Ihr Kontingent bleibt erhalten.",
+      "value": "Für dieses Gleisbild gibt es gerade keinen sicheren Hinweis. Ihre freien Durchsagen bleiben erhalten.",
       "argumentTypes": []
     },
     {
@@ -811,7 +811,7 @@
     },
     {
       "key": "product.hint.explanation",
-      "value": "Das folgt aus den Randzahlen und Anschlüssen. Eintragen dürfen Sie es selbst.",
+      "value": "Tragen Sie den Hinweis selbst ins Feld ein.",
       "argumentTypes": []
     },
     {
@@ -826,22 +826,22 @@
     },
     {
       "key": "product.hint.saved",
-      "value": "Durchsage gespeichert. Alle Sterne bleiben erreichbar.",
+      "value": "Durchsage gespeichert. Hinweise kosten keine Sterne.",
       "argumentTypes": []
     },
     {
       "key": "product.hint.unspent",
-      "value": "Eine Durchsage zählt erst, wenn sie angezeigt wird.",
+      "value": "Eine freie Durchsage wird erst verbraucht, wenn Sie den Hinweis sehen.",
       "argumentTypes": []
     },
     {
       "key": "product.hint.credits.unavailable",
-      "value": "Freie Durchsagen werden gezählt …",
+      "value": "Die Zahl der freien Durchsagen wird geladen …",
       "argumentTypes": []
     },
     {
       "key": "product.hint.fact",
-      "value": "*krrrz* Spalte {0}, Zeile {1} · {2}.",
+      "value": "Spalte {0}, Zeile {1}: {2}.",
       "argumentTypes": [
         "integer",
         "integer",
@@ -850,7 +850,7 @@
     },
     {
       "key": "product.hint.credits",
-      "value": "Freie Durchsagen: {0}",
+      "value": "Durchsagen frei: {0}",
       "argumentTypes": [
         "integer"
       ]
@@ -877,7 +877,7 @@
     },
     {
       "key": "product.daily.body",
-      "value": "Eine Abfrage pro Tag ist frei. Mit einem freiwilligen Video klappert die Tafel ein zweites Mal.",
+      "value": "Einmal am Tag können Sie hier kostenlos Geduldspunkte abholen. Ein freiwilliges Video ermöglicht eine zweite Abfrage.",
       "argumentTypes": []
     },
     {
@@ -902,7 +902,7 @@
     },
     {
       "key": "product.daily.result",
-      "value": "Heutige Betriebslage: {0} GP",
+      "value": "Heute gutgeschrieben: {0} GP",
       "argumentTypes": [
         "integer"
       ]
@@ -934,7 +934,7 @@
     },
     {
       "key": "product.daily.no-streak",
-      "value": "Einen Tag verpasst? Morgen ist die erste Abfrage wieder frei.",
+      "value": "Verpasste Tage ändern nichts an Ihrer nächsten kostenlosen Abfrage.",
       "argumentTypes": []
     },
     {
@@ -1022,7 +1022,7 @@
     },
     {
       "key": "product.settings.haptics",
-      "value": "Haptik",
+      "value": "Vibration",
       "argumentTypes": []
     },
     {
@@ -1069,7 +1069,7 @@
     },
     {
       "key": "product.settings.remove-ads.body",
-      "value": "Entfernt automatische Werbung. Freiwillige Bonusvideos bleiben verfügbar. Die Spielregeln bleiben gleich.",
+      "value": "Der Ruhebereich schaltet automatische Werbung aus. Freiwillige Bonusvideos bleiben verfügbar.",
       "argumentTypes": []
     },
     {
@@ -1104,17 +1104,17 @@
     },
     {
       "key": "product.settings.service.pending",
-      "value": "Dienst wird geöffnet …",
+      "value": "Anfrage läuft …",
       "argumentTypes": []
     },
     {
       "key": "product.settings.service.failed",
-      "value": "Dienst momentan nicht verfügbar. Sie können weiterspielen.",
+      "value": "Die Anfrage ist fehlgeschlagen. Sie können weiterspielen.",
       "argumentTypes": []
     },
     {
       "key": "product.settings.service.quiet",
-      "value": "Käufe und Datenschutz ändern sich nur nach Ihrer ausdrücklichen Aktion.",
+      "value": "Hier können Sie einen Kauf starten oder Ihre Datenschutzeinstellungen öffnen.",
       "argumentTypes": []
     },
     {
@@ -1164,7 +1164,7 @@
     },
     {
       "key": "product.puzzle.mode.FIRST_RUN",
-      "value": "Erstlauf",
+      "value": "Erste Fahrt",
       "argumentTypes": []
     },
     {
@@ -1214,12 +1214,12 @@
     },
     {
       "key": "product.endless.locked",
-      "value": "Nach der 240. Strecke öffnen alle vier Baustellengrößen.",
+      "value": "Sobald alle 240 Strecken frei sind, können Sie eine von vier Größenstufen wählen.",
       "argumentTypes": []
     },
     {
       "key": "product.endless.unlocked",
-      "value": "Das Netz ist fertig. Für weitere Bauarbeiten wählen Sie eine Feldgröße.",
+      "value": "Das Netz ist fertig. Wählen Sie eine der vier Größenstufen für Ihre nächste Baustelle.",
       "argumentTypes": []
     },
     {
@@ -1259,7 +1259,7 @@
     },
     {
       "key": "product.endless.status.budget",
-      "value": "Gerade keine Baustelle frei. Versuchen Sie es erneut oder wählen Sie eine andere Größe.",
+      "value": "Gerade kein Bauplan verfügbar. Versuchen Sie es erneut oder wählen Sie eine andere Größenstufe.",
       "argumentTypes": []
     },
     {
@@ -1279,7 +1279,7 @@
     },
     {
       "key": "product.endless.none",
-      "value": "Gerade kein Bauzaun draußen.",
+      "value": "Sie haben keine offenen Baustellen.",
       "argumentTypes": []
     },
     {
@@ -1304,17 +1304,17 @@
     },
     {
       "key": "product.endless.abandon",
-      "value": "Auftrag abgeben",
+      "value": "Bauplan verwerfen",
       "argumentTypes": []
     },
     {
       "key": "product.endless.abandon.confirm",
-      "value": "Ja, Auftrag abgeben",
+      "value": "Ja, Bauplan verwerfen",
       "argumentTypes": []
     },
     {
       "key": "product.endless.abandon.body",
-      "value": "Diesen Bauplan abgeben? Die gelegten Gleise dieser Aufgabe gehen verloren. Ihre Punkte behalten Sie.",
+      "value": "Diesen Bauplan verwerfen? Alle Gleise und Notizen für diese Baustelle gehen verloren. Ihre Punkte behalten Sie.",
       "argumentTypes": []
     },
     {
@@ -1324,12 +1324,12 @@
     },
     {
       "key": "product.completion.video",
-      "value": "Zusätzliche Geduld beantragen",
+      "value": "Video für 10 GP ansehen",
       "argumentTypes": []
     },
     {
       "key": "product.completion.skip",
-      "value": "Danke, meine Geduld reicht",
+      "value": "Ohne Video weiter",
       "argumentTypes": []
     },
     {
@@ -1351,7 +1351,7 @@
     },
     {
       "key": "product.completion.optional",
-      "value": "Freiwilliges Video · zusätzlich 10 Geduldspunkte",
+      "value": "Freiwilliges Video: 10 Geduldspunkte zusätzlich",
       "argumentTypes": []
     },
     {
@@ -1364,7 +1364,7 @@
     },
     {
       "key": "product.record.number",
-      "value": "Meldung {0}",
+      "value": "Auftrag {0}",
       "argumentTypes": [
         "integer"
       ]
@@ -1378,7 +1378,7 @@
     },
     {
       "key": "product.record.first-time",
-      "value": "Erstlauf: {0:00}:{1:00}",
+      "value": "Erste Fahrt: {0:00}:{1:00}",
       "argumentTypes": [
         "integer",
         "integer"
@@ -1394,12 +1394,12 @@
     },
     {
       "key": "product.record.direct",
-      "value": "Direkt gelöst",
+      "value": "Ohne Notizen und Durchsagen gelöst",
       "argumentTypes": []
     },
     {
       "key": "product.record.direct-total",
-      "value": "Direkt gelöst: {0} von {1} abgeschlossenen Meldungen",
+      "value": "Ohne Notizen und Durchsagen gelöst: {0} von {1}",
       "argumentTypes": [
         "integer",
         "integer"
@@ -1407,7 +1407,7 @@
     },
     {
       "key": "product.cosmetic.unequip",
-      "value": "Ablegen",
+      "value": "Außer Dienst nehmen",
       "argumentTypes": []
     },
     {
@@ -1435,12 +1435,12 @@
     },
     {
       "key": "product.accessibility.cell.empty",
-      "value": "Noch keine Eingabe",
+      "value": "Leeres Feld",
       "argumentTypes": []
     },
     {
       "key": "product.accessibility.row",
-      "value": "Zeile {0}: {1} von {2} Gleisfeldern belegt",
+      "value": "Zeile {0}: belegt {1}, benötigt {2}.",
       "argumentTypes": [
         "integer",
         "integer",
@@ -1449,7 +1449,7 @@
     },
     {
       "key": "product.accessibility.column",
-      "value": "Spalte {0}: {1} von {2} Gleisfeldern belegt",
+      "value": "Spalte {0}: belegt {1}, benötigt {2}.",
       "argumentTypes": [
         "integer",
         "integer",
@@ -1991,17 +1991,17 @@
     },
     {
       "key": "product.local-data.pending",
-      "value": "Die Aktion wird geprüft. Bitte warten …",
+      "value": "Die lokalen Spieldaten werden geprüft …",
       "argumentTypes": []
     },
     {
       "key": "product.local-data.failed",
-      "value": "Der Zustand konnte nicht eindeutig bestätigt werden. Bitte auf die erneute Prüfung warten.",
+      "value": "Der Zustand Ihrer lokalen Spieldaten ließ sich nicht feststellen. Bitte versuchen Sie es erneut.",
       "argumentTypes": []
     },
     {
       "key": "product.local-data.retry.body",
-      "value": "Die Löschung ist noch nicht bestätigt. Wiederhole denselben Vorgang, um ihn sicher abzuschließen.",
+      "value": "Die Löschung ist noch nicht bestätigt. Bitte prüfen Sie erneut, ob alle lokalen Spieldaten gelöscht sind.",
       "argumentTypes": []
     },
     {
@@ -2021,7 +2021,7 @@
     },
     {
       "key": "product.local-data.deleted.body",
-      "value": "Fortschritt, Geduldspunkte, Sammlung, Einstellungen und zugehörige lokale Diagnosedaten dieses Spielprofils wurden gelöscht. Starte das Spiel neu, um frisch zu beginnen.",
+      "value": "Fortschritt, Geduldspunkte, Sammlung, Einstellungen und lokale Diagnosedaten dieses Spielprofils wurden gelöscht. Starten Sie das Spiel neu, um von vorn zu beginnen.",
       "argumentTypes": []
     },
     {
@@ -2074,7 +2074,7 @@
     },
     {
       "key": "product.puzzle.size",
-      "value": "Feld {0}×{1}",
+      "value": "Spielfeld {0}×{1}",
       "argumentTypes": [
         "integer",
         "integer"
@@ -2117,7 +2117,7 @@
     },
     {
       "key": "product.reset-round.count",
-      "value": "Fertigstellung durch Sie verschoben: {0} Jahre",
+      "value": "Bautermin um {0} Jahre verschoben",
       "argumentTypes": [
         "integer"
       ]
@@ -2129,7 +2129,7 @@
     },
     {
       "key": "product.result.season-end",
-      "value": "Alle 240 Strecken fahren. Vorerst. Auf der Dauerbaustelle warten neue Aufträge. In der Betriebsrevision können Sie Ihre Sterne verbessern.",
+      "value": "Alle 240 Strecken sind frei. Auf der Dauerbaustelle warten neue Aufträge. In der Betriebsrevision können Sie Ihre Sterne verbessern.",
       "argumentTypes": []
     },
     {
@@ -2139,7 +2139,7 @@
     },
     {
       "key": "product.mail.from",
-      "value": "Von: G. Hollerbach, Abteilungsleitung Stammstrecke · An: Sie (neu)",
+      "value": "ABTEILUNGSLEITUNG",
       "argumentTypes": []
     },
     {
@@ -2149,19 +2149,99 @@
     },
     {
       "key": "product.mail.body",
-      "value": "Sie sind die erste Neueinstellung seit 2017. Bitte verbinden Sie A mit B. Die Randzahlen zeigen, wie viele Gleisfelder in jede Reihe und Spalte gehören.",
+      "value": "Sie sind die erste Neueinstellung seit 2017. Ihr erster Auftrag: Bauen Sie ein Gleis von A nach B. Die Randzahlen zeigen, wie viele Gleisfelder in jede Zeile und Spalte gehören.",
       "argumentTypes": []
     },
     {
       "key": "product.mail.ps",
-      "value": "P.S.: Der Betriebshof hat aktuell Personalmangel. Könnten Sie den nebenbei auch übernehmen?",
+      "value": "P.S. Im Betriebshof ist gerade eine Stelle frei. Könnten Sie den nebenbei auch übernehmen?",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.empty",
+      "value": "Feld als frei markieren",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.occupied",
+      "value": "Gleis vormerken",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.ns",
+      "value": "Senkrechte Gerade einsetzen",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.ew",
+      "value": "Waagerechte Gerade einsetzen",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.ne",
+      "value": "Kurve nach oben und rechts einsetzen",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.es",
+      "value": "Kurve nach rechts und unten einsetzen",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.sw",
+      "value": "Kurve nach unten und links einsetzen",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.hint.content.wn",
+      "value": "Kurve nach links und oben einsetzen",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.empty",
+      "value": "Als frei markiert",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.occupied",
+      "value": "Gleis vorgemerkt",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.ns",
+      "value": "Senkrechte Gerade",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.ew",
+      "value": "Waagerechte Gerade",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.ne",
+      "value": "Kurve nach oben und rechts",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.es",
+      "value": "Kurve nach rechts und unten",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.sw",
+      "value": "Kurve nach unten und links",
+      "argumentTypes": []
+    },
+    {
+      "key": "product.cell.content.wn",
+      "value": "Kurve nach links und oben",
       "argumentTypes": []
     }
   ],
   "sourceBindings": [
     {
       "source": "Content/Localization/source/endless-de-DE.json",
-      "sha256": "870ab3469aa19fbd19ff357486dcee60fd82082eeb268ca8e61d1db04ad4c4b2",
+      "sha256": "b862b56953deb01d5eeef244a3c0103adb1c5c22a31011ee68f2b348d01b18a4",
       "sourceKey": "endless.result",
       "targetKey": "product.endless.puzzle.result",
       "approvalStatus": "DRAFT"
