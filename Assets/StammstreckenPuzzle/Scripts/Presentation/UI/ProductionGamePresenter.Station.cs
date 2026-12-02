@@ -18,7 +18,7 @@ namespace STP.Presentation.UI
         private Button? focusedCell;
         private Screen puzzleOrigin=Screen.Home;
         private string lastScene="", gagLine="";
-        private bool mailOpen, rareVisit, depotObjects, closedMemory, reducedMotion;
+        private bool mailOpen, seasonMailOpen, rareVisit, depotObjects, closedMemory, reducedMotion;
         private int appearanceVersion, depotIndex, ticketIndex=-1, totalsStars, threeStars, revisions;
         private int frameAppearance=-1;
         private string frameScene="";
@@ -75,7 +75,7 @@ namespace STP.Presentation.UI
             Wire("depot-group",()=>{depotObjects=!depotObjects;depotIndex=0;BuildDepotSelection();});
             Wire("result-share",ShareProof);
             buttons["result-share"].text=W("share-title");buttons["map-dispatch"].text=W("dispatch");
-            buttons["mail-close"].text=L("notice.close");
+            Require<Label>("mail-heading").text=W("inbox");
             var art=Require<VisualElement>("depot-art");
             art.RegisterCallback<PointerDownEvent>(StartSwipe);
             art.RegisterCallback<PointerUpEvent>(FinishSwipe);
@@ -84,6 +84,11 @@ namespace STP.Presentation.UI
             SetVisible(Require<Button>("result-share"),UnityEngine.Application.platform==RuntimePlatform.Android && camera!=null);
             homeArt.DrawPreview=false;mapArt.DrawPreview=false;depotArt.DrawPreview=false;resultArt.DrawPreview=false;
             var endlessArt=Root.Q("endless-art")?.Q<RailwayIllustrationElement>();if(endlessArt!=null)endlessArt.DrawPreview=false;
+            if(camera!=null)
+            {
+                endlessPaper=Require<VisualElement>("endless-paper");
+                endlessPaper.generateVisualContent+=DrawEndlessPaper;
+            }
             BuildDepotSelection();
         }
         private string W(string key)=>panelWords.TryGetValue(key,out var label)?label:"";
@@ -91,6 +96,7 @@ namespace STP.Presentation.UI
         private void DisposeStation()
         {
             if(memory==null)return;
+            if(endlessPaper!=null)endlessPaper.generateVisualContent-=DrawEndlessPaper;
             var art=Require<VisualElement>("depot-art");
             art.UnregisterCallback<PointerDownEvent>(StartSwipe);art.UnregisterCallback<PointerUpEvent>(FinishSwipe);
             art.UnregisterCallback<PointerCancelEvent>(CancelSwipe);viewport.UnregisterCallback<PointerDownEvent>(TapRide,TrickleDown.TrickleDown);
@@ -152,6 +158,9 @@ namespace STP.Presentation.UI
             return IsCleared(index)?W(SeasonComplete?"start-revision":"start-practice"):W(fresh);
         }
 
+        private Button? pulsingNode;
+        private VisualElement? endlessPaper;
+        private Rect endlessOpening;
         private float mapPulseStart;
         private bool wasDaily;
         private void RegisterPanelGags()
@@ -182,26 +191,53 @@ namespace STP.Presentation.UI
         private void OpenMail()
         {
             if(memory==null||productPanels.IsModalOpen||postgamePanels.IsModalOpen||pending!=null)return;
-            mailOpen=true;openLetter=null;DrawMail();SetVisible(Require<VisualElement>("mail-overlay"),true);
-            Require<Button>("mail-close").Focus();
+            mailOpen=true;seasonMailOpen=false;secondLetter=null;openLetter=null;
+            SetVisible(Require<VisualElement>("mail-overlay"),true);DrawMail();
+            (Require<ScrollView>("mail-envelopes").Q<Button>(className:"envelope")??buttons["mail-close"]).Focus();
         }
-        private void CloseMail(){
-            if(secondLetter!=null){var next=programme!.Mails.FirstOrDefault(m=>m.id==secondLetter);secondLetter=null;if(next!=null){ReadMail(next);return;}}
-            mailOpen=false;SetVisible(Require<VisualElement>("mail-overlay"),false);buttons["mail-open"].Focus();}
+        private void CloseMail()
+        {
+            if(secondLetter!=null)
+            {
+                var next=programme!.Mails.FirstOrDefault(m=>m.id==secondLetter);
+                secondLetter=null;
+                if(next!=null){ReadMail(next);return;}
+            }
+            if(openLetter!=null&&!seasonMailOpen)
+            {
+                var previous=openLetter;
+                openLetter=null;DrawMail();
+                Require<ScrollView>("mail-envelopes").Q<Button>(previous)?.Focus();
+                return;
+            }
+            mailOpen=false;openLetter=null;
+            SetVisible(Require<VisualElement>("mail-overlay"),false);
+            buttons[seasonMailOpen?"result-home":"mail-open"].Focus();
+            seasonMailOpen=false;
+        }
         private bool Received(StationProgramme.Mail m)=>m.trigger=="RANDOM_CIRCULAR"?memory!.State.circularIds.Contains(m.id):memory!.State.firedTriggers.Contains(m.trigger);
         private void DrawMail()
         {
-            var tray=Require<ScrollView>("mail-envelopes");tray.Clear();
-            foreach(var mail in programme!.Mails.Where(Received))
+            var tray=Require<ScrollView>("mail-envelopes");
+            var letter=Require<Label>("mail-letter");
+            var mails=programme!.Mails;
+            var selected=mails.FirstOrDefault(m=>m.id==openLetter);
+            tray.Clear();SetVisible(tray,selected==null);SetVisible(letter,selected!=null);
+            if(selected==null)
             {
-                var button=new Button(()=>ReadMail(mail)){text=mail.subject};button.AddToClassList("envelope");
-                button.EnableInClassList("sealed",!memory!.State.readMailIds.Contains(mail.id));tray.Add(button);
+                foreach(var mail in mails.Where(Received))
+                {
+                    var button=new Button(()=>ReadMail(mail)){name=mail.id,text=mail.subject};
+                    button.AddToClassList("envelope");
+                    button.EnableInClassList("sealed",!memory!.State.readMailIds.Contains(mail.id));tray.Add(button);
+                }
+                letter.text=string.Empty;
             }
-            var selected=programme.Mails.FirstOrDefault(m=>m.id==openLetter);
-            Require<Label>("mail-letter").text=selected==null?"":selected.from+"\n"+selected.subject+"\n\n"+string.Join(" ",selected.body)+(string.IsNullOrEmpty(selected.ps)?"":"\n\nP.S. "+selected.ps);
+            else letter.text=selected.from+"\n"+selected.subject+"\n\n"+string.Join(" ",selected.body)+(string.IsNullOrEmpty(selected.ps)?"":"\n\nP.S. "+selected.ps);
+            buttons["mail-close"].text=W(secondLetter!=null?"mail-next":selected!=null&&!seasonMailOpen?"mail-back":"mail-close");
             UpdateBadge();
         }
-        private void ReadMail(StationProgramme.Mail mail){memory!.Read(mail.id);openLetter=mail.id;DrawMail();}
+        private void ReadMail(StationProgramme.Mail mail){memory!.Read(mail.id);openLetter=mail.id;DrawMail();buttons["mail-close"].Focus();}
         private void UpdateBadge()
         {
             int count=programme!.Mails.Count(m=>Received(m)&&!memory!.State.readMailIds.Contains(m.id));
@@ -271,6 +307,7 @@ namespace STP.Presentation.UI
             if(scene!=lastScene)
             {
                 Require<VisualElement>("home-screen").EnableInClassList("home-screen--office",scene=="Office");
+                Root.EnableInClassList("endless-camera-open",scene=="Endless"&&worldCamera!=null);
                 lastScene=scene;sceneOpened=Time.unscaledTime;lastFlap=-1;if(scene!="Map"&&scene!="Revision")CloseTicket();
                 if(scene=="Finale"&&view!=null&&finaleShown!=view.AttemptId){
                     finaleShown=view.AttemptId;finaleLetters=true;
@@ -285,7 +322,11 @@ namespace STP.Presentation.UI
                         card.Q<Label>(className:"mail-body").text=string.Join(" ",welcome.body);card.Q<Label>(className:"mail-ps").text=string.IsNullOrEmpty(welcome.ps)?"":"P.S. "+welcome.ps;}
                 }
                 if(scene=="Platform"){CheckCircular();UpdateBadge();}
-                if(scene=="Map"||scene=="Revision")mapPulseStart=Time.unscaledTime;
+                if(scene=="Map"||scene=="Revision")
+                {
+                    mapPulseStart=Time.unscaledTime;
+                    Require<Label>("map-heading").text=scene=="Revision"?W("revision"):L("map.heading");
+                }
             }
             if(finale){
                 bool showing=Time.unscaledTime-sceneOpened<(reducedMotion?0:3.8f);
@@ -295,11 +336,20 @@ namespace STP.Presentation.UI
             if(scene=="Puzzle"&&CurrentCampaignIndex>=0)memory.Fire("WORLD_ENTER_"+(zone+1));
             var sign=programme.Voice.deadlineSign;int year=2028+memory.State.deadlineShiftYears;
             string deadline=sign.title+"  ·  "+sign.line.Replace("{year}",year.ToString())+" "+sign.note;
-            Require<Label>("station-gag").text=scene=="Office"||string.IsNullOrEmpty(gagLine)?deadline:gagLine;
-            if((scene=="Map"||scene=="Revision")&&!reducedMotion&&NextIndex>=mapStart&&NextIndex<mapStart+nodes.Length){
-                var current=nodes[NextIndex-mapStart];current.style.backgroundColor=Color.Lerp(new Color(.70f,.12f,.20f),new Color(.99f,.28f,.24f),.5f+.5f*Mathf.Sin((Time.unscaledTime-mapPulseStart)*3));
-            }
-            Require<Label>("map-gag").text=gagLine;Require<VisualElement>("map-nodes").EnableInClassList("filing-cabinet",scene=="Revision");
+            var stationTag=Require<Label>("station-gag");
+            bool clockOnly=scene=="Platform"&&chosenGag=="gag-clock";
+            stationTag.EnableInClassList("clock-caption",clockOnly);
+            stationTag.text=clockOnly?string.Empty:scene=="Office"||string.IsNullOrEmpty(gagLine)?deadline:gagLine;
+            bool mapOpen=scene=="Map"||scene=="Revision";
+            var current=mapOpen&&!reducedMotion&&NextIndex>=mapStart&&NextIndex<mapStart+nodes.Length?nodes[NextIndex-mapStart]:null;
+            if(pulsingNode!=current&&pulsingNode!=null)pulsingNode.style.backgroundColor=StyleKeyword.Null;
+            pulsingNode=current;
+            if(current!=null)
+                current.style.backgroundColor=Color.Lerp(new Color(.56f,.08f,.13f),new Color(.76f,.14f,.21f),.5f+.5f*Mathf.Sin((Time.unscaledTime-mapPulseStart)*3));
+            var mapNote=Require<Label>("map-gag");
+            mapNote.text=scene=="Revision"?W("revision-guidance"):gagLine;
+            SetVisible(mapNote,!string.IsNullOrWhiteSpace(mapNote.text));
+            Require<VisualElement>("map-nodes").EnableInClassList("filing-cabinet",scene=="Revision");
             Require<Label>("endless-deadline").text=sign.endless;
             if(scene=="Office"||scene=="Platform")
             {
@@ -322,6 +372,7 @@ namespace STP.Presentation.UI
             {
                 var area=scene switch{"Finale"=>viewport,"Puzzle"=>Grid?.Board,"Map"=>mapArt.parent,"Revision"=>mapArt.parent,"Depot"=>depotArt.parent,"Endless"=>Root.Q("endless-art"),"Profile"=>Root.Q("profile-screen"),_=>homeArt.parent};
                 if(area==null||area.panel==null)return;
+                if(scene=="Endless")UpdateEndlessOpening(area);
                 if(frameAppearance!=appearanceVersion||frameScene!=scene)
                 {
                     frameAppearance=appearanceVersion;frameScene=scene;
@@ -346,6 +397,42 @@ namespace STP.Presentation.UI
                 worldCamera.UpdateSign(sign.title,scene=="Endless"?sign.endless:sign.line.Replace("{year}",year.ToString()),year,finale?W("network-open"):timetable);
             }
         }
+        // The station camera renders behind UI Toolkit. Leave only its visible diorama uncovered.
+        private void UpdateEndlessOpening(VisualElement art)
+        {
+            if(endlessPaper==null)return;
+            var viewport=Require<ScrollView>("endless-scroll").contentViewport.worldBound;
+            var bounds=art.worldBound;
+            var topLeft=endlessPaper.WorldToLocal(Vector2.Max(viewport.min,bounds.min));
+            var bottomRight=endlessPaper.WorldToLocal(Vector2.Min(viewport.max,bounds.max));
+            var min=Vector2.Max(endlessPaper.contentRect.min,topLeft);
+            var max=Vector2.Min(endlessPaper.contentRect.max,bottomRight);
+            var opening=min.x<max.x&&min.y<max.y?Rect.MinMaxRect(min.x,min.y,max.x,max.y):Rect.zero;
+            if(opening==endlessOpening)return;
+            endlessOpening=opening;endlessPaper.MarkDirtyRepaint();
+        }
+
+        private void DrawEndlessPaper(MeshGenerationContext context)
+        {
+            var paper=endlessPaper!;
+            var rect=paper.contentRect;
+            if(!(rect.width>0&&rect.height>0))return;
+            var painter=context.painter2D;
+            painter.fillColor=paper.resolvedStyle.color;
+            void Fill(float left,float top,float right,float bottom)
+            {
+                if(right<=left||bottom<=top)return;
+                painter.BeginPath();painter.MoveTo(new Vector2(left,top));painter.LineTo(new Vector2(right,top));
+                painter.LineTo(new Vector2(right,bottom));painter.LineTo(new Vector2(left,bottom));painter.ClosePath();painter.Fill();
+            }
+            var hole=endlessOpening;
+            if(hole.width<=0||hole.height<=0){Fill(rect.xMin,rect.yMin,rect.xMax,rect.yMax);return;}
+            Fill(rect.xMin,rect.yMin,rect.xMax,hole.yMin);
+            Fill(rect.xMin,hole.yMin,hole.xMin,hole.yMax);
+            Fill(hole.xMax,hole.yMin,rect.xMax,hole.yMax);
+            Fill(rect.xMin,hole.yMax,rect.xMax,rect.yMax);
+        }
+
         private IReviewPuzzleSession? drawnBoard;private long drawnRevision=-1;private DevelopmentPreviewPhase drawnPhase;
         private void UpdateDepotText(){if(depotIds.Count>0)Require<Label>("depot-current-name").text=L("cosmetic."+depotIds[depotIndex]+".title");}
         private void ChooseGag(string scene,int zone)
@@ -379,7 +466,7 @@ namespace STP.Presentation.UI
             var second=programme.Mails.FirstOrDefault(m=>m.trigger=="SEASON_END_LEAD"&&!memory!.State.readMailIds.Contains(m.id));
             if(first==null&&second==null)return;
             OpenMail();if(!mailOpen)return;
-            secondLetter=first!=null?second?.id:null;ReadMail((first??second)!);
+            seasonMailOpen=true;secondLetter=first!=null?second?.id:null;ReadMail((first??second)!);
         }
         private void CheckCircular()
         {
