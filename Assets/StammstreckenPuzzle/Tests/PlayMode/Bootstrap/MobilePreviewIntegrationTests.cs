@@ -252,8 +252,12 @@ namespace STP.Tests.Bootstrap.PlayMode
             Assert.That(installer.Presenter.IsHelpOpen,Is.True);
             Assert.That(view.IsPaused,Is.True);Assert.That(view.TimerStarted,Is.False);
             Assert.That(candidate.Metagame.HintCredits(candidate.Persisted.Snapshot!.Payload,identity),Is.EqualTo(2),"A real visible clue must consume one durable credit.");
-            while(!Find<Button>("hint-close").enabledInHierarchy&&Time.realtimeSinceStartup<deadline)yield return null;
             yield return Capture("candidate-hint");
+            deadline=Deadline(90);
+            var closeHint=Find<Button>("hint-close");
+            while(!closeHint.enabledInHierarchy&&Time.realtimeSinceStartup<deadline)yield return null;
+            Assert.That(closeHint.enabledInHierarchy,Is.True,
+                "Hinweis nach gespeichertem Kreditabzug gesperrt: " + Find<Label>("hint-save-state").text + " (" + installer.PendingOperation.Status + ")");
             Submit("hint-close");yield return Idle();yield return null;
             Assert.That(view.IsPaused,Is.False);
             long generation=candidate.Persisted.Snapshot.Generation;

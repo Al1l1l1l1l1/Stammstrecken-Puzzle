@@ -103,16 +103,17 @@ namespace STP.Tests.RuntimeComposition.EditMode
         private static LocalDailyClaim Claim(LocalProfileState state,string date,string slot)=>state.Metagame!.Daily.Single(c=>c.Date==date&&c.Slot==slot);
         private static AdRewardEvidence Evidence(AdRewardReservation reservation)=>new AdRewardEvidence(reservation,reservation.OperationId);
 
-        [TestCase(false,"2026-10-22")][TestCase(true,"2026-10-22")]
-        [TestCase(false,"2026-10-20")][TestCase(true,"2026-10-20")]
-        public void OtherDatePendingVideoCannotHideTodaysFreeAndLateEvidenceStillGrantsExactlyOnce(bool reconciliationRequired,string currentLocalDate)
+        [TestCase(false,"2026-10-22","22. Oktober 2026")][TestCase(true,"2026-10-22","22. Oktober 2026")]
+        [TestCase(false,"2026-10-20","20. Oktober 2026")][TestCase(true,"2026-10-20","20. Oktober 2026")]
+        public void OtherDatePendingVideoCannotHideTodaysFreeAndLateEvidenceStillGrantsExactlyOnce(bool reconciliationRequired,string currentLocalDate,string expectedDateLabel)
         {
             using var f=new Fixture();string old="2026-10-21";var freeRoll=new Roll{Value=0};f.Free(old,freeRoll);
             var oldReservation=f.Reserve(old,new Roll{Value=95});
             if(reconciliationRequired)f.Run((use,ct)=>use.ResolveDailyRewardAsync(f.Composition.Metagame,oldReservation,false,ct));
             f.Reload();var previous=Claim(f.State,old,"REWARDED");Assert.That(previous.Reward!.State,Is.EqualTo(reconciliationRequired?"RECONCILIATION_REQUIRED":"RESERVED"));
             string today=Date(()=>DateTime.ParseExact(currentLocalDate,"yyyy-MM-dd",CultureInfo.InvariantCulture));var view=Read(f.State,today,true);
-            Assert.That(Fact<string>(view,"DateLabel"),Is.EqualTo(currentLocalDate));Assert.That(Fact<bool>(view,"FreeAvailable"),Is.True);
+            Assert.That(today,Is.EqualTo(currentLocalDate));
+            Assert.That(Fact<string>(view,"DateLabel"),Is.EqualTo(expectedDateLabel));Assert.That(Fact<bool>(view,"FreeAvailable"),Is.True);
             Assert.That(Fact<bool>(view,"VideoAvailable"),Is.False);Assert.That(Fact<bool>(view,"PendingClaim"),Is.False);Assert.That(Fact<int?>(view,"ConfirmedAmount"),Is.Null);
             var roll=new Roll{Value=60};f.Free(today,roll);Assert.That(roll.Calls,Is.EqualTo(1));long balance=f.Balance;
             var duplicate=new Roll{Value=99};f.Free(today,duplicate);Assert.That(duplicate.Calls,Is.Zero);Assert.That(f.Balance,Is.EqualTo(balance));
