@@ -13,9 +13,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RUN: "46967011054"
+          RUN: "46977097670"
         run: |
-          gh run download "$RUN" --name playmode-results --dir ergebnisse
+          gh run download "$RUN" --name editmode-results --dir ergebnisse
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
