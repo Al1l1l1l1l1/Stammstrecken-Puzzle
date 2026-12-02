@@ -49,7 +49,7 @@ namespace STP.Presentation.UI
         {
             this.root=root??throw new ArgumentNullException(nameof(root));this.locale=locale??throw new ArgumentNullException(nameof(locale));
             namedElements = new ProductionUiElements(root, "PRODUCT_PANEL_ELEMENT_MISSING:");
-            Add("home-daily","daily.open",()=>{if(!CanUseOrdinaryPanelActions())return;dailyOpen=true;Refresh();});dailyFree=Add("daily-free","daily.free",()=>ClaimDaily(false));
+            Add("home-daily","daily.open",()=>{if(!CanUseOrdinaryPanelActions())return;dailyFailed=false;dailyOpen=true;Refresh();});dailyFree=Add("daily-free","daily.free",()=>ClaimDaily(false));
             dailyVideo=Add("daily-video","daily.video",()=>ClaimDaily(true));dailyClose=Add("daily-close","notice.close",()=>{if(CanUseOrdinaryPanelActions()&&dailyTask==null){dailyOpen=false;Refresh();}});
             Add("profile-settings","settings.open",()=>{if(!CanUseOrdinaryPanelActions())return;settingsOpen=true;Refresh();});settingsClose=Add("settings-close","notice.close",()=>{if(CanUseOrdinaryPanelActions()&&settingsTask==null&&serviceTask==null){settingsOpen=false;Refresh();}});
             haptics=Add("settings-haptics","settings.haptics",()=>ChangeSettings(s=>Copy(s,hapticsEnabled:!(s.HapticsEnabled??false))));
@@ -170,11 +170,20 @@ namespace STP.Presentation.UI
             noticesPageLabel.text=noticesBound?L("notices.page",noticesPage+1,NoticesPageCount):string.Empty;
             noticesOverlay.EnableInClassList("notices--large",noticesLarge);noticesFont.text=L(noticesLarge?"notices.font.normal":"notices.font.larger");
             dailyClose.SetEnabled(ordinary&&dailyTask==null);settingsClose.SetEnabled(ordinary&&settingsTask==null&&serviceTask==null);
-            DailyView? daily=null;try{daily=readDaily?.Invoke();}catch{dailyFailed=true;}
-            Require<Label>("daily-date").text=daily?.DateLabel??L("daily.unavailable");
-            Require<Label>("daily-result").text=daily?.ConfirmedAmount is int points?L("daily.result",points):L("daily.ready");
-            Require<Label>("daily-state").text=L(dailyTask!=null?"daily.pending":dailyFailed?"daily.failed":daily?.PendingClaim==true?"daily.resume":daily?.ConfirmedAmount!=null?"daily.confirmed.status":"daily.optional");
-            dailyFree.SetEnabled(ordinary&&dailyTask==null&&claimDaily!=null&&daily?.FreeAvailable==true);dailyVideo.SetEnabled(ordinary&&dailyTask==null&&claimDaily!=null&&daily?.VideoAvailable==true);
+            DailyView? daily=null;try{daily=readDaily?.Invoke();}catch{ /* No daily offer can be shown without the read model. */ }
+            var freeAvailable=ordinary&&dailyTask==null&&claimDaily!=null&&daily?.FreeAvailable==true;
+            var videoAvailable=ordinary&&dailyTask==null&&claimDaily!=null&&daily?.VideoAvailable==true;
+            Require<Label>("daily-date").text=daily?.DateLabel??string.Empty;
+            var dailyResult=Require<Label>("daily-result");
+            if(daily?.ConfirmedAmount is int points)dailyResult.text=L("daily.result",points);
+            else if(dailyTask!=null||dailyFailed||daily?.PendingClaim==true)dailyResult.text=string.Empty;
+            else dailyResult.text=L(freeAvailable?"daily.ready":"daily.unavailable");
+            Require<Label>("daily-state").text=dailyTask!=null?L("daily.pending"):dailyFailed?L("daily.failed"):
+                daily?.PendingClaim==true?L("daily.resume"):daily?.ConfirmedAmount!=null?L("daily.confirmed.status"):
+                freeAvailable?L("daily.optional"):string.Empty;
+            dailyFree.SetEnabled(freeAvailable);
+            dailyVideo.SetEnabled(videoAvailable);
+            Visible("daily-video",videoAvailable);
             LocalSettings? settings=null;try{settings=readSettings?.Invoke();}catch{settingsFailed=true;}
             var editable=ordinary&&settingsTask==null&&settings!=null&&saveSettings!=null;
             foreach(var group in AudioGroups)

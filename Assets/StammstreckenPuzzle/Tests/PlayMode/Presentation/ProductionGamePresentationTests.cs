@@ -110,9 +110,9 @@ namespace STP.Tests.Presentation.PlayMode
         public void ProductLocale_HasRealGermanText_TypedNumbers_AndNoGlobalMutation()
         {
             using var locale=new ProductionGameLocalization(Locale());
-            Assert.That(locale.Resolve("balance",1234L),Is.EqualTo("1.234 GP"));
+            Assert.That(locale.Resolve("balance",1234L),Is.EqualTo("Geduldspunkte: 1.234"));
             Assert.That(locale.Resolve("time",4L,7L),Is.EqualTo("04:07"));
-            Assert.That(locale.Resolve("tool.occupied"),Does.Contain("Graue Schwellen"));
+            Assert.That(locale.Resolve("tool.occupied"),Is.EqualTo("Gleis vormerken (graue Schwellen)"));
             Assert.Throws<ArgumentException>(()=>locale.Resolve("time",4L));
             Assert.Throws<ArgumentException>(()=>locale.Resolve("balance","1234"));
             Assert.Throws<InvalidOperationException>(()=>locale.Resolve("unknown"));
@@ -227,14 +227,29 @@ namespace STP.Tests.Presentation.PlayMode
             try
             {
                 yield return null;Submit(frame.Q<Button>("home-daily"));Assert.That(panels.IsModalOpen,Is.True);
+                var video=frame.Q<Button>("daily-video");
+                Assert.That(frame.Q<Label>("daily-date").text,Is.EqualTo("21.10.2026"));
+                Assert.That(locale.Resolve("daily.body"),Does.Not.Contain("Video"));
+                Assert.That(video.style.display.value,Is.EqualTo(DisplayStyle.None));
                 Submit(frame.Q<Button>("daily-free"));Submit(frame.Q<Button>("daily-free"));Assert.That(calls,Is.EqualTo(1));
                 Assert.That(frame.Q<Button>("daily-close").enabledSelf,Is.False);Assert.That(frame.Q<Button>("daily-video").enabledSelf,Is.False);
                 completion.SetResult(true);panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo(locale.Resolve("daily.ready")),"An operation completing is not proof of a durable grant.");
-                state=new DailyView("21.10.2026",false,true,15,false);panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Heute gutgeschrieben: 15 GP"));
+                state=new DailyView("21.10.2026",false,false,15,false);panels.Refresh();
+                Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Gutschrift: 15\u00a0GP"));
+                Assert.That(frame.Q<Label>("daily-state").text,Does.Not.Contain("Video"));
+                Assert.That(video.style.display.value,Is.EqualTo(DisplayStyle.None));
+                state=new DailyView("21.10.2026",false,true,15,false);panels.Refresh();
+                Assert.That(video.style.display.value,Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(video.enabledSelf,Is.True);
                 panels.BindDaily(()=>state,_=>Task.FromException(new InvalidOperationException("provider unavailable")));
-                Submit(frame.Q<Button>("daily-video"));panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Heute gutgeschrieben: 15 GP"));
+                Submit(frame.Q<Button>("daily-video"));panels.Refresh();Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo("Gutschrift: 15\u00a0GP"));
                 Assert.That(frame.Q<Label>("daily-state").text,Is.EqualTo(locale.Resolve("daily.failed")));Assert.That(frame.Q<Button>("daily-close").enabledSelf,Is.True);
                 Submit(frame.Q<Button>("daily-close"));Assert.That(panels.IsModalOpen,Is.False);
+                state=new DailyView("22.10.2026",false,false,null,false);
+                Submit(frame.Q<Button>("home-daily"));
+                Assert.That(frame.Q<Label>("daily-date").text,Is.EqualTo("22.10.2026"));
+                Assert.That(frame.Q<Label>("daily-result").text,Is.EqualTo(locale.Resolve("daily.unavailable")));
+                Assert.That(video.style.display.value,Is.EqualTo(DisplayStyle.None));
             }
             finally{UnityEngine.Object.Destroy(go);UnityEngine.Object.Destroy(panel);}
         }
@@ -429,14 +444,22 @@ namespace STP.Tests.Presentation.PlayMode
             var catalog=Activator.CreateInstance(content.GetType("STP.Infrastructure.Content.LockedCosmeticsCatalog")!,source.bytes,hash,Enum.Parse(app.GetType("STP.Application.CatalogUse")!,"InternalPreview"),Activator.CreateInstance(content.GetType("STP.Infrastructure.Content.CanonicalJsonAdapter")!))!;
             var selected=new System.Collections.Generic.HashSet<string>(new[]{"train-stammrot-default","livery-baustellengelb","obj-wartebank-ohne-anschluss"});var owned=new System.Collections.Generic.HashSet<string>(selected);var calls=0;
             typeof(ProductionGamePresenter).GetMethod("BindCosmetics")!.Invoke(presenter,new object[]{catalog,(Func<string,bool>)owned.Contains,(Func<string,bool>)selected.Contains,(Func<string,bool>)(id=>owned.Contains(id)&&id!="train-stammrot-default"),(Func<string,Task>)(id=>{calls++;selected.Remove(id);return Task.CompletedTask;})});
-            var render=typeof(ProductionGamePresenter).GetMethod("RenderCosmetics",BindingFlags.Instance|BindingFlags.NonPublic)!;render.Invoke(presenter,new object[]{true});
+            var render=typeof(ProductionGamePresenter).GetMethod("RenderCosmetics",BindingFlags.Instance|BindingFlags.NonPublic)!;render.Invoke(presenter,new object[]{true,125L});
             frame.Q("startup-overlay").style.display=DisplayStyle.None;frame.Q("home-screen").style.display=DisplayStyle.None;frame.Q("depot-screen").style.display=DisplayStyle.Flex;
             var panel=ScriptableObject.CreateInstance<PanelSettings>();var go=new GameObject("CosmeticSelectionProjection");var document=go.AddComponent<UIDocument>();document.panelSettings=panel;document.rootVisualElement.Add(frame);
             try
             {
                 yield return null;var livery=frame.Q<Button>("cosmetic-action-livery-baustellengelb");var prop=frame.Q<Button>("cosmetic-action-obj-wartebank-ohne-anschluss");
                 Assert.That(livery.enabledSelf,Is.True);Assert.That(livery.text,Is.EqualTo("Außer Dienst nehmen"));Assert.That(prop.enabledSelf,Is.True);Assert.That(frame.Q<Button>("cosmetic-action-train-stammrot-default").enabledSelf,Is.False);
-                Submit(livery);render.Invoke(presenter,new object[]{true});Assert.That(calls,Is.EqualTo(1));Assert.That(selected.Contains("livery-baustellengelb"),Is.False);Assert.That(selected.Contains("obj-wartebank-ohne-anschluss"),Is.True);
+                var red=frame.Q("cosmetic-livery-betriebsrot");
+                var funds=red.Q<Label>(className:"cosmetic-state");
+                Assert.That(funds.text,Is.EqualTo("Es fehlen noch 175\u00a0GP."));
+                Assert.That(red.Q<Button>().enabledSelf,Is.False);
+                render.Invoke(presenter,new object[]{true,299L});
+                Assert.That(funds.text,Is.EqualTo("Es fehlt noch 1\u00a0GP."));
+                render.Invoke(presenter,new object[]{true,300L});
+                Assert.That(funds.text,Is.EqualTo("Erhältlich"));
+                Submit(livery);render.Invoke(presenter,new object[]{true,300L});Assert.That(calls,Is.EqualTo(1));Assert.That(selected.Contains("livery-baustellengelb"),Is.False);Assert.That(selected.Contains("obj-wartebank-ohne-anschluss"),Is.True);
                 Assert.That(frame.Q<Label>("depot-current-livery").text,Is.EqualTo("Lack ab Werk"));Assert.That(prop.text,Is.EqualTo("Außer Dienst nehmen"));
             }
             finally{UnityEngine.Object.Destroy(go);UnityEngine.Object.Destroy(panel);}

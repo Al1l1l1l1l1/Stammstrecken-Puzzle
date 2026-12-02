@@ -341,6 +341,7 @@ Button:active { background-color: #FFE7A0; }
 .mail-card { margin: 4px 18px; }
 .letter { white-space: normal; font-size: 15px; }
 .post-tray { max-height: 260px; }
+.station-tag.clock-caption { display: none; }
 .envelope { min-height: 44px; background-color: #DED5BC; border-radius: 6px; margin: 4px; }
 .sealed { border-left-width: 8px; border-left-color: #B84243; }
 #daily-overlay .overlay-card { background-color: #163653; }
@@ -362,11 +363,15 @@ Button:active { background-color: #FFE7A0; }
 .station-still .puzzle-title { white-space: normal; max-height: none; }
 .filing-cabinet { background-color: #749391; border-color: #475F5E; }
 .filing-cabinet .map-node { border-radius: 4px; border-color: #876841; background-color: #EFDFB9; color: #594936; }
+.filing-cabinet .map-node--current { background-color: #A92339; border-color: #681728; color: #FFFFFF; }
 #result-video { margin-top: 18px; border-top-width: 3px; border-color: #887B62; font-size: 12px; }
 #daily-flaps { background-color: #102A45; color: white; border-bottom-width: 4px; border-color: #667D85; padding: 6px; }
 
 #endless-overlay { background-color: rgba(22,40,45,.18); }
-#endless-overlay .endless-card { background-color: rgba(255,242,208,.76); }
+#endless-overlay .endless-card { background-color: #FFF2D0; overflow: hidden; }
+#endless-paper { position: absolute; left: 0; right: 0; top: 0; bottom: 0; color: #FFF2D0; }
+.endless-camera-open #endless-overlay .endless-card { background-color: transparent; }
+.endless-camera-open .screen, .endless-camera-open .main-navigation { visibility: hidden; }
 #endless-overlay .endless-art { height: 92px; border-width: 0; background-color: rgba(0,0,0,0); }
 #endless-profiles { flex-direction: row; flex-wrap: wrap; }
 .endless-profile-button { width: 46%; min-height: 52px; margin: 3px; border-left-width: 5px; border-left-color: #F39200; }
