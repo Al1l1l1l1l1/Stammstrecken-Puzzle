@@ -5,8 +5,8 @@ Ausgangspunkt ist der mit GitHub abgeglichene Main-Commit `4ff6625cdcfbf2a8b1e2b
 | Spielbereich | Erfasster Umfang | Einzelprotokoll |
 | --- | --- | --- |
 | Kampagne | Alle 240 Aufträge mit Titel, Störungsmeldung und Ergebnis, einschließlich Wiederholung und Saisonende | [240 zusammenhängende Lesungen](../Content/Reviews/WP-050/Kampagne.jsonl) |
-| Kataloge | 541 ursprüngliche und 566 abschließende Leseeinheiten. Ein Brief umfasst Absender, Betreff, zusammenhängenden Text und Nachsatz. Eine Leseeinheit kann mehrere Zustände oder Felder umfassen. | [Kataloglesungen](../Content/Reviews/WP-050/Katalog.jsonl) |
-| Zusammengesetzte Anzeigen | 69 ursprüngliche und 81 abschließende Spielsituationen, von der Begrüßung bis zum geteilten Fahrtnachweis | [Anzeigen im Zusammenhang](../Content/Reviews/WP-050/Anzeigen.jsonl) |
+| Kataloge | 541 ursprüngliche und 575 abschließende Leseeinheiten. Ein Brief umfasst Absender, Betreff, zusammenhängenden Text und Nachsatz. Eine Leseeinheit kann mehrere Zustände oder Felder umfassen. | [Kataloglesungen](../Content/Reviews/WP-050/Katalog.jsonl) |
+| Zusammengesetzte Anzeigen | 69 ursprüngliche und 95 abschließende Spielsituationen, von der Begrüßung bis zum geteilten Fahrtnachweis | [Anzeigen im Zusammenhang](../Content/Reviews/WP-050/Anzeigen.jsonl) |
 
 ## Wer welchen Text gesehen hat
 
@@ -26,6 +26,8 @@ Neben der Kampagne wurden 40 Briefe, fünf Tutorialstufen, 29 Angebote mit Gerds
 - Die Kartenaktionen benennen Bau, Wiederaufnahme, Übungsfahrt und Revision. Werkzeughinweise unterscheiden das Setzen vom Entfernen eines identischen Inhalts. Ein Hinweis, den der Spieler selbst ins Feld übertragen muss, sagt das ausdrücklich.
 
 Eine zusätzliche technische Gegenprüfung fand zwei Abweichungen zwischen Aktion und Anzeige. Bei einer unterbrochenen Übungsfahrt oder Revision konnte der Knopf einen Neustart ankündigen, obwohl Gleise und Uhr erhalten blieben. Fünf einzeln nachgelesene Start- und Fortsetzungsfälle stehen als U077 bis U081 im Anzeigenprotokoll. Beim letzten Gleisstück konnte die Anzeige den bereits erhöhten GP-Kontostand als Startsaldo übernehmen. Der Startsaldo wird jetzt nur aktualisiert, solange der Spieler den Bauplan noch verändern kann.
+
+Die Sichtprüfung im Handyformat führte zu weiteren Korrekturen. Postfachübersicht und geöffnete Briefe haben getrennte Ansichten und passende Rückwege. In der Tageslage erscheint die zweite Abfrage nur bei verfügbarem Video. Vor einem zu teuren Kauf steht der fehlende Betrag am Gegenstand. Die Betriebsrevision erläutert ihre Wertung, ihre gewählte rote Karte zeigt helle Schrift. Im Menü der Dauerbaustelle bleiben die darunterliegenden Bahnsteigknöpfe verborgen. Die Fälle U082 bis U095 zeigen den Wortlaut im Zusammenhang.
 
 ## Welche Textquellen außerhalb der Spielhandlung liegen
 
