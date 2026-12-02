@@ -149,6 +149,8 @@ namespace STP.Tests.Bootstrap.PlayMode
             installer.SetPaused(false); yield return Idle();
             Assert.That(Model.PuzzleView.IsPaused, Is.False);
             Submit("puzzle-back"); yield return Idle(); yield return Request(SavedReviewUiRequestKind.Reload);
+            Assert.That(Model.PuzzleView,Is.Null);
+            Assert.That(Find<Button>("home-play").text,Is.EqualTo("Bau fortsetzen"));
             Submit("home-play"); yield return Idle();
             Assert.That(Model.PuzzleView!.Puzzle.Identity, Is.EqualTo(identity));
             Assert.That(Model.PuzzleView.CellAt(1, 1), Is.EqualTo(DevelopmentTool.EmptyMarker));
@@ -169,6 +171,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             int expectedStars = SyntheticStars(level.FirstRunBestElapsedMs!.Value);
             Assert.That(level.StarsHighWater, Is.EqualTo(expectedStars));
             AssertDisplayedProof(expectedStars);
+            AssertRewardBaseline(before);
             Assert.That(Model.State.Progress!.SelectedStars, Is.EqualTo(expectedStars));
             Assert.That(Model.State.Progress.BalancePatience - before, Is.EqualTo(15 + (expectedStars >= 2 ? 5 : 0) + (expectedStars >= 3 ? 10 : 0)));
             Assert.That(Model.CanEnterPuzzle(1), Is.True);
@@ -185,8 +188,10 @@ namespace STP.Tests.Bootstrap.PlayMode
             yield return OpenFirstPuzzleAgain();
             Assert.That(Model.CurrentModeName,Is.EqualTo("PRACTICE"));
             Assert.That(Find<Label>("puzzle-targets").text,Is.Empty);
+            yield return CheckResumeAction("Übungsfahrt fortsetzen",true);
             yield return SolveCurrentThroughUi();
             AssertDisplayedProof(0);
+            Assert.That(Find<Button>("result-next").text,Is.EqualTo("Bau fortsetzen"),"The next first-run puzzle already has its own checkpoint.");
             Assert.That(Find<Label>("result-record").text,Is.Empty);
             Assert.That(Model.ConfirmedSnapshot!.Payload.Levels.Single(l=>l.Identity.Equals(identity)).StarsHighWater,Is.EqualTo(expectedStars));
         }
@@ -226,6 +231,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             yield return OpenFirstPuzzleAgain();
             Assert.That(Model.State.Progress!.SelectedStars,Is.EqualTo(3));
             Assert.That(Model.CurrentModeName,Is.EqualTo("REVISION"));
+            yield return CheckResumeAction("Revision fortsetzen",true);
             Assert.That(Find<Label>("puzzle-targets").text,Does.Contain("0:01").And.Contain("0:02"));
             yield return SolveCurrentThroughUi(true);
             Assert.That(Model.State.Progress!.SelectedStars,Is.EqualTo(3),"The permanent high score must survive a slower revision.");
@@ -256,6 +262,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             var parameters = (SearchGeneratorParameters)active.Descriptor.Parameters;
             Assert.That(parameters.StarCalibration, Is.Not.Null);
             Assert.That(installer.Presenter.IsPuzzleScreenActive, Is.True);
+            yield return CheckResumeAction("Freie Runde fortsetzen",false);
             TraceRuntimePhase("hint.begin");
             Submit("puzzle-hint"); yield return Until(() => Runtime.Metagame.HintCredits(Model.ConfirmedSnapshot!.Payload, identity) == 2 && Find<Button>("hint-close").enabledInHierarchy, "endless hint acknowledgement");
             Submit("hint-close"); yield return Idle();
@@ -271,6 +278,7 @@ namespace STP.Tests.Bootstrap.PlayMode
             Assert.That(done.Result, Is.Not.Null); Assert.That(done.Result!.AttemptId, Is.EqualTo(Model.PuzzleView!.AttemptId));
             Assert.That(done.Result.Stars, Is.EqualTo(parameters.StarCalibration!.Stars(done.Result.ActiveElapsedMs)));
             AssertDisplayedProof(done.Result.Stars);
+            AssertRewardBaseline(before);
             Assert.That(Model.State.Progress!.SelectedStars, Is.EqualTo(done.Result.Stars));
             Assert.That(Model.State.Progress.BalancePatience - before, Is.EqualTo(15 + (done.Result.Stars >= 2 ? 5 : 0) + (done.Result.Stars >= 3 ? 10 : 0)));
             Assert.That(Model.ConfirmedSnapshot.Payload.Levels.Any(l => l.Identity.Equals(identity)), Is.False);
@@ -358,9 +366,40 @@ namespace STP.Tests.Bootstrap.PlayMode
         }
         private IEnumerator OpenFirstPuzzleAgain()
         {
+            yield return Until(()=>installer.PendingOperation.IsCompleted&&Model.State.CanNavigate&&Model.CanRunProfileAction&&Model.CanEnterPuzzle(0),
+                "first campaign puzzle ready for the open request");
+            var previous=Model.PuzzleView?.AttemptId;
             yield return Await(installer.RunRequestAsync(SavedReviewUiRequest.Puzzle(SavedReviewUiRequestKind.OpenPuzzle,Model.State.Version,0)));
             yield return Idle();
+            yield return Until(()=>Model.State.SelectedIndex==0&&Model.PuzzleView!=null&&Model.PuzzleView.AttemptId!=previous&&Model.CanRunProfileAction,
+                "new first-puzzle attempt ready to display");
             installer.Presenter.ShowCurrentPuzzle();
+        }
+
+        private IEnumerator CheckResumeAction(string expected,bool useMap)
+        {
+            Guid attempt=Model.PuzzleView!.AttemptId;
+            Submit("puzzle-back");yield return Idle();
+            if(Find<VisualElement>("map-screen").resolvedStyle.display==DisplayStyle.Flex)
+            {Submit("map-back");yield return Idle();}
+            Assert.That(Find<Button>("home-play").text,Is.EqualTo(expected));
+            if(useMap)
+            {
+                Submit("home-map");yield return Idle();
+                Submit("map-node-0");
+                Assert.That(Find<Button>("map-dispatch").text,Is.EqualTo(expected));
+                Submit("map-dispatch");
+            }
+            else Submit("home-play");
+            yield return Idle();
+            Assert.That(installer.Presenter.IsPuzzleScreenActive,Is.True);
+            Assert.That(Model.PuzzleView!.AttemptId,Is.EqualTo(attempt));
+        }
+
+        private void AssertRewardBaseline(long before)
+        {
+            var field=typeof(ProductionGamePresenter).GetField("balanceAtStart",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            Assert.That(field!.GetValue(installer.Presenter),Is.EqualTo(before),"A committed reward must not overwrite the last editable balance.");
         }
 
         private void AssertDisplayedProof(int expectedStars)

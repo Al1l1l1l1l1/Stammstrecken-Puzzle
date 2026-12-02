@@ -42,7 +42,7 @@ namespace STP.Presentation.UI
         private StpVehicle drawnStock;
         private Guid observedAttempt;
         private long? previousBest;
-        private long balanceAtStart;
+        private long? balanceAtStart;
         private int lastStep;
         private int lastMailCount=-1;
         private string? openLetter;
@@ -133,8 +133,23 @@ namespace STP.Presentation.UI
             var text=campaignText?.Resolve(index,L("section."+index/48),L("route."+index/12));
             int stars=readCampaignRecord?.Invoke(index).Stars??0;
             Require<Label>("map-selection").text=$"{text?.Title}  ·  {item.Width}×{item.Height}  {new string('★',stars)}";
-            buttons["map-dispatch"].text=IsCleared(index)?W(SeasonComplete?"start-revision":"start-practice"):W("dispatch");
+            buttons["map-dispatch"].text=CampaignAction(index,"dispatch");
             SetVisible(Require<VisualElement>("map-ticket"),true);
+        }
+
+        private string ResumeAction(string? mode) => mode switch
+        {
+            "PRACTICE" => W("resume-practice"),
+            "REVISION" => W("resume-revision"),
+            "ENDLESS" => W("resume-endless"),
+            _ => L("resume")
+        };
+
+        private string CampaignAction(int index,string fresh)
+        {
+            string? savedMode=model?.DraftModeForPuzzle(index);
+            if(savedMode!=null)return ResumeAction(savedMode);
+            return IsCleared(index)?W(SeasonComplete?"start-revision":"start-practice"):W(fresh);
         }
 
         private float mapPulseStart;
@@ -220,10 +235,15 @@ namespace STP.Presentation.UI
             Require<Label>("profile-rank").text=voice.ranks.Where(r=>r.minStars<=totalsStars).OrderByDescending(r=>r.minStars).FirstOrDefault()?.title??"";
             Require<Label>("profile-jubilees").text=string.Join("\n",voice.jubilees.Where(j=>JubileeEarned(j.condition,clears)).Select(j=>j.text));
             Require<Label>("profile-deadline").text=string.Format(W("years-shifted"),mem.State.deadlineShiftYears);
-            var home=model!.Puzzles[NextIndex];
-            var display=campaignText?.Resolve(NextIndex,L("section."+NextIndex/48),L("route."+NextIndex/12));
-            platformTitle=$"{display?.Title}  ·  {home.Width}×{home.Height}";
+            platformTitle=CampaignTitle(NextIndex);
             UpdateBadge();
+        }
+
+        private string CampaignTitle(int index)
+        {
+            var puzzle=model!.Puzzles[index];
+            var display=campaignText?.Resolve(index,L("section."+index/48),L("route."+index/12));
+            return $"{display?.Title}  ·  {puzzle.Width}×{puzzle.Height}";
         }
         private bool JubileeEarned(string condition,int clears)
         {
@@ -284,13 +304,16 @@ namespace STP.Presentation.UI
             if(scene=="Office"||scene=="Platform")
             {
                 bool resume=view?.Phase==DevelopmentPreviewPhase.Editing;
-                var homeTitle=resume?CurrentPuzzleTitle():SeasonComplete?W("platform-complete"):platformTitle;
-                Require<Label>("home-route").text=homeTitle;
-                if(resume&&CurrentCampaignIndex>=0)Require<Label>("home-section").text=L("section."+CurrentCampaignIndex/48);
-                if(resume&&CurrentCampaignIndex<0)Require<Label>("home-section").text=W("endless");
                 bool nextRevision=SeasonComplete&&view?.Phase==DevelopmentPreviewPhase.Results&&CurrentCampaignIndex>=0&&CurrentCampaignIndex<239&&CanOpen(CurrentCampaignIndex+1);
-                buttons["home-play"].text=scene=="Office"?W("accept"):resume?L("resume"):nextRevision?W("start-revision"):
-                    SeasonComplete?(CurrentCampaignIndex<0&&view?.Phase==DevelopmentPreviewPhase.Results&&endlessProfile?.Invoke()!=null?W("again"):L("endless.open")):W("dispatch");
+                var homeTitle=resume?CurrentPuzzleTitle():nextRevision?CampaignTitle(CurrentCampaignIndex+1):
+                    SeasonComplete?W("platform-complete"):platformTitle;
+                Require<Label>("home-route").text=homeTitle;
+                if(resume)Require<Label>("home-section").text=CurrentCampaignIndex>=0?L("section."+CurrentCampaignIndex/48):W("endless");
+                if(nextRevision)Require<Label>("home-section").text=L("section."+(CurrentCampaignIndex+1)/48);
+                buttons["home-play"].text=scene=="Office"?W("accept"):resume?ResumeAction(activePuzzleMode?.Invoke()):
+                    nextRevision?CampaignAction(CurrentCampaignIndex+1,"next"):
+                    SeasonComplete?(CurrentCampaignIndex<0&&view?.Phase==DevelopmentPreviewPhase.Results&&endlessProfile?.Invoke()!=null?W("again"):L("endless.open")):
+                    CampaignAction(NextIndex,"dispatch");
             }
             SetVisible(buttons["mail-open"],scene!="Office");
             if(scene=="Depot")UpdateDepotText();
@@ -380,9 +403,10 @@ namespace STP.Presentation.UI
                 previousBest=record?.FirstRunBestElapsedMs;
                 if(record?.RevisionBestElapsedMs is long revisionBest)
                     previousBest=previousBest.HasValue?Math.Min(previousBest.Value,revisionBest):revisionBest;
-                balanceAtStart=model!.State.Progress?.BalancePatience??0;
+                balanceAtStart=null;
             }
-            if(v.Phase==DevelopmentPreviewPhase.Editing)balanceAtStart=model!.State.Progress?.BalancePatience??0;
+            if(v.Phase==DevelopmentPreviewPhase.Editing&&model!.State.CanMutate)
+                balanceAtStart=model.State.Progress?.BalancePatience;
             Require<Label>("puzzle-phase").text=$"{v.Width}×{v.Height}";
             Require<Label>("puzzle-time").text=Minutes(secs);
             var ticker=Require<Label>("puzzle-title");ticker.text=Require<Label>("puzzle-phase").tooltip;
@@ -421,7 +445,7 @@ namespace STP.Presentation.UI
             int stars=StarsForThisRide();
             Require<Label>("proof-statement").text=programme.Voice.proofOfPunctuality.statements[stars];
             buttons["result-next"].text=index==239&&SeasonComplete?voice.seasonEnd.greyedNext:
-                index>=0&&SeasonComplete?W("start-revision"):W(index<0?"again":"next");
+                index<0?W("again"):CampaignAction(SeasonComplete?index+1:NextIndex,"next");
             buttons["result-home"].text=W("signal-box");
             SetVisible(buttons["result-next"],index>=0);
             buttons["result-endless"].text=index<0&&endlessProfile?.Invoke()!=null?W("again"):L("endless.open");
@@ -431,7 +455,8 @@ namespace STP.Presentation.UI
             long delta=targets.HasValue&&stars>0&&stars<3?DisplaySeconds(Math.Max(0,elapsed-(stars==2?targets.Value.three:targets.Value.two))):0;
             Require<Label>("result-star-targets").text=delta>0?string.Format(W("shortfall"),Minutes(delta),stars==2?"★★★":"★★"):"";
             Require<Label>("result-record").text=stars>0&&(!previousBest.HasValue||elapsed<previousBest.Value)&&index>=0?W("record"):"";
-            Celebrate(stars,Math.Max(0,(model!.State.Progress?.BalancePatience??balanceAtStart)-balanceAtStart));
+            var balance=model!.State.Progress?.BalancePatience??0;
+            Celebrate(stars,balanceAtStart??balance,balance);
         }
         private string CurrentPuzzleTitle()
         {

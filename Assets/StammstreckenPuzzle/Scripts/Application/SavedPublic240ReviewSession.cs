@@ -203,11 +203,16 @@ namespace STP.Application
             return RunProfileActionAsync((use,token)=>use.CommitHintDisplayAsync(hints,receipt,token),cancellationToken);
         }
         /// <summary>Read-only exact identity lookup from the confirmed validated snapshot; never creates a draft.</summary>
-        public bool HasDraftForPuzzle(int index)
+        public bool HasDraftForPuzzle(int index) => ConfirmedDraft(index) != null;
+
+        /// <summary>Mode of the exact checkpoint that selecting this campaign entry would restore.</summary>
+        public string? DraftModeForPuzzle(int index) => ConfirmedDraft(index)?.Checkpoint.Mode.ToString();
+
+        private LocalDraft? ConfirmedDraft(int index)
         {
             RequireOwner();
-            return !disposed && authority && !requestFault && index >= 0 && index < puzzles.Count && persisted.Snapshot != null &&
-                persisted.Snapshot.Payload.Drafts.Any(d => d.Identity.Equals(puzzles[index].Identity));
+            if (disposed || !authority || requestFault || index < 0 || index >= puzzles.Count) return null;
+            return persisted.Snapshot?.Payload.Drafts.FirstOrDefault(d => d.Identity.Equals(puzzles[index].Identity));
         }
         /// <summary>Performs the initial fresh load without selecting a puzzle or initializing missing files.</summary>
         public Task InitializeAsync(CancellationToken cancellationToken) => RunAsync(Request.Load, -1, false, SaveCandidateKind.Main, cancellationToken);

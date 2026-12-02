@@ -6,8 +6,9 @@ namespace STP.Presentation.UI
 {
     public sealed partial class ProductionGamePresenter
     {
-        private void Celebrate(int stars,long reward)
+        private void Celebrate(int stars,long startingBalance,long finalBalance)
         {
+            long reward=finalBalance-startingBalance;
             var sheet=Require<VisualElement>("result-panel");
             var strip=Require<VisualElement>("result-stamps");strip.Clear();
             var proof=resultAttempt;
@@ -33,7 +34,7 @@ namespace STP.Presentation.UI
                 var target=sheet.WorldToLocal(balance.worldBound.center);
                 coin.style.left=Mathf.Lerp(sheet.contentRect.width*.22f,target.x,t);
                 coin.style.top=Mathf.Lerp(sheet.contentRect.height*.7f,target.y,t)-28*Mathf.Sin(t*Mathf.PI);
-                balance.text=L("result.balance",balanceAtStart+(long)(t*reward));
+                balance.text=L("result.balance",startingBalance+(long)(t*reward));
                 if(t>=1||resultAttempt!=proof)coin.RemoveFromHierarchy();
             });tick.Every(16);
         }
