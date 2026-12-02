@@ -191,6 +191,10 @@ jobs:
           test -f Assets/StammstreckenPuzzle/Scenes/QA/BootstrapComposition.unity.meta
           echo "Unity-Versionspin ${STP_UNITY_VERSION} und Pflichtartefakte vorhanden."
 
+      - name: Redaktionelle Quellen und abgeleitete Spielinhalte abgleichen
+        if: github.ref_name == 'rework/wp-050-redaktion' || github.head_ref == 'rework/wp-050-redaktion'
+        run: python3 tools/rework/rebind_all.py --check
+
       - name: Explizite QA-Identitaeten vor Unity pruefen
         run: |
           python3 - <<'PYEOF'

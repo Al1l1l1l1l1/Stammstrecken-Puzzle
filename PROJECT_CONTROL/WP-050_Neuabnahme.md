@@ -6,7 +6,7 @@ Ausgangspunkt ist der mit GitHub abgeglichene Main-Commit `4ff6625cdcfbf2a8b1e2b
 | --- | --- | --- |
 | Kampagne | Alle 240 Aufträge mit Titel, Störungsmeldung und Ergebnis, einschließlich Wiederholung und Saisonende | [240 zusammenhängende Lesungen](../Content/Reviews/WP-050/Kampagne.jsonl) |
 | Kataloge | 541 ursprüngliche und 566 abschließende Leseeinheiten. Ein Brief umfasst Absender, Betreff, zusammenhängenden Text und Nachsatz. Eine Leseeinheit kann mehrere Zustände oder Felder umfassen. | [Kataloglesungen](../Content/Reviews/WP-050/Katalog.jsonl) |
-| Zusammengesetzte Anzeigen | 69 ursprüngliche und 76 abschließende Spielsituationen, von der Begrüßung bis zum geteilten Fahrtnachweis | [Anzeigen im Zusammenhang](../Content/Reviews/WP-050/Anzeigen.jsonl) |
+| Zusammengesetzte Anzeigen | 69 ursprüngliche und 81 abschließende Spielsituationen, von der Begrüßung bis zum geteilten Fahrtnachweis | [Anzeigen im Zusammenhang](../Content/Reviews/WP-050/Anzeigen.jsonl) |
 
 ## Wer welchen Text gesehen hat
 
@@ -24,6 +24,8 @@ Neben der Kampagne wurden 40 Briefe, fünf Tutorialstufen, 29 Angebote mit Gerds
 - Der Auftrag bleibt an seinem Namen erkennbar, von der Auswahl über das Rätsel bis zum geteilten Bild. Die Sterne auf dem Beleg und der Text im Stempel stammen aus derselben Fahrt. Die native Bildausgabe passt lange Zeilen an ihre verfügbare Breite an.
 - Meldungen über andere Züge stehen bei der Abfahrtstafel. Tagesbonus, Ladebildschirm und Fahrt verwenden eigene Texte. Der Ergebnisbildschirm unterscheidet den Abschluss der Saison von der Pünktlichkeit einer einzelnen Fahrt.
 - Die Kartenaktionen benennen Bau, Wiederaufnahme, Übungsfahrt und Revision. Werkzeughinweise unterscheiden das Setzen vom Entfernen eines identischen Inhalts. Ein Hinweis, den der Spieler selbst ins Feld übertragen muss, sagt das ausdrücklich.
+
+Eine zusätzliche technische Gegenprüfung fand zwei Abweichungen zwischen Aktion und Anzeige. Bei einer unterbrochenen Übungsfahrt oder Revision konnte der Knopf einen Neustart ankündigen, obwohl Gleise und Uhr erhalten blieben. Fünf einzeln nachgelesene Start- und Fortsetzungsfälle stehen als U077 bis U081 im Anzeigenprotokoll. Beim letzten Gleisstück konnte die Anzeige den bereits erhöhten GP-Kontostand als Startsaldo übernehmen. Der Startsaldo wird jetzt nur aktualisiert, solange der Spieler den Bauplan noch verändern kann.
 
 ## Welche Textquellen außerhalb der Spielhandlung liegen
 
