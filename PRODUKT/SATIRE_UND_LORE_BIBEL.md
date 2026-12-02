@@ -66,7 +66,7 @@ Kurzform: **Offiziell formulierter Optimismus trifft auf konkrete Unplanbarkeit.
 
 ---
 
-## 3. Der Pendler-Test (eigene Durchsicht, keine Prüfschleife)
+## 3. Der Pendler-Test
 
 Jeder Text, jedes Bild und jede Animation wird an **einer** Frage gemessen:
 
@@ -74,7 +74,7 @@ Jeder Text, jedes Bild und jede Animation wird an **einer** Frage gemessen:
 
 Ja: bleibt. Muss man überlegen, welcher Fachbegriff gemeint ist: raus oder neu schreiben.
 
-Schnelle Selbstfragen für jeden Text (im Kopf, nicht als Dokument):
+Sechs Fragen für die redaktionelle Durchsicht jedes Textes:
 
 1. Kann ich mir die **Situation bildlich vorstellen** (Bahnsteig, Tafel, Bus, Aufzug)? Wenn nur Begriffe, aber kein Bild entsteht: neu schreiben.
 2. Gibt es **genau eine** Pointe, und sitzt sie am Ende?
@@ -83,7 +83,7 @@ Schnelle Selbstfragen für jeden Text (im Kopf, nicht als Dokument):
 5. Würde ein Pendler den Satz **abfotografieren und weiterschicken**? Das ist die Messlatte für die besten Texte, nicht für jeden.
 6. Trifft der Witz das **System** und nicht Menschen?
 
-Es gibt **keine** separate Text-Abnahme, keinen Review-Bericht und keine zweite Prüfrunde. Wer schreibt, prüft selbst mit diesen sechs Fragen und entscheidet.
+Wer schreibt, nutzt diese Fragen bei der eigenen Durchsicht. Unabhängige Prüfer können denselben Text aus Spielersicht beurteilen. Schreibt das Arbeitspaket eine bestimmte Form der Prüfung, Überarbeitung oder Dokumentation vor, ist sie für die Abnahme verbindlich.
 
 ---
 

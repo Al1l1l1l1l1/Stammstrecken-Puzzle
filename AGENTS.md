@@ -1,14 +1,11 @@
 # Agenten-Einstieg – Stammstrecken-Puzzle
 
-Stammstrecken-Puzzle ist ein deutschsprachiges Handy-Logikspiel (Gleise legen von A nach B, Randzahlen wie beim Sudoku) mit **Bahn-Satire als Existenzgrund**. Owner ist Alex, Solo-Unternehmer. Kein Konzern, keine Prüfketten.
+Stammstrecken-Puzzle ist ein deutschsprachiges Handy-Logikspiel (Gleise legen von A nach B, Randzahlen wie beim Sudoku) mit **Bahn-Satire als Existenzgrund**. Owner ist Alex, Solo-Unternehmer.
 
 ## So fängst du an (immer, in dieser Reihenfolge)
 
 1. [`PROJECT_CONTROL/CURRENT_STATE.md`](PROJECT_CONTROL/CURRENT_STATE.md) lesen: aktueller Stand, Branch, welches Paket dran ist.
-2. **Dein Arbeitspaket** vollständig lesen. Welches das ist, steht in deinem Auftrag oder in [`PROJECT_CONTROL/WORK_QUEUE.md`](PROJECT_CONTROL/WORK_QUEUE.md):
-   - [`WP-047` – 3D-Bahnwelt und alle Bildschirme](WORK_PACKAGES/WP-047_3D-Bahnwelt-und-alle-Bildschirme.md)
-   - [`WP-048` – Satire-Inhalte, Stimmen, Klang, Einstieg](WORK_PACKAGES/WP-048_Satire-Inhalte-Stimmen-Klang-und-Einstieg.md)
-   - [`WP-049` – Abschluss, Sternzeiten, Gerät, Aufräumen, Merge nach main](WORK_PACKAGES/WP-049_Abschluss-Sternzeiten-Geraet-und-Aufraeumen.md)
+2. **Dein Arbeitspaket** vollständig lesen. Der Auftrag oder die [Arbeitswarteschlange](PROJECT_CONTROL/WORK_QUEUE.md) führt zum Paket.
 3. [`PRODUKT/SATIRE_UND_LORE_BIBEL.md`](PRODUKT/SATIRE_UND_LORE_BIBEL.md) lesen. **Pflicht für jedes Paket.** Dort steht, warum das Spiel existiert, wie der Humor funktioniert und was du auf keinen Fall wörtlich nehmen darfst.
 4. [`PRODUKT/KONZEPT_2.1_RUNDUM_REWORK.md`](PRODUKT/KONZEPT_2.1_RUNDUM_REWORK.md) lesen (Stil, Bildschirme, Systeme).
 
@@ -22,8 +19,9 @@ Mehr musst du nicht lesen. Alte Work-Packages (`WP-001` bis `WP-046`), ADRs und 
 
 ## Wie gearbeitet wird
 
-- **Ein Agent, ein Paket, ein Goal-Mode-Lauf.** Das ganze Paket, nicht in Etappen. Kein „Prototyp mit einem Level“.
-- **Keine QC-, Review- oder Rework-Schleifen.** Keine Prüfberichte, keine Evidenzordner, keine neuen Governance-Dokumente, keine neuen ADRs, keine neuen Scope-Manifeste. Deine eigene Durchsicht (Pendler-Test aus der Bibel) plus CI ist die Prüfung.
+- Der Hauptagent setzt das vollständige Arbeitspaket in der Regel eigenständig in einem zusammenhängenden Goal-Mode-Lauf um. Er koordiniert seine Subagenten und verantwortet das Gesamtergebnis bis zur Integration.
+- Der Hauptagent entscheidet, welche Arbeitsweise für die Aufgabe die höchste Ergebnisqualität ermöglicht. Dazu kann er Aufgaben parallel an Subagenten verteilen, spezialisierte Experten- und Koordinationsrollen einsetzen, unabhängige Prüfer mit getrennten Kontextfenstern beauftragen und Ergebnisse in mehreren Runden überarbeiten lassen.
+- **Die im Arbeitspaket vorgeschriebene Prüfmethodik ist verbindlich.** Für weitere Prüfungen und Arbeitsteilung zählt ihr Beitrag zur Qualität. Halte die Dokumentation knapp und vermeide doppelte Berichte oder Freigaben ohne zusätzlichen Nutzen.
 - **Keine Rückfragen** zu Dingen, die Paket, Bibel oder Konzept beantworten. Ist etwas wirklich offen: die Lösung wählen, die der Bibel am besten entspricht, und in der Abschlussmeldung in einem Satz nennen.
 - **Eigener Branch** von `rework/manus-rundum-rework` (Name steht im Paket). **Du mergst selbst** zurück, wie im Paket beschrieben. Alex merged nicht.
 - **Lock-Kette nur einmal am Ende:** `python3 tools/rework/rebind_all.py`, danach `--check`.
