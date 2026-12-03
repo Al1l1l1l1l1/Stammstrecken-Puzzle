@@ -333,8 +333,8 @@ Button:active { background-color: #FFE7A0; }
 .result-panel { background-color: #FAEFD4; border-color: #B5A988; border-bottom-color: #84775E; border-radius: 12px; transition-property: translate; transition-duration: .24s; }
 .native-station .result-art, .native-station .result-stars { display: none; }
 .result-time { color: #193D52; font-size: 29px; }
-.stamps { flex-direction: row; justify-content: center; margin-top: 6px; margin-bottom: 6px; }
-.rubber-stamp { width: 29%; min-width: 0; margin-left: 2px; margin-right: 2px; color: #933D40; border-width: 2px; border-color: #994C46; border-radius: 5px; padding: 3px 5px; font-size: 12px; white-space: normal; -unity-text-align: middle-center; rotate: -3deg; transition-property: scale; transition-duration: .12s; }
+.stamps { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 6px; margin-bottom: 6px; }
+.rubber-stamp { width: 31%; min-width: 84px; margin-left: 2px; margin-right: 2px; color: #933D40; border-width: 2px; border-color: #994C46; border-radius: 5px; padding: 3px 2px; font-size: 12px; white-space: normal; -unity-text-align: middle-center; rotate: -3deg; transition-property: scale; transition-duration: .12s; }
 .proof-stamp { color: #30736D; font-size: 14px; }
 .coin { position: absolute; background-color: #DFB469; color: #553F2A; padding: 3px 7px; border-radius: 10px; }
 .mail-card, .letter { background-color: #F4E9CE; color: #203742; }
@@ -349,7 +349,7 @@ Button:active { background-color: #FFE7A0; }
 #daily-overlay .daily-odds { color: #3A3C31; }
 #settings-overlay .settings-card { background-color: #DBE4DC; border-color: #667F7A; }
 #hint-overlay .overlay-card, #reset-round-overlay .overlay-card, #local-data-overlay .overlay-card, #error-overlay .overlay-card { border-left-width: 10px; border-left-color: #FF6A13; }
-#result-share { color: #234355; background-color: #E0D6B9; }
+#result-share, #result-skip-bonus { color: #234355; background-color: #E0D6B9; }
 
 .station-icon { position: absolute; left: 5px; top: 50%; translate: 0 -50%; width: 25px; height: 25px; }
 .object-control { padding-left: 31px; white-space: normal; }

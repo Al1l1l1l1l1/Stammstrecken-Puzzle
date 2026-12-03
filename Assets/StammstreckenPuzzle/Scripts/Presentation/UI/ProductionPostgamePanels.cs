@@ -97,8 +97,10 @@ namespace STP.Presentation.UI
             CompletionBonusView? bonus=null;try{bonus=readBonus?.Invoke();}catch{bonusFailed=true;}
             var bonusBusy=bonusTask!=null||bonus?.IsPending==true;
             Require<Button>("result-video").SetEnabled(!bonusBusy&&bonus?.CanRequestVideo==true&&requestBonus!=null);Visible("result-video",bonus?.CanRequestVideo==true||bonusBusy);
-            Require<Button>("result-skip-bonus").SetEnabled(!bonusBusy&&bonus?.CanSkip==true&&requestBonus!=null);Visible("result-skip-bonus",bonus?.CanSkip==true);
-            var showBonusState=readBonus!=null&&(bonus?.CanRequestVideo==true||bonus?.CanSkip==true||bonusBusy||bonus?.ConfirmedAmount.HasValue==true);
+            bool canDecline = !bonusBusy && bonus?.CanSkip == true && requestBonus != null;
+            Require<Button>("result-skip-bonus").SetEnabled(canDecline);
+            Visible("result-skip-bonus",canDecline);
+            var showBonusState=readBonus!=null&&(bonus?.CanRequestVideo==true||bonusBusy||bonus?.ConfirmedAmount.HasValue==true||(canDecline&&bonusFailed));
             Require<Label>("result-bonus-state").text=!showBonusState?string.Empty:bonus?.ConfirmedAmount is int amount?L("completion.confirmed",amount):L(bonusBusy?"completion.pending":bonusFailed?"completion.failed":"completion.optional");
             Visible("result-bonus-state",showBonusState);
         }

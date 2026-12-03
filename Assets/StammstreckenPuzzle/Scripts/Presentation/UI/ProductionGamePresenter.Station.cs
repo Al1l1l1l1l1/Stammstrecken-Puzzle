@@ -129,6 +129,7 @@ namespace STP.Presentation.UI
             foreach(var entry in cosmeticButtons)SetVisible(Require<VisualElement>("cosmetic-"+entry.Key),entry.Key==id);
             buttons["depot-group"].text=W(depotObjects?"train-yard":"improvements");
             Require<Label>("depot-current-name").text=L("cosmetic."+id+".title");
+            Require<Label>("depot-current-livery").text=L("depot.subtitle");
             Require<Label>("depot-current-body").text=programme!.Depot.TryGetValue(id,out var line)?line:L("depot.body");
         }
         private void CloseTicket(){ticketIndex=-1;SetVisible(Require<VisualElement>("map-ticket"),false);}
@@ -366,7 +367,6 @@ namespace STP.Presentation.UI
                     CampaignAction(NextIndex,"dispatch");
             }
             SetVisible(buttons["mail-open"],scene!="Office");
-            if(scene=="Depot")UpdateDepotText();
             if((scene=="Puzzle"||finale)&&view!=null)RefreshBoardText();
             if(worldCamera!=null)
             {
@@ -434,7 +434,6 @@ namespace STP.Presentation.UI
         }
 
         private IReviewPuzzleSession? drawnBoard;private long drawnRevision=-1;private DevelopmentPreviewPhase drawnPhase;
-        private void UpdateDepotText(){if(depotIds.Count>0)Require<Label>("depot-current-name").text=L("cosmetic."+depotIds[depotIndex]+".title");}
         private void ChooseGag(string scene,int zone)
         {
             var boardLines=programme!.Voice.boardMessagesRare;

@@ -232,6 +232,7 @@ namespace STP.Presentation.UI
                 var state=new Label(L("cosmetic.preview"));state.AddToClassList("cosmetic-state");card.Add(state);cosmeticStates.Add(id,state);
                 var button=new Button(()=>RequestCosmetic(id)){name="cosmetic-action-"+id,text=L("cosmetic.preview")};button.AddToClassList("secondary-button");button.SetEnabled(false);card.Add(button);cosmeticButtons.Add(id,button);host.Add(card);
             }
+            if(memory!=null)BuildDepotSelection();
             Refresh();
         }
         /// <summary>Binds confirmed ownership and root-managed acquisition/equipment intents, never grants locally.</summary>
@@ -319,6 +320,8 @@ namespace STP.Presentation.UI
             Array.Sort(next,StringComparer.Ordinal);var same=selectedCosmetics.Length==next.Length;
             for(var i=0;same&&i<next.Length;i++)same=selectedCosmetics[i]==next[i];if(same)return;selectedCosmetics=next;appearanceVersion++;
             homeArt.SetActiveCosmetics(next);mapArt.SetActiveCosmetics(next);depotArt.SetActiveCosmetics(next);resultArt.SetActiveCosmetics(next);postgamePanels.SetActiveCosmetics(next);Grid?.SetTrainAppearance(next);
+            // In the station the selected catalogue item owns the preview and Gerd’s description.
+            if(memory!=null&&depotIds.Count>0)return;
             var train="train-stammrot-default";string? livery=null;foreach(var id in next){if(id.StartsWith("train-",StringComparison.Ordinal))train=id;if(id.StartsWith("livery-",StringComparison.Ordinal))livery=id;}
             Require<Label>("depot-current-name").text=L("cosmetic."+train+".title");Require<Label>("depot-current-body").text=L(train=="train-stammrot-default"?"depot.body":"depot.current.body");
             Require<Label>("depot-current-livery").text=livery==null?L("depot.livery.original"):L("cosmetic."+livery+".title");
