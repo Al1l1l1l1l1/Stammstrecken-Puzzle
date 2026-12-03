@@ -241,12 +241,21 @@ namespace STP.Tests.Bootstrap.PlayMode
             TraceRuntimePhase("depot.begin");
             Submit("nav-depot"); yield return Idle(); long balance = Model.State.Progress.BalancePatience;
             Submit("depot-group"); yield return Idle();
+            var benchCard = Find<VisualElement>("cosmetic-obj-wartebank-ohne-anschluss");
+            int catalogSize = Find<VisualElement>("depot-catalog").childCount;
+            for (int i = 0; i < catalogSize && benchCard.style.display.value != DisplayStyle.Flex; i++)
+                Submit("depot-next");
+            Assert.That(benchCard.style.display.value, Is.EqualTo(DisplayStyle.Flex));
             Submit("cosmetic-action-obj-wartebank-ohne-anschluss"); yield return Idle();
             Assert.That(Model.ConfirmedSnapshot!.Payload.Inventory.Ownership.Any(o => o.ItemId == "obj-wartebank-ohne-anschluss"), Is.True);
             Assert.That(Model.State.Progress.BalancePatience, Is.EqualTo(balance - 120));
             TraceRuntimePhase("cosmetic.purchase.complete");
             Submit("cosmetic-action-obj-wartebank-ohne-anschluss"); yield return Idle();
             Assert.That(Model.ConfirmedSnapshot.Payload.Inventory.SelectedItemIds, Does.Contain("obj-wartebank-ohne-anschluss"));
+            AssertBenchComment();
+            Submit("nav-home"); yield return Idle();
+            Submit("nav-depot"); yield return Idle();
+            AssertBenchComment();
             Submit("cosmetic-action-obj-wartebank-ohne-anschluss"); yield return Idle();
             Assert.That(Model.ConfirmedSnapshot.Payload.Inventory.SelectedItemIds, Does.Not.Contain("obj-wartebank-ohne-anschluss"));
             Assert.That(Model.State.Progress.BalancePatience, Is.EqualTo(balance - 120));
@@ -394,6 +403,13 @@ namespace STP.Tests.Bootstrap.PlayMode
             yield return Idle();
             Assert.That(installer.Presenter.IsPuzzleScreenActive,Is.True);
             Assert.That(Model.PuzzleView!.AttemptId,Is.EqualTo(attempt));
+        }
+
+        private void AssertBenchComment()
+        {
+            Assert.That(Find<Label>("depot-current-name").text, Is.EqualTo("Wartebank ohne Anschluss"));
+            Assert.That(Find<Label>("depot-current-livery").text, Is.EqualTo("Gerd vom Betriebshof"));
+            Assert.That(Find<Label>("depot-current-body").text, Is.EqualTo("Vier Plätze. Am Außenast reicht das: Hier warten seit Jahren dieselben drei."));
         }
 
         private void AssertRewardBaseline(long before)

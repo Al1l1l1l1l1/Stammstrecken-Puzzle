@@ -395,6 +395,12 @@ namespace STP.Tests.Presentation.PlayMode
                 Assert.That(frame.Q<Button>("result-video").style.display.value,Is.EqualTo(DisplayStyle.None));
                 Assert.That(frame.Q<Label>("result-bonus-state").style.display.value,Is.EqualTo(DisplayStyle.Flex));
                 state=new CompletionBonusView(false,false,true,null);panelUi.Refresh();Assert.That(frame.Q<Label>("result-bonus-state").text,Is.EqualTo(locale.Resolve("completion.pending")));Assert.That(frame.Q<Label>("result-bonus-state").style.display.value,Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(frame.Q<Button>("result-skip-bonus").style.display.value,Is.EqualTo(DisplayStyle.None));
+                state=new CompletionBonusView(false,true,false,null);panelUi.Refresh();
+                Assert.That(frame.Q<Button>("result-skip-bonus").style.display.value,Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(frame.Q<Button>("result-skip-bonus").text,Is.EqualTo("Auf Videobonus verzichten"));
+                Assert.That(frame.Q<Button>("result-video").style.display.value,Is.EqualTo(DisplayStyle.None));
+                Assert.That(frame.Q<Label>("result-bonus-state").style.display.value,Is.EqualTo(DisplayStyle.None),"Skip-only records must not promise an available video.");
                 state=new CompletionBonusView(false,false,false,null);panelUi.Refresh();Assert.That(frame.Q<Label>("result-bonus-state").style.display.value,Is.EqualTo(DisplayStyle.None));Assert.That(frame.Q<Label>("result-bonus-state").text,Is.Empty,"A completed skip or absent offer must not leave phantom video copy.");
                 Assert.That(frame.Q<Button>("result-video").style.display.value,Is.EqualTo(DisplayStyle.None));Assert.That(frame.Q<Button>("result-skip-bonus").style.display.value,Is.EqualTo(DisplayStyle.None));
             }
@@ -450,7 +456,7 @@ namespace STP.Tests.Presentation.PlayMode
             try
             {
                 yield return null;var livery=frame.Q<Button>("cosmetic-action-livery-baustellengelb");var prop=frame.Q<Button>("cosmetic-action-obj-wartebank-ohne-anschluss");
-                Assert.That(livery.enabledSelf,Is.True);Assert.That(livery.text,Is.EqualTo("Außer Dienst nehmen"));Assert.That(prop.enabledSelf,Is.True);Assert.That(frame.Q<Button>("cosmetic-action-train-stammrot-default").enabledSelf,Is.False);
+                Assert.That(livery.enabledSelf,Is.True);Assert.That(livery.text,Is.EqualTo("Nicht mehr verwenden"));Assert.That(prop.enabledSelf,Is.True);Assert.That(frame.Q<Button>("cosmetic-action-train-stammrot-default").enabledSelf,Is.False);
                 var red=frame.Q("cosmetic-livery-betriebsrot");
                 var funds=red.Q<Label>(className:"cosmetic-state");
                 Assert.That(funds.text,Is.EqualTo("Es fehlen noch 175\u00a0GP."));
@@ -460,7 +466,7 @@ namespace STP.Tests.Presentation.PlayMode
                 render.Invoke(presenter,new object[]{true,300L});
                 Assert.That(funds.text,Is.EqualTo("Erhältlich"));
                 Submit(livery);render.Invoke(presenter,new object[]{true,300L});Assert.That(calls,Is.EqualTo(1));Assert.That(selected.Contains("livery-baustellengelb"),Is.False);Assert.That(selected.Contains("obj-wartebank-ohne-anschluss"),Is.True);
-                Assert.That(frame.Q<Label>("depot-current-livery").text,Is.EqualTo("Lack ab Werk"));Assert.That(prop.text,Is.EqualTo("Außer Dienst nehmen"));
+                Assert.That(frame.Q<Label>("depot-current-livery").text,Is.EqualTo("Lack ab Werk"));Assert.That(prop.text,Is.EqualTo("Nicht mehr verwenden"));
             }
             finally{UnityEngine.Object.Destroy(go);UnityEngine.Object.Destroy(panel);}
         }

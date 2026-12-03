@@ -1,6 +1,6 @@
 # Textquellen außerhalb der Kampagne
 
-Die Erstlesefassung enthält 541 nummerierte Einheiten, darunter den Wortlaut aller 40 Briefe und 57 Einheiten der Lizenzanzeige. Das Schlussmaterial enthält 566 Einheiten einschließlich kontextgebundener neuer Varianten. Nummern identifizieren Leseeinheiten. Ein Brief enthält mehrere Sätze, und denselben Menübegriff können mehrere sichtbare Zustände verwenden.
+Die Erstlesefassung enthält 541 nummerierte Einheiten, darunter den Wortlaut aller 40 Briefe und 57 Einheiten der Lizenzanzeige. Das Schlussmaterial enthält 575 Einheiten einschließlich kontextgebundener neuer Varianten. Nummern identifizieren Leseeinheiten. Ein Brief enthält mehrere Sätze, und denselben Menübegriff können mehrere sichtbare Zustände verwenden.
 
 | Quelle | Anzeige und Abgrenzung |
 | --- | --- |
